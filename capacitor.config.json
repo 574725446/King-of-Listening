@@ -1,0 +1,9 @@
+{
+  "appId": "com.tingli.kingoflistening",
+  "appName": "听力为王",
+  "webDir": "www",
+  "server": {
+    "url": "https://574725446.github.io/King-of-Listening/",
+    "cleartext": true
+  }
+}

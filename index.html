@@ -378,7 +378,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     <div class="changelog-box">
       <div class="cl-item">
         <div class="cl-ver">V13.1（当前）</div>
-        <div class="cl-desc">分层震动触感反馈；热力升段仪式感；连击 Combo(10/25/50)；盲盒彩蛋句插队；重点池通关进度；拯救濒危句倒计时池；听感报告卡、勋章墙与周累计断签护盾。</div>
+        <div class="cl-desc">强化 Web MediaSession 会话连续性与锁屏垫片；分层震动触感反馈；热力升段仪式感；连击 Combo(10/25/50)；盲盒彩蛋句插队；重点池通关进度；拯救濒危句倒计时池；听感报告卡、勋章墙与周累计断签护盾。</div>
       </div>
       <div class="cl-item">
         <div class="cl-ver">V13.0</div>
@@ -545,7 +545,17 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   player.playsInline = true;
   player.setAttribute('playsinline', '');
   player.setAttribute('webkit-playsinline', '');
+
+  const keepAlivePlayer = new Audio();
+  keepAlivePlayer.preload = 'auto';
+  keepAlivePlayer.playsInline = true;
+  keepAlivePlayer.loop = true;
+  keepAlivePlayer.volume = 0.01;
+  keepAlivePlayer.setAttribute('playsinline', '');
+  keepAlivePlayer.setAttribute('webkit-playsinline', '');
+
   let audioUnlocked = false;
+  let mediaSessionBound = false;
 
   let tkHistory = [];
   let tkUpcoming = [];
@@ -567,7 +577,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   function repeat3x(t) { const c = String(t || '').trim().replace(/[;\s]+$/, ''); return c ? `${c} ${c} ${c}` : ''; }
   function effectiveRate() { return tempSpeedActive ? 1.5 : speechRate; }
 
-  // === V13.1 分层震动触感引擎 ===
   const HAPTICS = {
     tap: 12,
     archive: 18,
@@ -580,8 +589,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   function vibePattern(type = 'tap') {
     try {
       if (!('vibrate' in navigator)) return;
-      const p = HAPTICS[type] ?? HAPTICS.tap;
-      navigator.vibrate(p);
+      navigator.vibrate(HAPTICS[type] ?? HAPTICS.tap);
     } catch {}
   }
 
@@ -657,7 +665,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     for (let i = -6; i <= 0; i++) sum += Number(dailyUsage[getTodayStr(i)]) || 0;
     return Math.round((sum / 60) * 10) / 10;
   }
-  // 连续打卡 + 周累计 >= 120 分钟断签护盾
   function calcStreakDays() {
     const shieldAvailable = calcWeekMins() >= 120;
     let s = 0, usedShield = false;
@@ -671,9 +678,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     return s;
   }
   function updateGoalMiniUI() { if ($('tkGoalMini')) $('tkGoalMini').textContent = `今日 ${Math.floor(getTodayMins())}/${DAILY_GOAL_MIN}m`; }
-  function updateComboUI() {
-    if ($('tkComboPill')) $('tkComboPill').textContent = `🔥 x${tkCombo}`;
-  }
+  function updateComboUI() { if ($('tkComboPill')) $('tkComboPill').textContent = `🔥 x${tkCombo}`; }
   function bumpCombo() {
     tkCombo++;
     if (tkCombo > bestCombo) { bestCombo = tkCombo; saveLS('en_vocab_best_combo_v131', bestCombo); }
@@ -689,7 +694,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   }
 
   setInterval(() => {
-    if (isPlaying && !isPaused && !tkPaused && !document.hidden) {
+    if (isPlaying && !isPaused && !tkPaused) {
       const k = getTodayStr();
       dailyUsage[k] = (Number(dailyUsage[k]) || 0) + 5;
       saveLS('en_vocab_daily_usage_v1', dailyUsage);
@@ -863,7 +868,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   }
 
   const SILENT_WAV_URL = (() => {
-    const sr = 8000, n = 3200, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
     const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
     ws(0, 'RIFF'); v.setUint32(4, 36 + n, true); ws(8, 'WAVE'); ws(12, 'fmt ');
     v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
@@ -874,13 +879,32 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     return 'data:audio/wav;base64,' + btoa(bin);
   })();
 
+  function syncKeepAliveLoop() {
+    const active = isPlaying && !isPaused && !tkPaused;
+    if (!active) {
+      try { keepAlivePlayer.pause(); } catch {}
+      return;
+    }
+    try {
+      if (keepAlivePlayer.src !== SILENT_WAV_URL) keepAlivePlayer.src = SILENT_WAV_URL;
+      const p = keepAlivePlayer.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  }
+
   function unlockGlobalPlayer() {
     if (audioUnlocked) return;
     audioUnlocked = true; requestWakeLock();
     try {
-      player.src = SILENT_WAV_URL;
-      const p = player.play();
-      if (p && typeof p.then === 'function') p.then(() => { if (viewMode === 'tiktok' && tkPaused && !isPlaying && tkHistory[tkPos]) tkStartPlayCurrent(); }).catch(() => {});
+      keepAlivePlayer.src = SILENT_WAV_URL;
+      const p = keepAlivePlayer.play();
+      if (p && typeof p.then === 'function') p.then(() => {
+        updateMediaSession(
+          activeKey && stats[activeKey] ? getSpoken({ key: activeKey, ...stats[activeKey] }) : `听力为王 ${APP_VERSION}`,
+          '已就绪'
+        );
+        if (viewMode === 'tiktok' && tkPaused && !isPlaying && tkHistory[tkPos]) tkStartPlayCurrent();
+      }).catch(() => {});
     } catch {}
   }
   document.addEventListener('touchstart', unlockGlobalPlayer, { once: true, passive: true, capture: true });
@@ -888,7 +912,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 
   function playSilenceGap(sid, onDone) {
     clearTimeout(playTimer);
-    if (document.hidden) { if (sid === playSessionId) onDone(); return; }
+    syncKeepAliveLoop();
     playTimer = setTimeout(() => { if (sid === playSessionId) onDone(); }, 280);
   }
 
@@ -991,7 +1015,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     }
   }
 
-  // 低次数优先热身 + 濒危句池 + 盲盒彩蛋插队
   function pickOneCandidate(excludeKeys) {
     let allActive = getSortedAll().filter(x => !x.archived);
     if (tkFavOnly) allActive = allActive.filter(x => x.fav);
@@ -1005,7 +1028,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     const poolBase = allActive.length > excludeKeys.size + 1 ? allActive.filter(x => !excludeKeys.has(x.key)) : allActive;
     const candidates = poolBase.length ? poolBase : allActive;
 
-    // 每 12 句插队 1 条盲盒彩蛋句
     if (!tkFavOnly && !tkRescueOnly && tkStepCounter % 12 === 0 && candidates.length > 3) {
       const gift = candidates[Math.floor(Math.random() * candidates.length)];
       return { key: gift.key, pool: 'gift' };
@@ -1278,6 +1300,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     const clean = String(text || '').replace(/["“”()[\]]/g, '').trim();
     if (!clean) { onDone('error'); return; }
     clearTimeout(watchdogTimer);
+    syncKeepAliveLoop();
     let done = false;
     const fin = status => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(status); } };
     watchdogTimer = setTimeout(() => { stopAudio(); fin('error'); }, Math.max(12000, clean.split(/\s+/).length * 1000 + 8000));
@@ -1290,7 +1313,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       player.onended = () => fin('ok');
       player.onerror = () => fallbackFn();
       const p = player.play();
-      if (p && typeof p.then === 'function') p.then(() => { audioUnlocked = true; }).catch(() => fallbackFn());
+      if (p && typeof p.then === 'function') p.then(() => { audioUnlocked = true; syncKeepAliveLoop(); }).catch(() => fallbackFn());
     };
 
     if (azureOnly) {
@@ -1311,13 +1334,10 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     fetchAzureAudioUrl(clean).then(url => playAudioUrl(url, playYoudao)).catch(() => playYoudao());
   }
 
-  function updateMediaSession(title, subtitle) {
-    if (!('mediaSession' in navigator)) return;
+  function bindMediaSessionHandlersOnce() {
+    if (mediaSessionBound || !('mediaSession' in navigator)) return;
+    mediaSessionBound = true;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: title || `听力为王 ${APP_VERSION}`, artist: '听力为王 · 微软神经语音', album: subtitle || '美音连读训练'
-      });
-      navigator.mediaSession.playbackState = (isPlaying && !isPaused && !tkPaused) ? 'playing' : 'paused';
       navigator.mediaSession.setActionHandler('play', () => {
         if (viewMode === 'tiktok') { if (tkPaused) tkTogglePause(); else tkStartPlayCurrent(); }
         else { if (isPaused) $('pauseBtn').click(); else if (!isPlaying) $('playBtn').click(); }
@@ -1331,9 +1351,24 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     } catch {}
   }
 
+  function updateMediaSession(title, subtitle) {
+    if (!('mediaSession' in navigator)) return;
+    bindMediaSessionHandlersOnce();
+    try {
+      const active = isPlaying && !isPaused && !tkPaused;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title || `听力为王 ${APP_VERSION}`,
+        artist: '听力为王 · 微软神经语音',
+        album: subtitle || '美音连读训练'
+      });
+      navigator.mediaSession.playbackState = active ? 'playing' : 'paused';
+      syncKeepAliveLoop();
+    } catch {}
+  }
+
   function stopPlay(skipRender) {
     playSessionId++; isPlaying = false; isRandom = false; isPaused = false; activeKey = '';
-    clearTimeout(playTimer); clearTimeout(watchdogTimer); stopAudio();
+    clearTimeout(playTimer); clearTimeout(watchdogTimer); stopAudio(); syncKeepAliveLoop();
     $('playBtn').style.display = 'inline-block'; $('pauseBtn').style.display = 'none'; $('stopBtn').style.display = 'none';
     $('playStatus').textContent = ''; updateFloatingPill(); updateMediaSession(`听力为王 ${APP_VERSION}`, '已停止');
     if (!skipRender) render(true);
@@ -1478,6 +1513,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     playSessionId++; clearTimeout(playTimer); clearTimeout(watchdogTimer); stopAudio();
     const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = entry.key;
     requestWakeLock(); $('tkPauseBadge').style.display = 'none';
+    syncKeepAliveLoop();
 
     function loopStep() {
       if (viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
@@ -1544,7 +1580,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   function tkTogglePause() {
     if (!tkPaused) {
       resetComboOnBreak();
-      tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio();
+      tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio(); syncKeepAliveLoop();
       $('tkPauseBadge').textContent = '⏸ 已暂停'; $('tkPauseBadge').style.display = 'flex';
       renderTiktokCard(); updateMediaSession(`听力为王 ${APP_VERSION}`, '已暂停');
     } else tkStartPlayCurrent();
@@ -1841,7 +1877,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   $('randomBtn').onclick = () => playFrom(Math.floor(Math.random() * Math.max(1, getVisibleList().length)), true);
   $('stopBtn').onclick = () => stopPlay();
   $('pauseBtn').onclick = () => {
-    if (!isPaused) { isPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('pauseBtn').textContent = '▶'; $('playStatus').textContent = '⏸ 已暂停'; }
+    if (!isPaused) { isPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); syncKeepAliveLoop(); $('pauseBtn').textContent = '▶'; $('playStatus').textContent = '⏸ 已暂停'; updateMediaSession(`听力为王 ${APP_VERSION}`, '已暂停'); }
     else playFrom(resumeIdx, isRandom);
   };
   $('prevBtn').onclick = () => { const l = getVisibleList(); if (l.length) playFrom((resumeIdx - 1 + l.length) % l.length, isRandom); };
@@ -1857,9 +1893,12 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     if (!document.hidden) {
       requestWakeLock();
       updateMediaSession(activeKey && stats[activeKey] ? getSpoken({ key: activeKey, ...stats[activeKey] }) : `听力为王 ${APP_VERSION}`, isPlaying ? '播放中' : '已暂停');
+    } else {
+      syncKeepAliveLoop();
     }
   });
 
+  bindMediaSessionHandlersOnce();
   updateEngineBtnUI(); updateComboUI(); updateAutoPlayBtnUI(); updateFavOnlyBtnUI(); updateRescueBtnUI(); updateCueBtnUI(); updateRateUI(); updateGoalMiniUI(); render(false);
   if (viewMode === 'tiktok') setViewMode('tiktok', true);
   pullSupabase(false);

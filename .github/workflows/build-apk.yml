@@ -50,23 +50,54 @@ jobs:
           <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
           ' "$MANIFEST"
 
-      - name: 同步并编译 APK
+      - name: 提取版本号并写入 Android 版本配置
+        id: ver
+        run: |
+          APP_VER=$(grep -oE "APP_VERSION\s*=\s*['\"]V?[0-9]+(\.[0-9]+)?['\"]" index.html | head -n 1 | grep -oE "V?[0-9]+(\.[0-9]+)?" || true)
+          APP_VER="${APP_VER:-V13.1}"
+          [[ "$APP_VER" != V* ]] && APP_VER="V${APP_VER}"
+          VER_NAME="${APP_VER#V}"
+          VER_CODE=$(echo "$VER_NAME" | awk -F. '{print ($1*1000) + ($2+0)}')
+          [ -z "$VER_CODE" ] && VER_CODE=1
+          BUILD_GRADLE="android/app/build.gradle"
+          if [ -f "$BUILD_GRADLE" ]; then
+            sed -i "s/versionCode [0-9]*/versionCode ${VER_CODE}/g" "$BUILD_GRADLE"
+            sed -i "s/versionName \"[^\"]*\"/versionName \"${VER_NAME}\"/g" "$BUILD_GRADLE"
+          fi
+          echo "app_ver=${APP_VER}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=King-of-Listening-${APP_VER}.apk" >> "$GITHUB_OUTPUT"
+
+      - name: 解码签名密钥（如已配置 Secrets）
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/release-key.jks
+          fi
+
+      - name: 编译并签名 APK
         run: |
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: 重命名 APK 方便识别
-        run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk King-of-Listening.apk
+          if [ -f "app/release-key.jks" ] && [ -n "${{ secrets.ANDROID_STORE_PASSWORD }}" ]; then
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release-key.jks" \
+              -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_STORE_PASSWORD }}" \
+              -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+              -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+            SRC_APK="app/build/outputs/apk/release/app-release.apk"
+            [ -f "app/build/outputs/apk/release/app-release-unsigned.apk" ] && [ ! -f "$SRC_APK" ] && SRC_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          else
+            ./gradlew assembleDebug
+            SRC_APK="app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          cp "$SRC_APK" "../${{ steps.ver.outputs.apk_name }}"
 
       - name: 自动发布到 Releases 页面 (直接下载)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "听力为王 最新版 APK (${{ github.sha }})"
-          files: King-of-Listening.apk
+          name: "听力为王 ${{ steps.ver.outputs.app_ver }} APK (${{ github.sha }})"
+          files: King-of-Listening-*.apk
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

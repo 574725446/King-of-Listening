@@ -1,0 +1,62 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 配置 Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 准备网页目录
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+
+      - name: 安装 Capacitor 并生成安卓工程
+        run: |
+          npm install
+          npx cap add android
+
+      - name: 注入后台播放与唤醒锁权限
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i '/<application/i\
+          <uses-permission android:name="android.permission.INTERNET" />\
+          <uses-permission android:name="android.permission.WAKE_LOCK" />\
+          <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\
+          <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />\
+          <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+          ' "$MANIFEST"
+
+      - name: 同步并编译 APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 上传 APK 下载包
+        uses: actions/upload-artifact@v4
+        with:
+          name: King-of-Listening-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

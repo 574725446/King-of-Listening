@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="听力为王 V13.1">
-<title>听力为王 V13.1</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V13.2">
+<title>听力为王 V13.2</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f8fafc;--surface-3:#eef2f7;
@@ -127,22 +127,22 @@ html.dark .stats-num{color:#60a5fa}
 .medal-chip.on{background:rgba(245,158,11,.15);border-color:#f59e0b;color:#b45309}
 html.dark .medal-chip.on{color:#fcd34d}
 
-/* ==================== TikTok 满屏刷句模式 V13.1 ==================== */
+/* ==================== TikTok 满屏刷句模式 V13.2 ==================== */
 .tk-overlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:500;background:var(--surface);display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none;overscroll-behavior-y:none}
 .tk-overlay.open{display:flex}
-.tk-top{display:flex;flex-direction:column;gap:7px;padding:max(10px,env(safe-area-inset-top)) 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);z-index:10;flex-shrink:0}
-.tk-top-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.tk-top-left,.tk-top-right{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
-.tk-nav-btn{border:0;border-radius:8px;padding:5px 8px;background:var(--surface-3);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tk-top{display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px 8px;background:var(--surface);border-bottom:1px solid var(--border);z-index:10;flex-shrink:0;width:100%;overflow:hidden}
+.tk-top-row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;width:100%}
+.tk-top-left,.tk-top-right{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
+.tk-nav-btn{border:0;border-radius:8px;padding:5px 7px;background:var(--surface-3);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tk-nav-btn:active{transform:scale(.95)}
 .tk-nav-btn.timer-on{background:#7c3aed;color:#fff}
 .tk-nav-btn.warn{background:#fef3c7;color:#92400e}
 .tk-nav-btn.fav-on{background:#ef4444;color:#fff}
 .tk-nav-btn.active-cue{background:#2563eb;color:#fff}
 .tk-nav-btn:disabled{opacity:.35}
-.tk-total-pill{font-size:12px;font-weight:900;white-space:nowrap}
-.tk-combo-pill{font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,.14);color:#dc2626;white-space:nowrap}
-.tk-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;background:rgba(37,99,235,.12);color:#2563eb;white-space:nowrap;border:0;cursor:pointer}
+.tk-total-pill{font-size:11.5px;font-weight:900;white-space:nowrap}
+.tk-combo-pill{font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:999px;background:rgba(239,68,68,.14);color:#dc2626;white-space:nowrap}
+.tk-chip{font-size:10.5px;font-weight:800;padding:4px 7px;border-radius:7px;background:rgba(37,99,235,.12);color:#2563eb;white-space:nowrap;border:0;cursor:pointer}
 html.dark .tk-chip{color:#93c5fd;background:rgba(59,130,246,.2)}
 .tk-chip.wake{background:rgba(245,158,11,.15);color:#b45309}
 html.dark .tk-chip.wake{color:#fcd34d}
@@ -154,7 +154,7 @@ html.dark .tk-chip.gift{color:#d8b4fe}
 html.dark .tk-chip.rate{background:#2563eb;color:#fff}
 .tk-chip.auto-on{background:#16a34a;color:#fff}
 .tk-chip.auto-off{background:var(--surface-3);color:var(--text-muted)}
-.tk-cache-pill{font-size:10.5px;font-weight:700;color:#10b981;white-space:nowrap}
+.tk-cache-pill{font-size:10px;font-weight:700;color:#10b981;white-space:nowrap}
 
 .tk-weight-bar{display:none;width:100%;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;background:var(--surface-2);color:var(--text-muted);line-height:1.35}
 .tk-weight-bar.up{background:rgba(239,68,68,.12);color:#dc2626;border:1px solid rgba(239,68,68,.3)}
@@ -213,6 +213,11 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 .tk-sheet-custom{display:flex;gap:8px;align-items:center}
 .tk-sheet-custom input{flex:1;padding:9px 10px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;outline:none;background:var(--surface-2);color:var(--text)}
 
+@media (max-width:430px){
+  .tk-nav-btn{padding:4px 6px;font-size:11px}
+  .ver-pill{padding:2px 6px;font-size:10px}
+  #tkCueBtn,#tkSyncBtn{display:none}
+}
 @media (max-width:768px), (hover:none) and (pointer:coarse){
   .wrap{padding:6px 6px 64px}
   .card-side{display:none!important}
@@ -227,7 +232,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <button id="listVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.1</button>
+        <button id="listVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.2</button>
         <span id="totalItemsBadge" class="stat-pill">0条</span>
         <span id="syncBadge" class="sync-pill">同步中</span>
         <span id="playStatus" class="status-inline"></span>
@@ -272,13 +277,13 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </footer>
 </div>
 
-<!-- ==================== TikTok 满屏刷句模式 V13.1 ==================== -->
+<!-- ==================== TikTok 满屏刷句模式 V13.2 ==================== -->
 <div id="tkOverlay" class="tk-overlay">
   <div class="tk-top">
     <div class="tk-top-row">
       <div class="tk-top-left">
         <button id="tkExitBtn" class="tk-nav-btn">📋</button>
-        <button id="tkVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.1</button>
+        <button id="tkVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.2</button>
         <span id="tkTotalReadsPill" class="tk-total-pill">🔊 0</span>
         <span id="tkComboPill" class="tk-combo-pill">🔥 x0</span>
         <button id="tkFavOnlyBtn" class="tk-nav-btn" title="只听红心重点句">🔥 全部</button>
@@ -377,7 +382,11 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     <div id="verCheckStatus" class="update-status">正在检查线上最新版本...</div>
     <div class="changelog-box">
       <div class="cl-item">
-        <div class="cl-ver">V13.1（当前）</div>
+        <div class="cl-ver">V13.2（当前）</div>
+        <div class="cl-desc">修复窄屏顶部图标溢出右边界；允许 Azure 失败时自动回退有道/本地语音避免无声；仅在切后台/息屏时启用静音保活垫片并增加播放器防误停自愈；大幅增强分层震动触感反馈时长。</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-ver">V13.1</div>
         <div class="cl-desc">强化 Web MediaSession 会话连续性与锁屏垫片；分层震动触感反馈；热力升段仪式感；连击 Combo(10/25/50)；盲盒彩蛋句插队；重点池通关进度；拯救濒危句倒计时池；听感报告卡、勋章墙与周累计断签护盾。</div>
       </div>
       <div class="cl-item">
@@ -475,7 +484,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V13.1';
+  const APP_VERSION = 'V13.2';
   const DAILY_GOAL_MIN = 20;
   const STREAK_MIN = 10;
   const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
@@ -546,6 +555,16 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   player.setAttribute('playsinline', '');
   player.setAttribute('webkit-playsinline', '');
 
+  player.addEventListener('pause', () => {
+    if (viewMode === 'tiktok' && isPlaying && !tkPaused && !document.hidden) {
+      setTimeout(() => {
+        if (viewMode === 'tiktok' && isPlaying && !tkPaused && player.paused && player.src) {
+          player.play().catch(() => {});
+        }
+      }, 150);
+    }
+  });
+
   const keepAlivePlayer = new Audio();
   keepAlivePlayer.preload = 'auto';
   keepAlivePlayer.playsInline = true;
@@ -578,18 +597,19 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   function effectiveRate() { return tempSpeedActive ? 1.5 : speechRate; }
 
   const HAPTICS = {
-    tap: 12,
-    archive: 18,
-    heart: [18, 40, 22],
-    gift: [10, 30, 10],
-    tierUp: [15, 35, 15, 35, 45],
-    combo: [20, 50, 35],
-    delete: [30, 40, 30]
+    tap: 35,
+    archive: 50,
+    heart: [40, 50, 60],
+    gift: [35, 45, 35],
+    tierUp: [40, 50, 40, 50, 80],
+    combo: [45, 60, 75],
+    delete: [60, 50, 60]
   };
   function vibePattern(type = 'tap') {
     try {
-      if (!('vibrate' in navigator)) return;
-      navigator.vibrate(HAPTICS[type] ?? HAPTICS.tap);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(HAPTICS[type] ?? HAPTICS.tap);
+      }
     } catch {}
   }
 
@@ -880,7 +900,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   })();
 
   function syncKeepAliveLoop() {
-    const active = isPlaying && !isPaused && !tkPaused;
+    const active = document.hidden && isPlaying && !isPaused && !tkPaused;
     if (!active) {
       try { keepAlivePlayer.pause(); } catch {}
       return;
@@ -899,6 +919,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       keepAlivePlayer.src = SILENT_WAV_URL;
       const p = keepAlivePlayer.play();
       if (p && typeof p.then === 'function') p.then(() => {
+        if (!document.hidden) { try { keepAlivePlayer.pause(); } catch {} }
         updateMediaSession(
           activeKey && stats[activeKey] ? getSpoken({ key: activeKey, ...stats[activeKey] }) : `听力为王 ${APP_VERSION}`,
           '已就绪'
@@ -1572,12 +1593,13 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
           if (tkAutoAdvance && tkCurRound >= maxRep) tkLoadNext(true);
           else loopStep();
         });
-      }, true);
+      }, false);
     }
     loopStep();
   }
 
   function tkTogglePause() {
+    vibePattern('tap');
     if (!tkPaused) {
       resetComboOnBreak();
       tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio(); syncKeepAliveLoop();
@@ -1690,7 +1712,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
         }
         return;
       }
-      if (swipeDir === 'v') { if (dy < -55) tkLoadNext(true); else if (dy > 55) tkLoadPrev(); return; }
+      if (swipeDir === 'v') { if (dy < -55) { vibePattern('tap'); tkLoadNext(true); } else if (dy > 55) { vibePattern('tap'); tkLoadPrev(); } return; }
       if (moved || (e.target && e.target.closest('button'))) return;
       const now = Date.now();
       if (now - lastTapTs < 260) { clearTimeout(singleTapTimer); lastTapTs = 0; tkToggleFavHeart(); }
@@ -1892,6 +1914,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       requestWakeLock();
+      syncKeepAliveLoop();
       updateMediaSession(activeKey && stats[activeKey] ? getSpoken({ key: activeKey, ...stats[activeKey] }) : `听力为王 ${APP_VERSION}`, isPlaying ? '播放中' : '已暂停');
     } else {
       syncKeepAliveLoop();

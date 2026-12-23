@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="听力为王 V13.0">
-<title>听力为王 V13.0</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V13.1">
+<title>听力为王 V13.1</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f8fafc;--surface-3:#eef2f7;
@@ -122,8 +122,12 @@ html.dark .stats-num{color:#60a5fa}
 .goal-track{width:100%;height:8px;background:var(--surface-3);border-radius:999px;overflow:hidden}
 .goal-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:999px;transition:width .3s ease}
 .chart-wrap{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 8px 6px}
+.badge-wall{display:flex;flex-wrap:wrap;gap:6px}
+.medal-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted)}
+.medal-chip.on{background:rgba(245,158,11,.15);border-color:#f59e0b;color:#b45309}
+html.dark .medal-chip.on{color:#fcd34d}
 
-/* ==================== TikTok 满屏刷句模式 V13.0 ==================== */
+/* ==================== TikTok 满屏刷句模式 V13.1 ==================== */
 .tk-overlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:500;background:var(--surface);display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none;overscroll-behavior-y:none}
 .tk-overlay.open{display:flex}
 .tk-top{display:flex;flex-direction:column;gap:7px;padding:max(10px,env(safe-area-inset-top)) 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);z-index:10;flex-shrink:0}
@@ -137,12 +141,15 @@ html.dark .stats-num{color:#60a5fa}
 .tk-nav-btn.active-cue{background:#2563eb;color:#fff}
 .tk-nav-btn:disabled{opacity:.35}
 .tk-total-pill{font-size:12px;font-weight:900;white-space:nowrap}
+.tk-combo-pill{font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,.14);color:#dc2626;white-space:nowrap}
 .tk-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;background:rgba(37,99,235,.12);color:#2563eb;white-space:nowrap;border:0;cursor:pointer}
 html.dark .tk-chip{color:#93c5fd;background:rgba(59,130,246,.2)}
 .tk-chip.wake{background:rgba(245,158,11,.15);color:#b45309}
 html.dark .tk-chip.wake{color:#fcd34d}
 .tk-chip.check{background:rgba(22,163,74,.15);color:#15803d}
 html.dark .tk-chip.check{color:#86efac}
+.tk-chip.gift{background:rgba(168,85,247,.18);color:#7e22ce}
+html.dark .tk-chip.gift{color:#d8b4fe}
 .tk-chip.rate{background:#0f172a;color:#fff}
 html.dark .tk-chip.rate{background:#2563eb;color:#fff}
 .tk-chip.auto-on{background:#16a34a;color:#fff}
@@ -158,7 +165,8 @@ html.dark .tk-chip.rate{background:#2563eb;color:#fff}
 .tk-swipe-hint-bg.show-archive{opacity:1;background:#f59e0b}
 .tk-swipe-hint-bg.show-delete{opacity:1;background:#ef4444}
 
-.tk-card{position:relative;width:100%;height:100%;max-width:720px;background:var(--surface);padding:10px 14px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:opacity .16s ease,transform .16s ease;overflow:hidden}
+.tk-card{position:relative;width:100%;height:100%;max-width:720px;background:var(--surface);padding:10px 14px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:opacity .16s ease,transform .16s ease,box-shadow .35s ease;overflow:hidden}
+.tk-card.tier-flash{box-shadow:inset 0 0 0 3px #f59e0b,0 0 28px rgba(245,158,11,.45)}
 .tk-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0}
 .tk-count-pill{font-size:13.5px;font-weight:900;padding:4px 11px;border-radius:999px;border:1.5px solid transparent}
 .tk-goal-mini{font-size:11px;font-weight:800;color:var(--text-muted);background:var(--surface-2);padding:3px 9px;border-radius:999px}
@@ -166,6 +174,7 @@ html.dark .tk-chip.rate{background:#2563eb;color:#fff}
 .tk-body-center{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;width:100%;overflow:hidden;padding-bottom:4px}
 .tk-words{width:100%;display:flex;flex-wrap:wrap;gap:12px 8px;align-items:flex-start;justify-content:center;align-content:center;padding:4px 0}
 .tk-words .word-col{cursor:default;max-width:100%}
+.tk-words .word-col:hover{background:transparent}
 .tk-words .w-r1{font-size:var(--tk-auto-size, 32px);line-height:1.18}
 .tk-words .w-r2{font-size:11.5px}
 .tk-words .w-r3{font-size:11px}
@@ -186,7 +195,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 .tk-heart-pop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.3);font-size:76px;opacity:0;pointer-events:none;z-index:20;transition:transform .35s cubic-bezier(.18,.89,.32,1.28),opacity .35s ease}
 .tk-heart-pop.show{transform:translate(-50%,-50%) scale(1.18);opacity:1}
 
-/* 纯净模式（双指放大开启 / 占屏约 65%） */
 .tk-overlay.pure-mode .tk-top,
 .tk-overlay.pure-mode .tk-card-meta,
 .tk-overlay.pure-mode .tk-gesture-footer,
@@ -219,7 +227,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <button id="listVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.0</button>
+        <button id="listVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.1</button>
         <span id="totalItemsBadge" class="stat-pill">0条</span>
         <span id="syncBadge" class="sync-pill">同步中</span>
         <span id="playStatus" class="status-inline"></span>
@@ -264,15 +272,17 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </footer>
 </div>
 
-<!-- ==================== TikTok 满屏刷句模式 V13.0 ==================== -->
+<!-- ==================== TikTok 满屏刷句模式 V13.1 ==================== -->
 <div id="tkOverlay" class="tk-overlay">
   <div class="tk-top">
     <div class="tk-top-row">
       <div class="tk-top-left">
         <button id="tkExitBtn" class="tk-nav-btn">📋</button>
-        <button id="tkVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.0</button>
+        <button id="tkVerBtn" class="ver-pill" title="点击检查更新与版本说明">V13.1</button>
         <span id="tkTotalReadsPill" class="tk-total-pill">🔊 0</span>
+        <span id="tkComboPill" class="tk-combo-pill">🔥 x0</span>
         <button id="tkFavOnlyBtn" class="tk-nav-btn" title="只听红心重点句">🔥 全部</button>
+        <button id="tkRescueBtn" class="tk-nav-btn" title="拯救濒危句(0~30次且3天未碰)">⏳ 待救</button>
         <button id="tkCueBtn" class="tk-nav-btn" title="连读/吞音高亮聚焦">✨ 连读</button>
       </div>
       <div class="tk-top-right">
@@ -324,10 +334,10 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </div>
 </div>
 
-<!-- 每日使用时长 + 连胜 + 今日目标曲线图弹窗 -->
+<!-- 统计、听感报告卡、勋章墙与连续打卡弹窗 -->
 <div id="statsModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📈 学习统计与连续打卡</h3>
+    <h3 class="modal-title">📈 学习统计、听感报告与勋章墙</h3>
     <div class="stats-summary">
       <div class="stats-card">
         <div id="todayMinVal" class="stats-num">0 分钟</div>
@@ -335,7 +345,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       </div>
       <div class="stats-card">
         <div id="streakVal" class="stats-num streak">0 天</div>
-        <div class="stats-lbl">🔥 连续打卡(≥10m)</div>
+        <div class="stats-lbl">🔥 连续打卡(含护盾)</div>
       </div>
       <div class="stats-card">
         <div id="weekMinVal" class="stats-num">0 分钟</div>
@@ -344,11 +354,13 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     </div>
     <div class="goal-bar-wrap">
       <div class="goal-head">
-        <span>🎯 今日目标进度（20 分钟）</span>
+        <span>🎯 今日目标（20 分钟）</span>
         <span id="goalPctText">0%</span>
       </div>
       <div class="goal-track"><div id="goalFill" class="goal-fill"></div></div>
+      <div id="reportDiffText" class="modal-hint">距离今日目标还差 20 分钟</div>
     </div>
+    <div class="badge-wall" id="medalWall"></div>
     <div class="chart-wrap">
       <svg id="usageChartSvg" viewBox="0 0 320 140" style="width:100%;height:auto;display:block"></svg>
     </div>
@@ -365,8 +377,12 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     <div id="verCheckStatus" class="update-status">正在检查线上最新版本...</div>
     <div class="changelog-box">
       <div class="cl-item">
-        <div class="cl-ver">V13.0（当前大版本）</div>
-        <div class="cl-desc">右滑归档并降权、左滑彻底删除；移除语法总览卡片；新增低次数优先热身、连读高亮聚焦、同句变速对比、归档池批量召回；强化息屏保活与 MediaSession 控制台。</div>
+        <div class="cl-ver">V13.1（当前）</div>
+        <div class="cl-desc">分层震动触感反馈；热力升段仪式感；连击 Combo(10/25/50)；盲盒彩蛋句插队；重点池通关进度；拯救濒危句倒计时池；听感报告卡、勋章墙与周累计断签护盾。</div>
+      </div>
+      <div class="cl-item">
+        <div class="cl-ver">V13.0</div>
+        <div class="cl-desc">右滑归档降权、左滑彻底删除；移除语法总览；低次数优先热身、连读高亮聚焦、同句变速对比、归档池批量召回。</div>
       </div>
     </div>
     <div class="modal-footer">
@@ -376,7 +392,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </div>
 </div>
 
-<!-- 倍速选择抽屉（含 0.75x 慢速拆解） -->
 <div id="tkRateSheetMask" class="tk-sheet-mask">
   <div class="tk-sheet">
     <div class="tk-sheet-title">⚡ 选择朗读速度（同句变速对比）</div>
@@ -392,7 +407,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </div>
 </div>
 
-<!-- 定时自动关闭抽屉（最后 30 秒渐弱） -->
 <div id="tkTimerSheetMask" class="tk-sheet-mask">
   <div class="tk-sheet">
     <div class="tk-sheet-title">⏱ 睡前定时关闭（最后 30 秒音量渐弱）</div>
@@ -415,7 +429,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 <div id="floatingPill" class="floating-pill" title="点击定位当前朗读句">🔊 0 次</div>
 <div id="toast" class="toast"><span id="toastText"></span><button id="toastUndoBtn">撤销</button></div>
 
-<!-- 微软 Azure 配置弹窗 -->
 <div id="azureModal" class="modal-mask">
   <div class="modal-box">
     <h3 class="modal-title">⚙ 微软 Azure 神经语音配置（☁ 自动云同步）</h3>
@@ -425,7 +438,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       <input id="azKeyInput" class="modal-input" type="password" placeholder="粘贴你的 Azure Speech KEY 1">
     </div>
     <div class="modal-field">
-      <label for="azRegionInput">服务区域（全小写无空格，如 eastasia / southeastasia / eastus2）</label>
+      <label for="azRegionInput">服务区域（全小写无空格）</label>
       <input id="azRegionInput" class="modal-input" type="text" placeholder="例如：eastasia">
     </div>
     <div class="modal-field">
@@ -447,7 +460,6 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   </div>
 </div>
 
-<!-- 添加句子弹窗 -->
 <div id="addModal" class="modal-mask">
   <div class="modal-box">
     <h3 class="modal-title">➕ 新增英文短语 / 句子</h3>
@@ -463,7 +475,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V13.0';
+  const APP_VERSION = 'V13.1';
   const DAILY_GOAL_MIN = 20;
   const STREAK_MIN = 10;
   const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
@@ -487,7 +499,10 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   let dailyUsage = loadLS('en_vocab_daily_usage_v1', {});
   let themeMode = loadLS('en_vocab_theme_mode_v13', 'auto');
   let tkFavOnly = Boolean(loadLS('en_vocab_tk_fav_only_v13', false));
+  let tkRescueOnly = false;
   let tkCueFocus = Boolean(loadLS('en_vocab_tk_cue_focus_v13', true));
+  let bestCombo = Number(loadLS('en_vocab_best_combo_v131', 0)) || 0;
+  let favSeenSet = new Set(loadLS('en_vocab_fav_seen_v131', []));
 
   let azureCfg = loadLS('en_vocab_azure_cfg_v1', null)
     || loadLS('azure_tts_cfg', null)
@@ -540,6 +555,8 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   let tkCurRound = 0;
   let tkHadInteract = false;
   let tkPaused = false;
+  let tkCombo = 0;
+  let tkStepCounter = 0;
 
   const $ = id => document.getElementById(id);
 
@@ -549,7 +566,33 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   function escapeXml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;'); }
   function repeat3x(t) { const c = String(t || '').trim().replace(/[;\s]+$/, ''); return c ? `${c} ${c} ${c}` : ''; }
   function effectiveRate() { return tempSpeedActive ? 1.5 : speechRate; }
-  function vibe(ms = 15) { try { if ('vibrate' in navigator) navigator.vibrate(ms); } catch {} }
+
+  // === V13.1 分层震动触感引擎 ===
+  const HAPTICS = {
+    tap: 12,
+    archive: 18,
+    heart: [18, 40, 22],
+    gift: [10, 30, 10],
+    tierUp: [15, 35, 15, 35, 45],
+    combo: [20, 50, 35],
+    delete: [30, 40, 30]
+  };
+  function vibePattern(type = 'tap') {
+    try {
+      if (!('vibrate' in navigator)) return;
+      const p = HAPTICS[type] ?? HAPTICS.tap;
+      navigator.vibrate(p);
+    } catch {}
+  }
+
+  function getHeatTier(c) {
+    const n = Number(c) || 0;
+    if (n >= 500) return 3;
+    if (n >= 150) return 2;
+    if (n >= 50) return 1;
+    return 0;
+  }
+  const TIER_NAMES = ['蓝段·初听', '绿段·熟悉', '红段·巩固', '黑段·烙印'];
 
   function isDarkNow() {
     if (themeMode === 'dark') return true;
@@ -567,6 +610,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     themeMode = THEME_STEPS[(THEME_STEPS.indexOf(themeMode) + 1) % THEME_STEPS.length];
     saveLS('en_vocab_theme_mode_v13', themeMode);
     applyTheme();
+    vibePattern('tap');
     showToast(themeMode === 'light' ? '☀️ 白天模式' : (themeMode === 'dark' ? '🌙 黑夜模式' : '🌓 20:00 后自动护眼'), false);
     if (viewMode === 'tiktok' && tkHistory[tkPos]) refreshCountPillAndColor(stats[tkHistory[tkPos].key]);
     else render(true);
@@ -599,6 +643,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     isPureMode = Boolean(on);
     $('tkOverlay').classList.toggle('pure-mode', isPureMode);
     if (tkHistory[tkPos] && stats[tkHistory[tkPos].key]) autoFitTkFontSize(dedupePhrase(stats[tkHistory[tkPos].key].text));
+    vibePattern('tap');
     showToast(isPureMode ? '✨ 纯净模式（双指缩小退出）' : '已退出纯净模式', false);
   }
 
@@ -607,17 +652,42 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
   function getTodayMins() { return Math.round(((Number(dailyUsage[getTodayStr()]) || 0) / 60) * 10) / 10; }
+  function calcWeekMins() {
+    let sum = 0;
+    for (let i = -6; i <= 0; i++) sum += Number(dailyUsage[getTodayStr(i)]) || 0;
+    return Math.round((sum / 60) * 10) / 10;
+  }
+  // 连续打卡 + 周累计 >= 120 分钟断签护盾
   function calcStreakDays() {
-    let s = 0;
+    const shieldAvailable = calcWeekMins() >= 120;
+    let s = 0, usedShield = false;
     for (let i = 0; i < 365; i++) {
       const sec = Number(dailyUsage[getTodayStr(-i)]) || 0;
       if (sec >= STREAK_MIN * 60) s++;
       else if (i === 0) continue;
+      else if (shieldAvailable && !usedShield && s >= 7) { usedShield = true; s++; }
       else break;
     }
     return s;
   }
   function updateGoalMiniUI() { if ($('tkGoalMini')) $('tkGoalMini').textContent = `今日 ${Math.floor(getTodayMins())}/${DAILY_GOAL_MIN}m`; }
+  function updateComboUI() {
+    if ($('tkComboPill')) $('tkComboPill').textContent = `🔥 x${tkCombo}`;
+  }
+  function bumpCombo() {
+    tkCombo++;
+    if (tkCombo > bestCombo) { bestCombo = tkCombo; saveLS('en_vocab_best_combo_v131', bestCombo); }
+    updateComboUI();
+    if (tkCombo === 10 || tkCombo === 25 || tkCombo === 50 || tkCombo % 100 === 0) {
+      vibePattern('combo');
+      showToast(`🔥 连击 x${tkCombo}！最高纪录 x${bestCombo}`, false);
+    }
+  }
+  function resetComboOnBreak() {
+    if (tkCombo >= 5) showToast(`已保存本轮连击 x${tkCombo}（最佳 x${bestCombo}）`, false);
+    tkCombo = 0; updateComboUI();
+  }
+
   setInterval(() => {
     if (isPlaying && !isPaused && !tkPaused && !document.hidden) {
       const k = getTodayStr();
@@ -634,11 +704,27 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       days.push({ label: k.slice(5), mins: Math.round(((Number(dailyUsage[k]) || 0) / 60) * 10) / 10 });
     }
     const todayM = days[days.length - 1].mins;
+    const streak = calcStreakDays();
+    const weekM = Math.round(days.reduce((s, d) => s + d.mins, 0) * 10) / 10;
     $('todayMinVal').textContent = `${todayM} 分`;
-    $('streakVal').textContent = `${calcStreakDays()} 天`;
-    $('weekMinVal').textContent = `${Math.round(days.reduce((s, d) => s + d.mins, 0) * 10) / 10} 分`;
+    $('streakVal').textContent = `${streak} 天`;
+    $('weekMinVal').textContent = `${weekM} 分`;
     const pct = Math.min(100, Math.round((todayM / DAILY_GOAL_MIN) * 100));
     $('goalPctText').textContent = `${pct}%`; $('goalFill').style.width = `${pct}%`;
+    const diff = Math.max(0, Math.round((DAILY_GOAL_MIN - todayM) * 10) / 10);
+    const favCnt = Object.values(stats).filter(x => x && !x.archived && x.fav).length;
+    $('reportDiffText').textContent = diff > 0
+      ? `听感报告：重点句 ${favCnt} 条 · 最佳连击 x${bestCombo} · 距目标还差 ${diff} 分钟`
+      : `听感报告：今日目标已达成！重点句 ${favCnt} 条 · 最佳连击 x${bestCombo}`;
+
+    const medals = [
+      { name: '首破百次', ok: getPersistentTotal() >= 100 },
+      { name: '单日30分', ok: todayM >= 30 },
+      { name: '连胜7天', ok: streak >= 7 },
+      { name: '周盾激活', ok: weekM >= 120 },
+      { name: '连击25+', ok: bestCombo >= 25 }
+    ];
+    $('medalWall').innerHTML = medals.map(m => `<span class="medal-chip ${m.ok ? 'on' : ''}">${m.ok ? '🏅 ' : '🔒 '}${m.name}</span>`).join('');
 
     const maxM = Math.max(5, ...days.map(d => d.mins));
     const W = 320, H = 140, padL = 24, padR = 16, padT = 18, padB = 26;
@@ -905,20 +991,34 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     }
   }
 
-  // 低次数优先热身 + 权重加权抽样
+  // 低次数优先热身 + 濒危句池 + 盲盒彩蛋插队
   function pickOneCandidate(excludeKeys) {
     let allActive = getSortedAll().filter(x => !x.archived);
     if (tkFavOnly) allActive = allActive.filter(x => x.fav);
+    if (tkRescueOnly) {
+      const threeDays = 3 * 86400000, now = Date.now();
+      allActive = allActive.filter(x => Number(x.count || 0) <= 30 && (now - Number(x.last || x.addedAt || 0)) >= threeDays);
+    }
     if (!allActive.length) return null;
+
+    tkStepCounter++;
     const poolBase = allActive.length > excludeKeys.size + 1 ? allActive.filter(x => !excludeKeys.has(x.key)) : allActive;
     const candidates = poolBase.length ? poolBase : allActive;
+
+    // 每 12 句插队 1 条盲盒彩蛋句
+    if (!tkFavOnly && !tkRescueOnly && tkStepCounter % 12 === 0 && candidates.length > 3) {
+      const gift = candidates[Math.floor(Math.random() * candidates.length)];
+      return { key: gift.key, pool: 'gift' };
+    }
+
     const lowCount = candidates.filter(x => Number(x.count || 0) <= 30);
     const unmastered = candidates.filter(x => !x.mastered);
     const roll = Math.random();
-    let targetList = unmastered, poolType = tkFavOnly ? 'fav' : 'focus';
-    if (!tkFavOnly && lowCount.length && roll < 0.35) { targetList = lowCount; poolType = 'warmup'; }
-    else if (!tkFavOnly && roll < 0.55 && candidates.length) { targetList = candidates; poolType = 'wake'; }
+    let targetList = unmastered, poolType = tkFavOnly ? 'fav' : (tkRescueOnly ? 'rescue' : 'focus');
+    if (!tkFavOnly && !tkRescueOnly && lowCount.length && roll < 0.35) { targetList = lowCount; poolType = 'warmup'; }
+    else if (!tkFavOnly && !tkRescueOnly && roll < 0.55 && candidates.length) { targetList = candidates; poolType = 'wake'; }
     else { targetList = unmastered.length ? unmastered : candidates; }
+
     const now = Date.now();
     const scored = targetList.map(it => {
       const baseW = getWeight(it), daysIdle = Math.max(0, (now - Number(it.last || it.addedAt || 0)) / 86400000);
@@ -1070,8 +1170,14 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   }
   function updateFavOnlyBtnUI() {
     const btn = $('tkFavOnlyBtn');
-    btn.textContent = tkFavOnly ? '❤️ 重点池' : '🔥 全部';
+    const favList = Object.values(stats).filter(x => x && !x.archived && x.fav);
+    const done = favList.filter(x => favSeenSet.has(normalize(x.text))).length;
+    btn.textContent = tkFavOnly ? `❤️ ${done}/${favList.length}` : '🔥 全部';
     btn.className = tkFavOnly ? 'tk-nav-btn fav-on' : 'tk-nav-btn';
+  }
+  function updateRescueBtnUI() {
+    const btn = $('tkRescueBtn');
+    btn.className = tkRescueOnly ? 'tk-nav-btn active-cue' : 'tk-nav-btn';
   }
   function updateCueBtnUI() {
     const btn = $('tkCueBtn');
@@ -1275,12 +1381,12 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     viewMode = mode; saveLS('en_vocab_view_mode_v1', viewMode);
     if (viewMode === 'tiktok') {
       stopPlay(true); $('tkOverlay').classList.add('open'); $('floatingPill').style.display = 'none';
-      updateTotalReadsDisplay(); updateAutoPlayBtnUI(); updateFavOnlyBtnUI(); updateCueBtnUI(); updateRateUI(); updateGoalMiniUI();
+      updateTotalReadsDisplay(); updateComboUI(); updateAutoPlayBtnUI(); updateFavOnlyBtnUI(); updateRescueBtnUI(); updateCueBtnUI(); updateRateUI(); updateGoalMiniUI();
       if (tkPos < 0 || !tkHistory[tkPos] || !stats[tkHistory[tkPos].key] || stats[tkHistory[tkPos].key].archived) tkLoadNext(autoPlay);
       else { renderTiktokCard(); refillQueue(); if (autoPlay) tkStartPlayCurrent(); }
       preCacheAllActive();
     } else {
-      settleCurrentTiktokFeedback(); stopPlay(true);
+      resetComboOnBreak(); settleCurrentTiktokFeedback(); stopPlay(true);
       $('tkOverlay').classList.remove('open'); $('floatingPill').style.display = 'inline-flex'; render(false);
     }
   }
@@ -1300,6 +1406,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       tkHistory.push(next); if (tkHistory.length > 60) tkHistory.shift(); tkPos = tkHistory.length - 1;
     }
     tkEnterTs = Date.now(); tkRoundsDone = 0; tkCurRound = 0; tkHadInteract = false;
+    if (tkHistory[tkPos]?.pool === 'gift') { vibePattern('gift'); showToast('🎁 触发盲盒彩蛋句！', false); }
     animateTkCard(); renderTiktokCard(); refillQueue(); if (autoPlay) tkStartPlayCurrent();
   }
 
@@ -1321,17 +1428,19 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   }
 
   function renderTiktokCard() {
-    updateTotalReadsDisplay(); updateGoalMiniUI();
+    updateTotalReadsDisplay(); updateGoalMiniUI(); updateFavOnlyBtnUI();
     const entry = tkHistory[tkPos], item = entry ? stats[entry.key] : null;
     if (!item || item.archived) {
-      $('tkCtx').textContent = tkFavOnly ? '重点池暂无句子，双击屏幕红心即可添加！' : '暂无在读句子，请点左上角「📋」添加或同步。';
+      $('tkCtx').textContent = tkRescueOnly ? '暂无濒危句（0~30次且3天未碰），继续加油！' : (tkFavOnly ? '重点池暂无句子，双击屏幕红心即可添加！' : '暂无在读句子，请点左上角「📋」添加或同步。');
       $('tkZh').textContent = ''; $('tkWords').innerHTML = ''; $('tkCountPill').textContent = '本句 0 次';
       $('tkRoundPill').textContent = '空闲'; $('tkLoopFill').style.width = '0%'; return;
     }
     const wObj = { key: entry.key, ...item }, heat = getHeat(Number(wObj.count || 0));
 
     const weightVal = Math.round(getWeight(wObj)), poolEl = $('tkPoolBadge');
-    if (entry.pool === 'fav' || wObj.fav) { poolEl.textContent = `❤️ 重点·${weightVal}`; poolEl.className = 'tk-chip'; }
+    if (entry.pool === 'gift') { poolEl.textContent = `🎁 彩蛋·${weightVal}`; poolEl.className = 'tk-chip gift'; }
+    else if (entry.pool === 'rescue') { poolEl.textContent = `⏳ 待救·${weightVal}`; poolEl.className = 'tk-chip wake'; }
+    else if (entry.pool === 'fav' || wObj.fav) { poolEl.textContent = `❤️ 重点·${weightVal}`; poolEl.className = 'tk-chip'; }
     else if (entry.pool === 'warmup') { poolEl.textContent = `🌱 热身·${weightVal}`; poolEl.className = 'tk-chip check'; }
     else if (entry.pool === 'wake') { poolEl.textContent = `⏰ 唤醒·${weightVal}`; poolEl.className = 'tk-chip wake'; }
     else { poolEl.textContent = `🔥 攻坚·${weightVal}`; poolEl.className = 'tk-chip'; }
@@ -1392,10 +1501,30 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
         consecutiveErrors = 0;
         if (stats[entry.key]) {
           tkRoundsDone++;
+          bumpCombo();
+          const oldTier = getHeatTier(stats[entry.key].count || 0);
           if (Number(stats[entry.key].count || 0) < MAX_READ_COUNT) {
             stats[entry.key].count = Math.min(MAX_READ_COUNT, Number(stats[entry.key].count || 0) + 1);
             stats[entry.key].last = Date.now();
             totalReads = getPersistentTotal() + 1;
+            const newTier = getHeatTier(stats[entry.key].count || 0);
+            if (newTier > oldTier) {
+              vibePattern('tierUp');
+              const cardEl = $('tkCard');
+              cardEl.classList.add('tier-flash');
+              setTimeout(() => cardEl.classList.remove('tier-flash'), 650);
+              showToast(`🎉 升入 ${TIER_NAMES[newTier]}！`, false);
+            }
+            if (stats[entry.key].fav) {
+              favSeenSet.add(entry.key);
+              const favList = Object.values(stats).filter(x => x && !x.archived && x.fav);
+              if (favList.length && favSeenSet.size >= favList.length) {
+                favSeenSet.clear();
+                vibePattern('combo');
+                showToast('🏆 本轮重点池已通关，重新开始！', false);
+              }
+              saveLS('en_vocab_fav_seen_v131', Array.from(favSeenSet));
+            }
             refreshCountPillAndColor(stats[entry.key]);
             updateTotalReadsDisplay();
             saveAllLocal();
@@ -1414,6 +1543,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 
   function tkTogglePause() {
     if (!tkPaused) {
+      resetComboOnBreak();
       tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio();
       $('tkPauseBadge').textContent = '⏸ 已暂停'; $('tkPauseBadge').style.display = 'flex';
       renderTiktokCard(); updateMediaSession(`听力为王 ${APP_VERSION}`, '已暂停');
@@ -1422,21 +1552,20 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 
   function tkToggleFavHeart() {
     const entry = tkHistory[tkPos]; if (!entry || !stats[entry.key]) return;
-    vibe(18);
+    vibePattern('heart');
     const it = stats[entry.key];
     it.fav = true;
     it.weight = Math.min(350, Math.round(getWeight(it)) + 40);
     it.mastered = false; it.last = Date.now();
-    saveAllLocal(); pushSupabase(true); refreshCountPillAndColor(it);
+    saveAllLocal(); pushSupabase(true); refreshCountPillAndColor(it); updateFavOnlyBtnUI();
     const pop = $('tkHeartPop'); pop.textContent = '❤️'; pop.classList.add('show');
     setTimeout(() => pop.classList.remove('show'), 480);
     showToast('❤️ 已设为重点强化（权重 +40）', false);
   }
 
-  // 右滑 = 归档并降权
   function archiveAndDownweight(key) {
     if (!stats[key]) return;
-    vibe(15); pushHistory('归档降权');
+    vibePattern('archive'); pushHistory('归档降权');
     const it = stats[key], oldW = Math.round(getWeight(it));
     it.archived = true; it.mastered = true;
     it.weight = Math.max(5, Math.round(oldW * 0.25));
@@ -1447,32 +1576,25 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     if (viewMode === 'tiktok') tkLoadNext(true);
   }
 
-  // 左滑 = 彻底删除
   function deleteItemPermanently(key) {
     if (!stats[key]) return;
-    vibe(20); pushHistory('彻底删除');
-    const now = Date.now();
-    deletedMap[key] = now;
+    vibePattern('delete'); pushHistory('彻底删除');
+    deletedMap[key] = Date.now();
     delete stats[key];
     saveAllLocal(); pushSupabase(true); render(true);
     showToast('🗑 已彻底删除', true);
     if (viewMode === 'tiktok') tkLoadNext(true);
   }
 
-  // 归档池批量召回
   function restoreAllArchived() {
     const archKeys = Object.keys(stats).filter(k => stats[k] && stats[k].archived);
     if (!archKeys.length) return;
-    pushHistory('批量恢复归档');
-    archKeys.forEach(k => {
-      stats[k].archived = false;
-      stats[k].weight = Math.max(80, Math.round(getWeight(stats[k])));
-    });
+    vibePattern('tap'); pushHistory('批量恢复归档');
+    archKeys.forEach(k => { stats[k].archived = false; stats[k].weight = Math.max(80, Math.round(getWeight(stats[k]))); });
     saveAllLocal(); pushSupabase(true); render(false);
     showToast(`♻ 已恢复 ${archKeys.length} 条归档句子`, true);
   }
 
-  // === 手势引擎：右滑归档降权 / 左滑彻底删除 / 双击红心 / 长按1.5x / 双指放大纯净模式 ===
   (() => {
     const stage = $('tkStage'), card = $('tkCard'), hintBg = $('tkSwipeHintBg'), speedToast = $('tkSpeedToast');
     let sy = 0, sx = 0, dx = 0, dy = 0, swipeDir = '', moved = false, holdTimer = null, isHolding = false, sheetOpenedDuringHold = false;
@@ -1488,7 +1610,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
       dx = 0; dy = 0; swipeDir = ''; moved = false; isHolding = false; sheetOpenedDuringHold = false;
       clearTimeout(holdTimer);
       holdTimer = setTimeout(() => {
-        if (!moved && !isPinching) { vibe(15); isHolding = true; tempSpeedActive = true; player.playbackRate = 1.5; updateRateUI(); speedToast.style.display = 'block'; }
+        if (!moved && !isPinching) { vibePattern('tap'); isHolding = true; tempSpeedActive = true; player.playbackRate = 1.5; updateRateUI(); speedToast.style.display = 'block'; }
       }, 350);
     }, { passive: true });
 
@@ -1641,16 +1763,21 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
   $('restoreArchivedBtn').onclick = restoreAllArchived;
   $('listThemeBtn').onclick = cycleTheme;
   $('tkThemeBtn').onclick = cycleTheme;
-  $('tkCueBtn').onclick = () => { tkCueFocus = !tkCueFocus; saveLS('en_vocab_tk_cue_focus_v13', tkCueFocus); updateCueBtnUI(); renderTiktokCard(); };
+  $('tkCueBtn').onclick = () => { tkCueFocus = !tkCueFocus; saveLS('en_vocab_tk_cue_focus_v13', tkCueFocus); updateCueBtnUI(); vibePattern('tap'); renderTiktokCard(); };
+  $('tkRescueBtn').onclick = () => {
+    tkRescueOnly = !tkRescueOnly; if (tkRescueOnly) tkFavOnly = false;
+    updateRescueBtnUI(); updateFavOnlyBtnUI(); vibePattern('tap'); tkUpcoming = []; refillQueue(); tkLoadNext(true);
+  };
   $('tkFavOnlyBtn').onclick = () => {
-    tkFavOnly = !tkFavOnly; saveLS('en_vocab_tk_fav_only_v13', tkFavOnly);
-    updateFavOnlyBtnUI(); tkUpcoming = []; refillQueue();
+    tkFavOnly = !tkFavOnly; if (tkFavOnly) tkRescueOnly = false;
+    saveLS('en_vocab_tk_fav_only_v13', tkFavOnly);
+    updateFavOnlyBtnUI(); updateRescueBtnUI(); vibePattern('tap'); tkUpcoming = []; refillQueue();
     if (tkFavOnly && (!tkHistory[tkPos] || !stats[tkHistory[tkPos].key]?.fav)) tkLoadNext(true);
     else renderTiktokCard();
   };
 
   $('listStatsBtn').onclick = openStatsModal;
-  $('tkStatsBtn').onclick = openStatsModal;
+  $('tkStatsBtn').onclick = () => { resetComboOnBreak(); openStatsModal(); };
   $('statsCloseBtn').onclick = () => { $('statsModal').style.display = 'none'; };
   $('statsModal').onclick = e => { if (e.target === $('statsModal')) $('statsModal').style.display = 'none'; };
 
@@ -1662,11 +1789,11 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
 
   $('enterTiktokBtn').onclick = () => setViewMode('tiktok', true);
   $('tkExitBtn').onclick = () => setViewMode('list', false);
-  $('tkAutoPlayBtn').onclick = () => { tkAutoAdvance = !tkAutoAdvance; saveLS('en_vocab_tk_auto_advance_v12', tkAutoAdvance); updateAutoPlayBtnUI(); renderTiktokCard(); };
+  $('tkAutoPlayBtn').onclick = () => { tkAutoAdvance = !tkAutoAdvance; saveLS('en_vocab_tk_auto_advance_v12', tkAutoAdvance); updateAutoPlayBtnUI(); vibePattern('tap'); renderTiktokCard(); };
   $('tkRateBtn').onclick = () => $('tkRateSheetMask').classList.add('open');
   $('tkRateSheetClose').onclick = () => $('tkRateSheetMask').classList.remove('open');
   $('tkRateSheetMask').onclick = e => { if (e.target === $('tkRateSheetMask')) $('tkRateSheetMask').classList.remove('open'); };
-  $('tkRateGrid').querySelectorAll('button').forEach(btn => { btn.onclick = () => { setSpeechRate(btn.dataset.rate); $('tkRateSheetMask').classList.remove('open'); }; });
+  $('tkRateGrid').querySelectorAll('button').forEach(btn => { btn.onclick = () => { setSpeechRate(btn.dataset.rate); vibePattern('tap'); $('tkRateSheetMask').classList.remove('open'); }; });
 
   $('tkTimerBtn').onclick = () => $('tkTimerSheetMask').classList.add('open');
   $('tkTimerSheetClose').onclick = () => $('tkTimerSheetMask').classList.remove('open');
@@ -1733,7 +1860,7 @@ html.dark .tk-slim-heat{background:linear-gradient(90deg,#60a5fa 0%,#4ade80 33%,
     }
   });
 
-  updateEngineBtnUI(); updateAutoPlayBtnUI(); updateFavOnlyBtnUI(); updateCueBtnUI(); updateRateUI(); updateGoalMiniUI(); render(false);
+  updateEngineBtnUI(); updateComboUI(); updateAutoPlayBtnUI(); updateFavOnlyBtnUI(); updateRescueBtnUI(); updateCueBtnUI(); updateRateUI(); updateGoalMiniUI(); render(false);
   if (viewMode === 'tiktok') setViewMode('tiktok', true);
   pullSupabase(false);
 })();

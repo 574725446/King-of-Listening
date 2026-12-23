@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="听力为王 V12.1">
-<title>听力为王 V12.1</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V12.2">
+<title>听力为王 V12.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior:none}
@@ -101,7 +101,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .mp3-pick-item:hover{background:#eef2ff}
 .mp3-pick-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#000}
 
-/* ==================== TikTok 满屏自适应刷句模式 V12.1 ==================== */
+/* ==================== TikTok 满屏自适应刷句模式 V12.2 ==================== */
 .tk-overlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:500;background:#fff;display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none}
 .tk-overlay.open{display:flex}
 .tk-top{display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;z-index:10;flex-shrink:0}
@@ -113,7 +113,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .tk-pool-badge.check{background:#e6f4e6;color:#008000}
 .tk-cache-badge{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ecfdf5;color:#059669;white-space:nowrap}
 
-/* 遍数渐变色带 */
 .tk-heat-legend{display:flex;flex-direction:column;gap:3px;width:100%;padding-top:2px}
 .tk-heat-bar{position:relative;height:8px;width:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb 0%,#16a34a 33%,#ef4444 68%,#111827 100%)}
 .tk-heat-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #2563eb;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:left .25s ease,border-color .25s ease}
@@ -129,22 +128,19 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .tk-count-pill{font-size:14px;font-weight:900;padding:4px 11px;border-radius:999px;border:1.5px solid transparent}
 .tk-round-pill{font-size:12px;font-weight:800;color:#475569;background:#f1f5f9;padding:4px 10px;border-radius:999px}
 .tk-body-center{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;overflow-y:auto;padding-bottom:6px}
-.tk-words{width:100%;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start;justify-content:center;align-content:center;padding:4px 0}
-.tk-words .word-col{cursor:default}
+.tk-words{width:100%;display:flex;flex-wrap:wrap;gap:12px 8px;align-items:flex-start;justify-content:center;align-content:center;padding:4px 0}
+.tk-words .word-col{cursor:default;max-width:100%}
 .tk-words .word-col:hover{background:transparent}
 .tk-words .w-r1{font-size:var(--tk-auto-size, 32px);line-height:1.18}
-.tk-words .w-r2{font-size:12px}
-.tk-words .w-r3{font-size:11.5px}
-.tk-words .w-r4{font-size:11px;color:#6d28d9;font-weight:800}
+.tk-words .w-r2{font-size:11.5px}
+.tk-words .w-r3{font-size:11px}
+.tk-words .w-r4{font-size:10.5px;color:#6d28d9;font-weight:700;background:#f5f3ff;padding:1px 5px;border-radius:4px;margin-top:2px;white-space:normal;text-align:center;line-height:1.25}
 .tk-ctx{width:100%;border-left:4px solid #0000ff;background:#f8faff;padding:9px 11px;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.45;color:#334155;user-select:text;flex-shrink:0}
 
 .tk-notes-box{width:100%;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .tk-note-card{width:100%;border-radius:11px;padding:8px 11px;font-size:12.5px;line-height:1.48;text-align:left}
-.tk-note-card.roots{background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95}
 .tk-note-card.grammar{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
 .tk-note-title{font-weight:900;font-size:12px;margin-bottom:4px;display:flex;align-items:center;gap:4px}
-.tk-chip-list{display:flex;flex-wrap:wrap;gap:5px}
-.tk-chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.88);font-weight:700;font-size:11.5px}
 .tk-grammar-item{margin-top:3px}
 .tk-grammar-item:first-child{margin-top:0}
 
@@ -168,7 +164,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill">V12.1</span>
+        <span class="ver-pill">V12.2</span>
         <span id="totalItemsBadge" class="stat-pill">0条</span>
         <span id="syncBadge" class="sync-pill">同步中</span>
         <span id="playStatus" class="status-inline"></span>
@@ -198,7 +194,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <option value="20">20条/页</option>
         <option value="40">40条/页</option>
       </select>
-      <div class="mobile-tip">👆 右滑=已掌握 · 左滑=归档 · 长按=直接删除（可点顶部撤销）</div>
+      <div class="mobile-tip">👆 右滑=已掌握 · 左滑=归档 · 长按=直接删除（点顶部撤销）</div>
     </div>
   </header>
 
@@ -211,17 +207,18 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   </footer>
 </div>
 
-<!-- ==================== TikTok 满屏自适应刷句模式 V12.1 ==================== -->
+<!-- ==================== TikTok 满屏自适应刷句模式 V12.2 ==================== -->
 <div id="tkOverlay" class="tk-overlay">
   <div class="tk-top">
     <div class="tk-top-row">
       <div class="tk-top-left">
         <button id="tkExitBtn" class="btn">📋 列表</button>
-        <span class="ver-pill">V12.1</span>
+        <span class="ver-pill">V12.2</span>
         <span id="tkTotalReadsPill" class="tk-total-pill">🔊 总 0 次</span>
         <span id="tkCacheBadge" class="tk-cache-badge" style="display:none">⚡秒播</span>
       </div>
       <div class="tk-top-right">
+        <button id="tkUndoBtn" class="btn warn" disabled>↩ 撤销</button>
         <button id="tkAutoPlayBtn" class="btn autoplay-off" title="关：一直单曲；开：读完遍数自动切下句">自动连播: 关</button>
         <button id="tkSyncBtn" class="btn">🔄</button>
       </div>
@@ -232,11 +229,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <button id="tkRateBtn" class="btn primary">1.0x</button>
         <button id="tkEngineBtn" class="btn azure">🎙微软</button>
       </div>
-      <div class="tk-top-right">
-        <button id="tkUndoBtn" class="btn warn" disabled>↩ 撤销</button>
-      </div>
     </div>
-    <!-- 渐变色带：颜色代表朗读遍数 -->
     <div class="tk-heat-legend">
       <div class="tk-heat-bar">
         <div id="tkHeatDot" class="tk-heat-dot" style="left:0%"></div>
@@ -264,17 +257,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <div id="tkWords" class="tk-words"></div>
         <div id="tkCtx" class="tk-ctx"></div>
         <div id="tkNotesBox" class="tk-notes-box">
-          <div id="tkRootsCard" class="tk-note-card roots" style="display:none">
-            <div class="tk-note-title">🌱 词根词缀拆解</div>
-            <div id="tkRootsList" class="tk-chip-list"></div>
-          </div>
           <div id="tkGrammarCard" class="tk-note-card grammar" style="display:none">
             <div class="tk-note-title">📘 语法结构分析</div>
             <div id="tkGrammarList"></div>
           </div>
         </div>
       </div>
-      <div class="tk-gesture-footer">上滑下句 · 下滑上句 · 右滑掌握 · 左滑归档 · 单击播/停 · 长按删除</div>
+      <div class="tk-gesture-footer">上滑下句 · 下滑上句 · 右滑掌握 · 左滑归档 · 单击播/停 · 长按直接删</div>
     </div>
     <div id="tkPauseBadge" class="tk-pause-badge">⏸ 已暂停</div>
     <div id="tkHeartPop" class="tk-heart-pop">✅</div>
@@ -353,7 +342,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V12.1';
+  const APP_VERSION = 'V12.2';
   const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_o7Cx8zafNUQkxFsAYgLdCw_tyec9RcA';
   const SYNC_ROW_ID = 'default_user';
@@ -404,7 +393,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   const memAudioUrlCache = new Map();
   const inflightFetchMap = new Map();
 
-  // 全局单例播放器
   const player = new Audio();
   player.preload = 'auto';
   player.playsInline = true;
@@ -452,10 +440,10 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const scale = Math.min(1.2, Math.max(0.85, w / 390));
 
     let base = 32;
-    if (wordsCnt <= 2 && len <= 16) base = 40;
-    else if (wordsCnt <= 4 && len <= 28) base = 35;
+    if (wordsCnt <= 2 && len <= 16) base = 42;
+    else if (wordsCnt <= 4 && len <= 28) base = 36;
     else if (wordsCnt <= 7 && len <= 45) base = 30;
-    else if (wordsCnt <= 12 && len <= 75) base = 25;
+    else if (wordsCnt <= 12 && len <= 75) base = 26;
     else if (wordsCnt <= 18 && len <= 115) base = 22;
     else base = 19;
 
@@ -542,7 +530,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     playTimer = setTimeout(() => { if (sid === playSessionId) onDone(); }, 380);
   }
 
-  // === 扩充版：词根词缀 + 连读分析 + 语法结构分析 ===
+  // === 词根词缀（直接紧贴在每个单词正下方显示） + 连读 + 语法分析 ===
   const PREFIXES = [
     {p:'under',m:'不足/在下'},{p:'over',m:'过度/在上'},{p:'inter',m:'之间/互相'},{p:'trans',m:'跨越/转变'},
     {p:'super',m:'超级/之上'},{p:'anti',m:'反/抗'},{p:'auto',m:'自动'},{p:'semi',m:'半'},{p:'multi',m:'多'},
@@ -552,12 +540,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     {p:'de',m:'去除/向下'},{p:'ex',m:'向外/前任'},{p:'in',m:'向内/不'},{p:'im',m:'向内/不'},{p:'co',m:'共同'}
   ];
   const SUFFIXES = [
-    {s:'isation',m:'化(名)'},{s:'ization',m:'化(名)'},{s:'ation',m:'动作/状态(名)'},{s:'ition',m:'状态(名)'},
-    {s:'ment',m:'结果(名)'},{s:'ness',m:'性质(名)'},{s:'ship',m:'关系/身份(名)'},{s:'able',m:'可…的(形)'},
-    {s:'ible',m:'可…的(形)'},{s:'less',m:'无…的(形)'},{s:'ful',m:'充满…的(形)'},{s:'tion',m:'状态(名)'},
+    {s:'isation',m:'化(名)'},{s:'ization',m:'化(名)'},{s:'ation',m:'动作(名)'},{s:'ition',m:'状态(名)'},
+    {s:'ment',m:'结果(名)'},{s:'ness',m:'性质(名)'},{s:'ship',m:'关系(名)'},{s:'able',m:'可…的'},
+    {s:'ible',m:'可…的'},{s:'less',m:'无…的'},{s:'ful',m:'充满…的'},{s:'tion',m:'状态(名)'},
     {s:'sion',m:'状态(名)'},{s:'ally',m:'…地(副)'},{s:'ance',m:'状态(名)'},{s:'ence',m:'状态(名)'},
-    {s:'ing',m:'正在/动名'},{s:'ous',m:'有…性质(形)'},{s:'ive',m:'倾向…的(形)'},{s:'ist',m:'…者(名)'},
-    {s:'ism',m:'主义(名)'},{s:'ize',m:'使…化(动)'},{s:'ise',m:'使…化(动)'},{s:'fy',m:'使…(动)'},
+    {s:'ing',m:'进行/动名'},{s:'ous',m:'有…性质'},{s:'ive',m:'倾向…的'},{s:'ist',m:'…者(名)'},
+    {s:'ism',m:'主义(名)'},{s:'ize',m:'使…化'},{s:'ise',m:'使…化'},{s:'fy',m:'使…(动)'},
     {s:'ity',m:'性质(名)'},{s:'al',m:'…的(形)'},{s:'er',m:'人/物'},{s:'or',m:'人/物'},{s:'ly',m:'…地(副)'},{s:'ed',m:'过去/被动'}
   ];
   const ROOTS = [
@@ -565,49 +553,35 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     {r:'dict',m:'说'},{r:'voc',m:'声音/叫'},{r:'scrib',m:'写'},{r:'script',m:'写'},{r:'graph',m:'写/画'},
     {r:'port',m:'运/带'},{r:'fer',m:'带/拿'},{r:'mit',m:'送/发'},{r:'miss',m:'送/发'},{r:'duc',m:'引导'},
     {r:'duct',m:'引导'},{r:'tract',m:'拉/抽'},{r:'press',m:'压'},{r:'vert',m:'转'},{r:'vers',m:'转'},
-    {r:'struct',m:'建造'},{r:'form',m:'形状/形成'},{r:'ject',m:'投/掷'},{r:'pend',m:'悬挂/花费'},
-    {r:'pos',m:'放置'},{r:'pon',m:'放置'},{r:'sta',m:'站/立'},{r:'sist',m:'站/坚持'},{r:'mov',m:'动'},
-    {r:'mot',m:'动'},{r:'cred',m:'相信'},{r:'fac',m:'做/制造'},{r:'fact',m:'做/制造'},{r:'fect',m:'做/制造'},
+    {r:'struct',m:'建造'},{r:'form',m:'形/构成'},{r:'ject',m:'投/掷'},{r:'pend',m:'悬/花费'},
+    {r:'pos',m:'放'},{r:'pon',m:'放'},{r:'sta',m:'站/立'},{r:'sist',m:'站/坚持'},{r:'mov',m:'动'},
+    {r:'mot',m:'动'},{r:'cred',m:'信'},{r:'fac',m:'做/制'},{r:'fact',m:'做/制'},{r:'fect',m:'做/制'},
     {r:'cap',m:'拿/抓'},{r:'cept',m:'拿/取'},{r:'ceive',m:'拿/收'},{r:'ten',m:'握/保持'},{r:'tain',m:'握/保持'},
     {r:'viv',m:'活'},{r:'vit',m:'生命'},{r:'bio',m:'生命'},{r:'geo',m:'地'},{r:'tele',m:'远'},
     {r:'chron',m:'时间'},{r:'temp',m:'时间'},{r:'log',m:'言/学科'},{r:'path',m:'情感/病'},{r:'phil',m:'爱'},
     {r:'psych',m:'心理'},{r:'sens',m:'感觉'},{r:'sent',m:'感觉'},{r:'sign',m:'记号/签'},{r:'solv',m:'解开'},
-    {r:'spec',m:'看/种类'},{r:'spir',m:'呼吸'},{r:'tact',m:'接触'},{r:'tend',m:'伸展/趋向'},{r:'volv',m:'卷/转'},
+    {r:'spec',m:'看/种类'},{r:'spir',m:'呼吸'},{r:'tact',m:'接触'},{r:'tend',m:'伸/趋向'},{r:'volv',m:'卷/转'},
     {r:'gen',m:'产生/种'},{r:'gnos',m:'知道'},{r:'grad',m:'步/级'},{r:'gress',m:'走/进'},{r:'nov',m:'新'},
-    {r:'nat',m:'出生/自然'},{r:'ped',m:'脚'},{r:'pel',m:'推/驱'},{r:'puls',m:'推/搏动'},{r:'rupt',m:'破/断'},
+    {r:'nat',m:'生/自然'},{r:'ped',m:'脚'},{r:'pel',m:'推/驱'},{r:'puls',m:'推/搏'},{r:'rupt',m:'破/断'},
     {r:'sci',m:'知道'},{r:'sec',m:'切/跟'},{r:'sequ',m:'跟随'},{r:'serv',m:'服务/保持'},{r:'sim',m:'相似'},
     {r:'val',m:'价值/强'},{r:'var',m:'变化'},{r:'veni',m:'来'},{r:'vent',m:'来'},{r:'ver',m:'真实'}
   ];
 
+  // 为单个单词生成尽量详尽的词根词缀小字（前缀 + 词根 + 后缀）
   function getWordSplitHint(w) {
     const c = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
     if (c.length < 4) return '';
-    for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) return `${x.p}(${x.m}) + ${c.slice(x.p.length)}`;
-    for (const x of SUFFIXES) if (c.endsWith(x.s) && c.length - x.s.length >= 3) return `${c.slice(0, c.length - x.s.length)} + ${x.s}(${x.m})`;
-    for (const x of ROOTS) if (c.includes(x.r) && c.length >= x.r.length + 1) return `根:${x.r}(${x.m})`;
-    return '';
-  }
-
-  function extractSentenceRoots(text) {
-    const tokens = String(text || '').toLowerCase().match(/[a-z]{4,}/g) || [];
-    const seenWords = new Set();
-    const results = [];
-    for (const w of tokens) {
-      if (seenWords.has(w)) continue;
-      seenWords.add(w);
-      const parts = [];
-      for (const x of PREFIXES) {
-        if (w.startsWith(x.p) && w.length - x.p.length >= 3) { parts.push(`前缀 ${x.p}- (${x.m})`); break; }
-      }
-      for (const x of ROOTS) {
-        if (w.includes(x.r) && w.length >= x.r.length + 1) { parts.push(`词根 -${x.r}- (${x.m})`); break; }
-      }
-      for (const x of SUFFIXES) {
-        if (w.endsWith(x.s) && w.length - x.s.length >= 3) { parts.push(`后缀 -${x.s} (${x.m})`); break; }
-      }
-      if (parts.length) results.push(`${w}：${parts.join(' · ')}`);
+    const parts = [];
+    for (const x of PREFIXES) {
+      if (c.startsWith(x.p) && c.length - x.p.length >= 3) { parts.push(`${x.p}(${x.m})`); break; }
     }
-    return results.slice(0, 8);
+    for (const x of ROOTS) {
+      if (c.includes(x.r) && c.length >= x.r.length + 1) { parts.push(`根${x.r}(${x.m})`); break; }
+    }
+    for (const x of SUFFIXES) {
+      if (c.endsWith(x.s) && c.length - x.s.length >= 3) { parts.push(`+${x.s}(${x.m})`); break; }
+    }
+    return parts.join(' ');
   }
 
   function analyzeGrammar(text) {
@@ -707,7 +681,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (tkRoundsDone === 0 && stayMs < 2500 && !tkHadInteract) { w = Math.max(15, w - 25); changed = true; }
     else if (tkRoundsDone >= 3 || tkHadInteract) {
       w = Math.min(300, w + (tkHadInteract ? 28 : 18));
-      if (item.mastered && tkRoundsDone >= 3) { item.mastered = false; showToast('🔁 检测到该句生疏，已重新加入攻坚池', false); }
+      if (item.mastered && tkRoundsDone >= 3) item.mastered = false;
       changed = true;
     }
     if (changed) { item.weight = Math.round(w); saveAllLocal(); pushSupabase(false); }
@@ -943,13 +917,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   function syncUndoBtns() {
     const dis = !historyStack.length;
-    $('undoBtn').disabled = dis; $('undoBtn').textContent = `↩ 撤销(${historyStack.length})`;
-    $('tkUndoBtn').disabled = dis; $('tkUndoBtn').textContent = `↩ 撤销(${historyStack.length})`;
+    $('undoBtn').disabled = dis; $('undoBtn').textContent = historyStack.length ? `↩ 撤销(${historyStack.length})` : '↩ 撤销';
+    $('tkUndoBtn').disabled = dis; $('tkUndoBtn').textContent = historyStack.length ? `↩ 撤销(${historyStack.length})` : '↩ 撤销';
   }
 
   function pushHistory(label) {
     historyStack.push({ label, stats: JSON.parse(JSON.stringify(stats)), muted: JSON.parse(JSON.stringify(mutedMap)), del: JSON.parse(JSON.stringify(deletedMap)) });
-    if (historyStack.length > 8) historyStack.shift();
+    if (historyStack.length > 10) historyStack.shift();
     syncUndoBtns();
   }
 
@@ -961,16 +935,15 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveAllLocal(); pushSupabase(true); syncUndoBtns();
     render(true);
     if (viewMode === 'tiktok') renderTiktokCard();
-    showToast(`↩ 已撤销「${prev.label}」`, false);
   }
 
   let toastT = null;
-  function showToast(msg, showUndo = true) {
+  function showToast(msg, showUndo = false) {
     $('toastText').textContent = msg;
     $('toastUndoBtn').style.display = (showUndo && historyStack.length) ? 'inline-block' : 'none';
     $('toast').style.display = 'flex';
     clearTimeout(toastT);
-    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3500);
+    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3000);
   }
 
   // === 语音引擎 ===
@@ -1112,7 +1085,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     finally { isExportingMp3 = false; $('mp3Btn').disabled = false; $('mp3Btn').textContent = '🎵 MP3'; }
   }
 
-  // === 核心播放引擎（复用全局单例 player） ===
+  // === 核心播放引擎 ===
   function stopAudio() {
     try { player.pause(); player.onended = null; player.onerror = null; } catch {}
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
@@ -1209,7 +1182,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (!skipRender) render(true);
   }
 
-  // === 列表模式连播（网页端不变） ===
   function playFrom(startIdx, randomMode) {
     stopPlay(true);
     const list = getVisibleList();
@@ -1260,7 +1232,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     step();
   }
 
-  // ==================== TikTok 满屏自适应刷句模式 V12.1 ====================
+  // ==================== TikTok 满屏自适应刷句模式 V12.2 ====================
   function setViewMode(mode, autoPlay = true) {
     viewMode = mode;
     saveLS('en_vocab_view_mode_v1', viewMode);
@@ -1318,7 +1290,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   }
 
   function tkLoadPrev() {
-    if (tkPos <= 0) { showToast('已经是第一条刷到的句子', false); return; }
+    if (tkPos <= 0) return;
     settleCurrentTiktokFeedback();
     tkPos--;
     tkEnterTs = Date.now();
@@ -1338,7 +1310,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       $('tkCountPill').textContent = '本句 0 次';
       $('tkRoundPill').textContent = '空闲';
       $('tkCacheBadge').style.display = 'none';
-      $('tkRootsCard').style.display = 'none';
       $('tkGrammarCard').style.display = 'none';
       return;
     }
@@ -1385,16 +1356,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     });
     $('tkWords').replaceChildren(frag);
 
-    // 渲染丰富词根词缀卡片
-    const rootHints = extractSentenceRoots(ctxText + ' ' + singleDisplay);
-    if (rootHints.length) {
-      $('tkRootsCard').style.display = 'block';
-      $('tkRootsList').innerHTML = rootHints.map(r => `<span class="tk-chip">${r}</span>`).join('');
-    } else {
-      $('tkRootsCard').style.display = 'none';
-    }
-
-    // 渲染语法结构分析卡片
     const grammarTips = analyzeGrammar(ctxText || singleDisplay);
     if (grammarTips.length) {
       $('tkGrammarCard').style.display = 'block';
@@ -1479,13 +1440,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveAllLocal(); pushSupabase(true);
     if (withPop) {
       const pop = $('tkHeartPop'); pop.textContent = '✅'; pop.classList.add('show');
-      setTimeout(() => pop.classList.remove('show'), 480);
+      setTimeout(() => pop.classList.remove('show'), 420);
     }
-    showToast('✅ 已掌握（右滑）', true);
-    setTimeout(() => tkLoadNext(true), 260);
+    setTimeout(() => tkLoadNext(true), 220);
   }
 
-  // === TikTok 双向手势：上滑下句 / 下滑上句 / 右滑掌握 / 左滑归档 / 单击播停 / 长按删除 ===
+  // === TikTok 双向手势：上滑下句 / 下滑上句 / 右滑掌握 / 左滑归档 / 单击播停 / 长按直接删（无弹窗） ===
   (() => {
     const stage = $('tkStage'), card = $('tkCard'), hintBg = $('tkSwipeHintBg');
     let sy = 0, sx = 0, dx = 0, dy = 0, swipeDir = '', moved = false, longT = null, longFired = false;
@@ -1579,7 +1539,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     }
   }
 
-  // === 核心数据操作 ===
+  // === 核心数据操作（App 刷句模式静默执行，无弹窗，靠顶部撤销按钮回退） ===
   function toggleMaster(key, vIdx) {
     if (!stats[key]) return;
     const wasPlaying = isPlaying;
@@ -1589,7 +1549,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     stats[key].weight = stats[key].mastered ? Math.max(12, Math.round(getWeight(stats[key]) * 0.35)) : 120;
     stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    showToast(stats[key].mastered ? '✅ 已标记掌握' : '已取消掌握');
     if (wasPlaying && getVisibleList().length) playFrom(Math.min(vIdx, getVisibleList().length - 1), isRandom);
   }
 
@@ -1602,13 +1561,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (willArch) stats[key].mastered = true;
     stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    if (viewMode === 'tiktok') { showToast('🗑 已归档（左滑）', true); tkLoadNext(true); return; }
+    if (viewMode === 'tiktok') { tkLoadNext(true); return; }
     const nextList = getVisibleList();
     if (willArch && nextList.length && filterMode !== 'archived') {
       const nextIdx = Math.min(vIdx, nextList.length - 1);
-      showToast(`🗑 已归档留存，自动连读 #${nextIdx + 1}`);
       playFrom(nextIdx, isRandom);
-    } else showToast(willArch ? '已归档留存' : '已恢复在读');
+    }
   }
 
   function hardDeleteItem(key, vIdx) {
@@ -1619,13 +1577,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     delete stats[key]; delete mutedMap[key];
     deletedMap[key] = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    if (viewMode === 'tiktok') { showToast(`💥 已删除「${shortTitle}」`); tkLoadNext(true); return; }
+    if (viewMode === 'tiktok') { tkLoadNext(true); return; }
     const nextList = getVisibleList();
     if (nextList.length && filterMode !== 'archived') {
       const nextIdx = Math.min(vIdx, nextList.length - 1);
-      showToast(`💥 已删除，自动连读 #${nextIdx + 1}`);
       playFrom(nextIdx, isRandom);
-    } else showToast('💥 已彻底删除');
+    }
   }
 
   function addPhrase(raw) {
@@ -1829,7 +1786,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveLS('en_vocab_tk_auto_advance_v12', tkAutoAdvance);
     updateAutoPlayBtnUI();
     renderTiktokCard();
-    showToast(tkAutoAdvance ? '已开启：自动连播（读完遍数切下句）' : '已关闭：保持单句重复不跳转', false);
   };
   $('tkRateBtn').onclick = cycleRate;
   $('tkEngineBtn').onclick = cycleEngine;

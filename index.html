@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -10,7 +10,7 @@
 <title>听力为王</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior:none}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior:none}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding:8px 10px 64px}
 .top,.pager{width:100%;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(23,32,51,.06)}
 .top{margin-bottom:8px;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(255,255,255,.95)}
@@ -99,10 +99,10 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .mp3-pick-item:hover{background:#eef2ff}
 .mp3-pick-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#000}
 
-/* ==================== TikTok 全屏刷句模式 ==================== */
-.tk-overlay{position:fixed;inset:0;z-index:500;background:#f8fafc;display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none}
+/* ==================== TikTok 满屏自适应刷句模式 ==================== */
+.tk-overlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:500;background:#fff;display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none}
 .tk-overlay.open{display:flex}
-.tk-top{display:flex;flex-direction:column;gap:6px;padding:8px 12px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;z-index:10}
+.tk-top{display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.96);border-bottom:1px solid #e2e8f0;z-index:10;flex-shrink:0}
 .tk-top-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .tk-top-left,.tk-top-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .tk-total-pill{font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;background:#eff6ff;color:#0000ff;border:1.5px solid #bfdbfe;white-space:nowrap}
@@ -111,24 +111,25 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .tk-pool-badge.check{background:#e6f4e6;color:#008000}
 .tk-cache-badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ecfdf5;color:#059669;white-space:nowrap}
 
-.tk-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:14px 12px;overflow:hidden;touch-action:none}
-.tk-card{width:100%;max-width:640px;max-height:100%;overflow-y:auto;background:#fff;border-radius:22px;padding:20px 16px;box-shadow:0 12px 36px rgba(15,23,42,.08);border:2px solid #e2e8f0;display:flex;flex-direction:column;gap:14px;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .2s ease;overscroll-behavior:contain}
-.tk-card.speaking{border-color:#0000ff}
-.tk-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tk-stage{flex:1;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;padding:0;overflow:hidden;touch-action:none}
+.tk-card{width:100%;height:100%;max-width:720px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .2s ease;overflow:hidden}
+.tk-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0}
 .tk-count-pill{font-size:14px;font-weight:900;padding:4px 11px;border-radius:999px;border:1.5px solid transparent}
 .tk-round-pill{font-size:12px;font-weight:800;color:#475569;background:#f1f5f9;padding:4px 10px;border-radius:999px}
-.tk-ctx{border-left:4px solid #0000ff;background:#f8faff;padding:9px 12px;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.5;color:#334155;user-select:text}
-.tk-words{display:flex;flex-wrap:wrap;gap:10px 6px;align-items:flex-start;justify-content:center;padding:8px 0}
-.tk-words .w-r1{font-size:var(--tk-font-size, 28px);line-height:1.22}
-.tk-words .w-r2{font-size:11.5px}
-.tk-words .w-r3{font-size:11px}
-.tk-words .w-r4{font-size:11px}
-.tk-pause-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.76);color:#fff;font-size:15px;font-weight:800;padding:12px 20px;border-radius:999px;display:none;align-items:center;gap:6px;pointer-events:none;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.tk-body-center{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;width:100%;overflow-y:auto}
+.tk-ctx{width:100%;border-left:4px solid #0000ff;background:#f8faff;padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;color:#334155;user-select:text;flex-shrink:0}
+.tk-words{width:100%;display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-start;justify-content:center;align-content:center;padding:6px 0}
+.tk-words .w-r1{font-size:var(--tk-auto-size, 32px);line-height:1.18}
+.tk-words .w-r2{font-size:12px}
+.tk-words .w-r3{font-size:11.5px}
+.tk-words .w-r4{font-size:11.5px}
+.tk-pause-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.74);color:#fff;font-size:15px;font-weight:800;padding:12px 22px;border-radius:999px;display:none;align-items:center;gap:6px;pointer-events:none;z-index:15;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 .tk-heart-pop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.4);font-size:68px;opacity:0;pointer-events:none;z-index:20;transition:transform .35s cubic-bezier(.18,.89,.32,1.28),opacity .35s ease}
 .tk-heart-pop.show{transform:translate(-50%,-50%) scale(1.15);opacity:1}
 
-.tk-bottom{padding:10px 12px 18px;background:rgba(255,255,255,.95);border-top:1px solid #e2e8f0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
-.tk-actions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;width:100%}
+.tk-bottom{padding:10px 12px max(16px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e2e8f0;display:flex;flex-direction:column;align-items:center;gap:7px;z-index:10;flex-shrink:0}
+.tk-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:520px}
+.tk-actions .btn{flex:1;padding:9px 4px;font-size:13px;text-align:center}
 .tk-guide{font-size:11px;color:#64748b;text-align:center}
 
 @media (max-width:768px), (hover:none) and (pointer:coarse){
@@ -136,7 +137,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   .card-side{display:none!important}
   .mobile-tip{display:block}
   .item-card{padding:10px 11px}
-  .item-card .w-r1{font-size:var(--mobile-list-font, 20px)}
 }
 </style>
 </head>
@@ -164,8 +164,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     <div class="controls">
       <button id="repeatBtn" class="btn primary">🔁 10遍</button>
       <button id="rateBtn" class="btn primary">⚡ 1.0x</button>
-      <button id="fontDownBtn" class="btn" title="缩小句字号">A-</button>
-      <button id="fontUpBtn" class="btn" title="放大句字号">A+</button>
       <button id="prevBtn" class="btn" title="Alt+Shift+J">⏮</button>
       <button id="playBtn" class="btn primary">▶ 连读</button>
       <button id="pauseBtn" class="btn warn" style="display:none" title="Alt+Shift+K">⏸</button>
@@ -190,7 +188,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   </footer>
 </div>
 
-<!-- ==================== TikTok 全屏刷句模式（默认单曲循环） ==================== -->
+<!-- ==================== TikTok 满屏自适应刷句模式 ==================== -->
 <div id="tkOverlay" class="tk-overlay">
   <div class="tk-top">
     <div class="tk-top-row">
@@ -201,19 +199,10 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <span id="tkCacheBadge" class="tk-cache-badge" style="display:none">⚡ 秒播</span>
       </div>
       <div class="tk-top-right">
-        <button id="tkSyncBtn" class="btn">🔄</button>
-      </div>
-    </div>
-    <div class="tk-top-row">
-      <div class="tk-top-left">
-        <button id="tkFontDownBtn" class="btn">A-</button>
-        <button id="tkFontUpBtn" class="btn">A+</button>
         <button id="tkRateBtn" class="btn primary">1.0x</button>
         <button id="tkEngineBtn" class="btn azure">🎙微软</button>
-      </div>
-      <div class="tk-top-right">
-        <span class="btn single-loop" style="cursor:default">🔂 单曲循环</span>
         <button id="tkUndoBtn" class="btn warn" disabled>↩ 撤销</button>
+        <button id="tkSyncBtn" class="btn">🔄</button>
       </div>
     </div>
   </div>
@@ -221,13 +210,15 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   <div id="tkStage" class="tk-stage">
     <div id="tkCard" class="tk-card">
       <div class="tk-card-meta">
-        <span id="tkCountPill" class="tk-count-pill">🔊 0 次</span>
-        <span id="tkRoundPill" class="tk-round-pill">点击屏幕开始朗读</span>
+        <span id="tkCountPill" class="tk-count-pill">本句 0 次</span>
+        <span id="tkRoundPill" class="tk-round-pill">🔂 单曲循环</span>
       </div>
-      <div id="tkCtx" class="tk-ctx"></div>
-      <div id="tkWords" class="tk-words"></div>
+      <div id="tkBodyCenter" class="tk-body-center">
+        <div id="tkWords" class="tk-words"></div>
+        <div id="tkCtx" class="tk-ctx"></div>
+      </div>
     </div>
-    <div id="tkPauseBadge" class="tk-pause-badge">▶ 点击屏幕朗读</div>
+    <div id="tkPauseBadge" class="tk-pause-badge">⏸ 已暂停</div>
     <div id="tkHeartPop" class="tk-heart-pop">✅</div>
   </div>
 
@@ -239,7 +230,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       <button id="tkHardDelBtn" class="btn danger">💥 删</button>
       <button id="tkNextBtn" class="btn primary">⬇ 下句</button>
     </div>
-    <div class="tk-guide">单曲循环不乱跳 · 上滑下句 · 下滑上句 · 单击播/停 · 双击掌握 · 删除免确认随时可撤销</div>
+    <div class="tk-guide">满屏自适应 · 单曲循环 · 上滑下句 · 下滑上句 · 单击暂停 · 双击掌握</div>
   </div>
 </div>
 
@@ -343,7 +334,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   let pageSize = Number(loadLS('en_vocab_page_size_v1', 10)) || 10;
   let repeatCount = Number(loadLS('en_vocab_repeat_count_v1', 10)) || 10;
-  let tkFontSize = Number(loadLS('en_vocab_tk_font_size_v1', 28)) || 28;
   let rateIdx = 0;
   let speechRate = RATE_STEPS[0];
   let filterIdx = 0;
@@ -366,7 +356,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   const memAudioUrlCache = new Map();
   const inflightFetchMap = new Map();
 
-  // TikTok 刷句状态
+  // TikTok 刷句状态（默认直接自动朗读）
   let tkHistory = [];
   let tkUpcoming = [];
   let tkPos = -1;
@@ -374,7 +364,8 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   let tkRoundsDone = 0;
   let tkCurRound = 0;
   let tkHadInteract = false;
-  let tkPaused = true; // 手机端初始等待点击解锁声音，绝不无声空转
+  let tkPaused = false;
+  let tkWaitingAutoplayUnlock = false;
 
   const $ = id => document.getElementById(id);
 
@@ -390,11 +381,38 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` === dayStr;
   }
 
-  function applyFontSize() {
-    tkFontSize = Math.max(16, Math.min(44, tkFontSize));
-    document.documentElement.style.setProperty('--tk-font-size', tkFontSize + 'px');
-    document.documentElement.style.setProperty('--mobile-list-font', Math.max(15, tkFontSize - 6) + 'px');
-    saveLS('en_vocab_tk_font_size_v1', tkFontSize);
+  // 智能铺满屏幕字号计算：根据词数和字符数自动匹配最佳字号，无需手动调节
+  function autoFitTkFontSize(singleText) {
+    const clean = String(singleText || '').trim();
+    const len = clean.length;
+    const wordsCnt = clean.split(/\s+/).filter(Boolean).length;
+    const w = window.innerWidth || 390;
+    const h = window.innerHeight || 780;
+    const scale = Math.min(1.25, Math.max(0.85, w / 390));
+
+    let base = 36;
+    if (wordsCnt <= 2 && len <= 16) base = 46;
+    else if (wordsCnt <= 4 && len <= 28) base = 40;
+    else if (wordsCnt <= 7 && len <= 45) base = 34;
+    else if (wordsCnt <= 12 && len <= 75) base = 28;
+    else if (wordsCnt <= 18 && len <= 115) base = 24;
+    else base = 20;
+
+    if (h < 680) base = Math.round(base * 0.88);
+    let size = Math.round(base * scale);
+    document.documentElement.style.setProperty('--tk-auto-size', size + 'px');
+
+    // 二次微调：如果内容仍超出中间容器高度，自动逐步缩小直至完全铺满且不溢出
+    requestAnimationFrame(() => {
+      const container = $('tkBodyCenter');
+      if (!container) return;
+      let guard = 0;
+      while (container.scrollHeight > container.clientHeight + 4 && size > 17 && guard < 12) {
+        size -= 2;
+        document.documentElement.style.setProperty('--tk-auto-size', size + 'px');
+        guard++;
+      }
+    });
   }
 
   // 去除 3 遍重复，只保留单句
@@ -442,7 +460,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     try { db.transaction('mp3s', 'readwrite').objectStore('mp3s').put(blob, key); } catch {}
   }
 
-  // 0.45 秒静音 WAV（用于息屏连播保活）
   const SILENT_WAV_URL = (() => {
     const sr = 8000, n = 3600, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
     const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
@@ -613,7 +630,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     } finally { prefetchRunning = false; }
   }
 
-  // === Supabase 同步（含空词库保护，绝不覆盖清空云端） ===
+  // === Supabase 同步（含空词库保护锁） ===
   let pushTimer = null;
   function pushSupabase(immediate) {
     clearTimeout(pushTimer);
@@ -630,7 +647,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           };
         }
       });
-      if (!Object.keys(items).length) return; // 空词库保护锁
+      if (!Object.keys(items).length) return;
       $('syncBadge').textContent = '同步中...';
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, {
@@ -708,8 +725,10 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
             if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads);
             saveAllLocal();
             render(true);
-            if (viewMode === 'tiktok' && tkPos < 0) tkLoadNext(false);
-            else if (viewMode === 'tiktok') renderTiktokCard();
+            if (viewMode === 'tiktok') {
+              if (tkPos < 0) tkLoadNext(true); // 拉取完数据直接自动朗读！
+              else renderTiktokCard();
+            }
           }
           $('syncBadge').textContent = '☁ 已同步';
         } catch { $('syncBadge').textContent = '离线'; }
@@ -798,7 +817,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     $('toastUndoBtn').style.display = (showUndo && historyStack.length) ? 'inline-block' : 'none';
     $('toast').style.display = 'flex';
     clearTimeout(toastT);
-    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 4200);
+    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 4000);
   }
 
   // === 语音引擎 ===
@@ -940,7 +959,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     finally { isExportingMp3 = false; $('mp3Btn').disabled = false; $('mp3Btn').textContent = '🎵 MP3'; }
   }
 
-  // === 核心播放引擎（防无声空转：被拦截/失败时明确停止并提示） ===
+  // === 核心播放引擎 ===
   function stopAudio() {
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.onended = null; activeAudio.onerror = null; activeAudio.src = ''; } catch {}
@@ -957,7 +976,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     return list[0] || null;
   }
 
-  // status: 'ok' | 'blocked' | 'error'
   function speakOnce(text, sid, onDone) {
     const clean = String(text || '').replace(/["“”()[\]]/g, '').trim();
     if (!clean) { onDone('error'); return; }
@@ -991,7 +1009,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       if (p && typeof p.catch === 'function') {
         p.catch(err => {
           if (err && (err.name === 'NotAllowedError' || /user.*gesture|interact/i.test(err.message || ''))) {
-            fin('blocked'); // 手机拦截自动播放，停止并等待用户点一下
+            fin('blocked');
           } else {
             fallbackFn();
           }
@@ -1079,14 +1097,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
       speakOnce(spoken, sid, status => {
         if (!isPlaying || sid !== playSessionId) return;
-        if (status === 'blocked') {
+        if (status === 'blocked' || status === 'error') {
           stopPlay();
-          showToast('请点击句子卡片解锁手机音频播放', false);
-          return;
-        }
-        if (status === 'error') {
-          stopPlay();
-          showToast('朗读失败（请检查网络或切换发音引擎），已停止防止空转', false);
+          if (status === 'error') showToast('朗读失败（请检查网络或切换引擎）', false);
           return;
         }
         if (stats[item.key] && Number(stats[item.key].count || 0) < MAX_READ_COUNT) {
@@ -1105,8 +1118,8 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     step();
   }
 
-  // ==================== TikTok 全屏刷句模式（纯单曲循环，绝不自动乱跳） ====================
-  function setViewMode(mode, autoPlay) {
+  // ==================== TikTok 满屏刷句模式（打开自动朗读 + 满屏自适应） ====================
+  function setViewMode(mode, autoPlay = true) {
     viewMode = mode;
     saveLS('en_vocab_view_mode_v1', viewMode);
     if (viewMode === 'tiktok') {
@@ -1120,7 +1133,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         renderTiktokCard();
         refillAndPrefetchQueue();
         if (autoPlay) tkStartPlayCurrent();
-        else { tkPaused = true; $('tkPauseBadge').style.display = 'flex'; }
       }
     } else {
       settleCurrentTiktokFeedback();
@@ -1134,7 +1146,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   function animateTkCard(dir) {
     const card = $('tkCard');
     card.style.transition = 'none';
-    card.style.transform = `translateY(${dir === 'up' ? '44px' : '-44px'})`;
+    card.style.transform = `translateY(${dir === 'up' ? '40px' : '-40px'})`;
     card.style.opacity = '0.25';
     void card.offsetHeight;
     card.style.transition = 'transform .2s cubic-bezier(.22,1,.36,1),opacity .2s ease';
@@ -1160,7 +1172,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     renderTiktokCard();
     refillAndPrefetchQueue();
     if (autoPlay) tkStartPlayCurrent();
-    else { tkPaused = true; $('tkPauseBadge').style.display = 'flex'; }
   }
 
   function tkLoadPrev() {
@@ -1179,9 +1190,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const entry = tkHistory[tkPos];
     const item = entry ? stats[entry.key] : null;
     if (!item || item.archived) {
-      $('tkCtx').textContent = '暂无在读句子，请点左上角「📋 列表」添加或取消归档。';
+      $('tkCtx').textContent = '暂无在读句子，请点左上角「📋 列表」添加或同步。';
       $('tkWords').innerHTML = '';
-      $('tkCountPill').textContent = '🔊 0 次';
+      $('tkCountPill').textContent = '本句 0 次';
       $('tkRoundPill').textContent = '空闲';
       $('tkCacheBadge').style.display = 'none';
       return;
@@ -1203,10 +1214,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     cntPill.style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
 
     $('tkRoundPill').textContent = tkPaused
-      ? '⏸ 已暂停（单击屏幕朗读）'
+      ? '⏸ 已暂停'
       : `🔂 单曲循环 · 第 ${Math.max(1, tkCurRound)} 遍${wObj.mastered ? ' · 已掌握' : ''}`;
     $('tkMasterBtn').textContent = wObj.mastered ? '↩ 取消掌握' : '✅ 掌握';
-    $('tkCard').className = 'tk-card' + (!tkPaused && isPlaying ? ' speaking' : '');
 
     $('tkCtx').textContent = (wObj.contexts && wObj.contexts[0]) || dedupePhrase(wObj.originalText || wObj.text);
 
@@ -1235,6 +1245,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       frag.appendChild(el);
     });
     $('tkWords').replaceChildren(frag);
+    autoFitTkFontSize(singleDisplay);
   }
 
   function tkStartPlayCurrent() {
@@ -1244,7 +1255,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     clearTimeout(playTimer); clearTimeout(watchdogTimer);
     stopAudio();
     const sid = playSessionId;
-    isPlaying = true; tkPaused = false; activeKey = entry.key;
+    isPlaying = true; tkPaused = false; tkWaitingAutoplayUnlock = false; activeKey = entry.key;
     $('tkPauseBadge').style.display = 'none';
 
     function loopStep() {
@@ -1260,16 +1271,17 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       speakOnce(spoken, sid, status => {
         if (viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
         if (status === 'blocked') {
-          tkPaused = true; isPlaying = false;
+          // 若系统强制拦截首次自动播放，静默等待用户任意轻触即刻解锁播放
+          tkPaused = true; isPlaying = false; tkWaitingAutoplayUnlock = true;
+          $('tkPauseBadge').textContent = '▶ 轻触屏幕开始朗读';
           $('tkPauseBadge').style.display = 'flex';
-          renderTiktokCard();
           return;
         }
         if (status === 'error') {
           tkPaused = true; isPlaying = false;
+          $('tkPauseBadge').textContent = '⏸ 加载失败，点屏幕重试';
           $('tkPauseBadge').style.display = 'flex';
           renderTiktokCard();
-          showToast('录音加载失败，已暂停（点屏幕重试或切换引擎）', false);
           return;
         }
         if (stats[entry.key]) {
@@ -1282,7 +1294,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           }
           $('tkCacheBadge').style.display = (voiceEngine === 'azure' && memAudioUrlCache.has(getAzureCacheKey(spoken))) ? 'inline-block' : 'none';
         }
-        // 纯单曲循环：永远重复读当前句，不自动跳转，直到你手动上滑切句
         playSilenceGap(sid, () => {
           if (viewMode === 'tiktok' && isPlaying && !tkPaused && sid === playSessionId) loopStep();
         });
@@ -1291,9 +1302,20 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     loopStep();
   }
 
+  // 如果手机浏览器策略拦截了首次自动播放，任意轻触瞬间解锁并开始朗读
+  ['pointerdown', 'touchstart'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (tkWaitingAutoplayUnlock && viewMode === 'tiktok') {
+        tkWaitingAutoplayUnlock = false;
+        tkStartPlayCurrent();
+      }
+    }, { passive: true, capture: true });
+  });
+
   function tkTogglePause() {
     if (!tkPaused) {
       tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio();
+      $('tkPauseBadge').textContent = '⏸ 已暂停';
       $('tkPauseBadge').style.display = 'flex';
       renderTiktokCard();
       updateMediaSession('听力为王', '已暂停');
@@ -1320,14 +1342,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     else renderTiktokCard();
   }
 
-  // === TikTok 触摸手势（删除免确认直接删 + 修复下滑误触发） ===
+  // === TikTok 触摸手势 ===
   (() => {
     const stage = $('tkStage'), card = $('tkCard');
     let sy = 0, sx = 0, dy = 0, swiping = false, moved = false, longT = null, longFired = false;
     let lastTapTs = 0, singleTapT = null;
 
     const cancelLong = () => { if (longT) { clearTimeout(longT); longT = null; } };
-    card.addEventListener('scroll', cancelLong, { passive: true });
 
     stage.addEventListener('touchstart', e => {
       cancelLong();
@@ -1339,7 +1360,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         longFired = true;
         if (navigator.vibrate) navigator.vibrate(35);
         const entry = tkHistory[tkPos];
-        if (entry && stats[entry.key]) hardDeleteItem(entry.key, -1); // 直接删除，免确认！
+        if (entry && stats[entry.key]) hardDeleteItem(entry.key, -1);
       }, 900);
     }, { passive: true });
 
@@ -1386,6 +1407,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       tkTogglePause();
     });
   })();
+
+  window.addEventListener('resize', () => {
+    if (viewMode === 'tiktok' && tkHistory[tkPos] && stats[tkHistory[tkPos].key]) {
+      autoFitTkFontSize(dedupePhrase(stats[tkHistory[tkPos].key].text));
+    }
+  });
 
   function updateFloatingPill() {
     const pill = $('floatingPill');
@@ -1571,7 +1598,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         const layout = document.createElement('div'); layout.className = 'card-layout'; layout.append(main, right);
         card.appendChild(layout);
 
-        // 列表卡片手势（长按免确认直接删，带 touchcancel 修复）
         let sx = 0, sy = 0, dx = 0, swiping = false, moved = false, longTimer = null, longFired = false;
         const clearCardLong = () => { if (longTimer) { clearTimeout(longTimer); longTimer = null; } };
         card.addEventListener('touchstart', e => {
@@ -1639,18 +1665,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     $('tkRateBtn').textContent = `${speechRate}x`;
     if (viewMode === 'tiktok' && speechRate < 1.0) tkHadInteract = true;
   }
-  function changeFontSize(delta) {
-    tkFontSize += delta;
-    applyFontSize();
-    showToast(`字号已调整为 ${tkFontSize}px`, false);
-  }
 
   $('enterTiktokBtn').onclick = () => setViewMode('tiktok', true);
   $('tkExitBtn').onclick = () => setViewMode('list', false);
-  $('fontDownBtn').onclick = () => changeFontSize(-2);
-  $('fontUpBtn').onclick = () => changeFontSize(2);
-  $('tkFontDownBtn').onclick = () => changeFontSize(-2);
-  $('tkFontUpBtn').onclick = () => changeFontSize(2);
   $('tkRateBtn').onclick = cycleRate;
   $('tkEngineBtn').onclick = cycleEngine;
   $('tkSyncBtn').onclick = () => pullSupabase(true);
@@ -1770,10 +1787,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pullSupabase(false); });
 
-  applyFontSize();
   updateEngineBtnUI();
   render(false);
-  if (viewMode === 'tiktok') setViewMode('tiktok', false);
+  if (viewMode === 'tiktok') setViewMode('tiktok', true);
   pullSupabase(false);
 })();
 </script>

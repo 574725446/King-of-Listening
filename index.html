@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="听力为王 V12.2">
-<title>听力为王 V12.2</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V12.3">
+<title>听力为王 V12.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior:none}
@@ -33,6 +33,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#f4f6fa;color:#00
 .btn.warn{background:#fef3c7;color:#92400e}
 .btn.autoplay-on{background:#16a34a;color:#fff}
 .btn.autoplay-off{background:#e2e8f0;color:#334155}
+.btn.timer-on{background:#7c3aed;color:#fff}
 .btn.filter-active{background:#008000;color:#fff}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:12px;background:#f8fafc;color:#000}
@@ -101,7 +102,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .mp3-pick-item:hover{background:#eef2ff}
 .mp3-pick-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#000}
 
-/* ==================== TikTok 满屏自适应刷句模式 V12.2 ==================== */
+/* ==================== TikTok 满屏自适应刷句模式 V12.3 ==================== */
 .tk-overlay{position:fixed;inset:0;width:100vw;height:100dvh;z-index:500;background:#fff;display:none;flex-direction:column;overflow:hidden;user-select:none;touch-action:none;overscroll-behavior:none}
 .tk-overlay.open{display:flex}
 .tk-top{display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;z-index:10;flex-shrink:0}
@@ -118,8 +119,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .tk-heat-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #2563eb;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:left .25s ease,border-color .25s ease}
 .tk-heat-labels{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#475569;padding:0 1px}
 
+/* 轻量级权重变化提示条（无弹窗打断） */
+.tk-weight-bar{display:none;width:100%;padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:700;background:#f1f5f9;color:#334155;line-height:1.35}
+.tk-weight-bar.up{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.tk-weight-bar.down{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+
 .tk-stage{flex:1;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;padding:0;overflow:hidden;touch-action:none}
-.tk-swipe-hint-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:18px;font-weight:900;color:#fff;pointer-events:none;opacity:0;transition:opacity .12s}
+.tk-swipe-hint-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:17px;font-weight:900;color:#fff;pointer-events:none;opacity:0;transition:opacity .12s}
 .tk-swipe-hint-bg.show-master{opacity:1;background:#16a34a}
 .tk-swipe-hint-bg.show-archive{opacity:1;background:#ef4444}
 
@@ -150,6 +156,17 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
 .tk-gesture-footer{font-size:11px;color:#64748b;text-align:center;font-weight:600;flex-shrink:0;padding-top:4px;border-top:1px dashed #e2e8f0}
 
+/* 底部抽屉（倍速 / 定时自动关闭） */
+.tk-sheet-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:700;display:none;align-items:flex-end;justify-content:center}
+.tk-sheet-mask.open{display:flex}
+.tk-sheet{width:100%;max-width:520px;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.tk-sheet-title{font-size:15px;font-weight:900;color:#0f172a;text-align:center}
+.tk-sheet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tk-sheet-btn{border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 6px;background:#f8fafc;color:#0f172a;font-size:14px;font-weight:800;cursor:pointer}
+.tk-sheet-btn.active{background:#0000ff;color:#fff;border-color:#0000ff}
+.tk-sheet-custom{display:flex;gap:8px;align-items:center}
+.tk-sheet-custom input{flex:1;padding:9px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:14px;outline:none}
+
 @media (max-width:768px), (hover:none) and (pointer:coarse){
   .wrap{padding:6px 6px 64px}
   .card-side{display:none!important}
@@ -164,7 +181,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill">V12.2</span>
+        <span class="ver-pill">V12.3</span>
         <span id="totalItemsBadge" class="stat-pill">0条</span>
         <span id="syncBadge" class="sync-pill">同步中</span>
         <span id="playStatus" class="status-inline"></span>
@@ -194,7 +211,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <option value="20">20条/页</option>
         <option value="40">40条/页</option>
       </select>
-      <div class="mobile-tip">👆 右滑=已掌握 · 左滑=归档 · 长按=直接删除（点顶部撤销）</div>
+      <div class="mobile-tip">👆 右滑=已掌握 · 左滑=归档 · 点顶部撤销可恢复</div>
     </div>
   </header>
 
@@ -207,19 +224,19 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   </footer>
 </div>
 
-<!-- ==================== TikTok 满屏自适应刷句模式 V12.2 ==================== -->
+<!-- ==================== TikTok 满屏自适应刷句模式 V12.3 ==================== -->
 <div id="tkOverlay" class="tk-overlay">
   <div class="tk-top">
     <div class="tk-top-row">
       <div class="tk-top-left">
         <button id="tkExitBtn" class="btn">📋 列表</button>
-        <span class="ver-pill">V12.2</span>
+        <span class="ver-pill">V12.3</span>
         <span id="tkTotalReadsPill" class="tk-total-pill">🔊 总 0 次</span>
         <span id="tkCacheBadge" class="tk-cache-badge" style="display:none">⚡秒播</span>
       </div>
       <div class="tk-top-right">
         <button id="tkUndoBtn" class="btn warn" disabled>↩ 撤销</button>
-        <button id="tkAutoPlayBtn" class="btn autoplay-off" title="关：一直单曲；开：读完遍数自动切下句">自动连播: 关</button>
+        <button id="tkTimerBtn" class="btn">⏱ 定时</button>
         <button id="tkSyncBtn" class="btn">🔄</button>
       </div>
     </div>
@@ -227,7 +244,10 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       <div class="tk-top-left">
         <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
         <button id="tkRateBtn" class="btn primary">1.0x</button>
-        <button id="tkEngineBtn" class="btn azure">🎙微软</button>
+        <span class="btn azure" style="cursor:default">🎙 微软美音</span>
+      </div>
+      <div class="tk-top-right">
+        <button id="tkAutoPlayBtn" class="btn autoplay-off" title="关：一直单曲；开：读完遍数自动切下句">自动连播: 关</button>
       </div>
     </div>
     <div class="tk-heat-legend">
@@ -241,12 +261,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <span style="color:#111827">500+ 黑·烙印</span>
       </div>
     </div>
+    <div id="tkWeightBar" class="tk-weight-bar"></div>
   </div>
 
   <div id="tkStage" class="tk-stage">
     <div id="tkSwipeHintBg" class="tk-swipe-hint-bg">
-      <span>✅ 右滑已掌握</span>
-      <span>🗑 左滑归档</span>
+      <span>✅ 继续右滑：已掌握</span>
+      <span>继续左滑：归档 🗑</span>
     </div>
     <div id="tkCard" class="tk-card">
       <div class="tk-card-meta">
@@ -263,10 +284,46 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           </div>
         </div>
       </div>
-      <div class="tk-gesture-footer">上滑下句 · 下滑上句 · 右滑掌握 · 左滑归档 · 单击播/停 · 长按直接删</div>
+      <div class="tk-gesture-footer">上滑下句 · 下滑选倍速 · 右滑掌握(需长滑) · 左滑归档(需长滑) · 单击播/停</div>
     </div>
     <div id="tkPauseBadge" class="tk-pause-badge">⏸ 已暂停</div>
     <div id="tkHeartPop" class="tk-heart-pop">✅</div>
+  </div>
+</div>
+
+<!-- 倍速选择抽屉（下滑触发或点击倍速按钮） -->
+<div id="tkRateSheetMask" class="tk-sheet-mask">
+  <div class="tk-sheet">
+    <div class="tk-sheet-title">⚡ 选择朗读速度（下滑快捷呼出）</div>
+    <div id="tkRateGrid" class="tk-sheet-grid">
+      <button class="tk-sheet-btn" data-rate="0.8">0.8x</button>
+      <button class="tk-sheet-btn" data-rate="1.0">1.0x</button>
+      <button class="tk-sheet-btn" data-rate="1.2">1.2x</button>
+      <button class="tk-sheet-btn" data-rate="1.4">1.4x</button>
+      <button class="tk-sheet-btn" data-rate="1.5">1.5x</button>
+      <button class="tk-sheet-btn" data-rate="1.8">1.8x</button>
+    </div>
+    <button id="tkRateSheetClose" class="btn">关闭</button>
+  </div>
+</div>
+
+<!-- 定时自动关闭抽屉 -->
+<div id="tkTimerSheetMask" class="tk-sheet-mask">
+  <div class="tk-sheet">
+    <div class="tk-sheet-title">⏱ 定时自动关闭（息屏/锁屏仍持续播放）</div>
+    <div class="tk-sheet-grid">
+      <button class="tk-sheet-btn" data-min="0">不定时</button>
+      <button class="tk-sheet-btn" data-min="10">10 分钟</button>
+      <button class="tk-sheet-btn" data-min="20">20 分钟</button>
+      <button class="tk-sheet-btn" data-min="30">30 分钟</button>
+      <button class="tk-sheet-btn" data-min="45">45 分钟</button>
+      <button class="tk-sheet-btn" data-min="60">60 分钟</button>
+    </div>
+    <div class="tk-sheet-custom">
+      <input id="tkTimerCustomInput" type="number" min="1" max="360" placeholder="自定义分钟数（如 15）">
+      <button id="tkTimerCustomBtn" class="btn primary">开始计时</button>
+    </div>
+    <button id="tkTimerSheetClose" class="btn">关闭</button>
   </div>
 </div>
 
@@ -342,7 +399,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V12.2';
+  const APP_VERSION = 'V12.3';
   const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_o7Cx8zafNUQkxFsAYgLdCw_tyec9RcA';
   const SYNC_ROW_ID = 'default_user';
@@ -352,7 +409,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   const EXPORT_REPEAT_MASTERED = 3;
   const EXPORT_REPEAT_UNMASTERED = 5;
   const REPEAT_STEPS = [3, 5, 10, 20, 30];
-  const RATE_STEPS = [1.0, 1.15, 1.2, 1.35, 1.5, 0.7, 0.85];
+  const RATE_STEPS = [1.0, 1.2, 1.4, 1.5, 1.8, 0.8];
   const FILTER_STEPS = ['active', 'unmastered', 'mastered', 'archived'];
   const ENGINE_STEPS = ['azure', 'youdao', 'local'];
   const IS_MOBILE = window.matchMedia('(max-width:768px), (hover:none) and (pointer:coarse)').matches;
@@ -367,13 +424,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     || { key: '', region: 'eastasia', voice: 'en-US-JennyNeural', updatedAt: 0 };
 
   let voiceEngine = loadLS('en_vocab_voice_engine_pwa_v1', azureCfg.key ? 'azure' : 'youdao');
-  if (!ENGINE_STEPS.includes(voiceEngine)) voiceEngine = azureCfg.key ? 'azure' : 'youdao';
+  if (!ENGINE_STEPS.includes(voiceEngine)) voiceEngine = 'azure';
 
   let pageSize = Number(loadLS('en_vocab_page_size_v1', 10)) || 10;
   let repeatCount = Number(loadLS('en_vocab_repeat_count_v1', 10)) || 10;
   let tkAutoAdvance = Boolean(loadLS('en_vocab_tk_auto_advance_v12', false));
   let rateIdx = 0;
-  let speechRate = RATE_STEPS[0];
+  let speechRate = Number(loadLS('en_vocab_speech_rate_v123', 1.0)) || 1.0;
   let filterIdx = 0;
   let filterMode = 'active';
   let page = 0;
@@ -393,6 +450,11 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   const memAudioUrlCache = new Map();
   const inflightFetchMap = new Map();
 
+  // 定时自动关闭状态
+  let sleepEndTs = 0;
+  let sleepInterval = null;
+
+  // 全局单例播放器（息屏/锁屏继续播放）
   const player = new Audio();
   player.preload = 'auto';
   player.playsInline = true;
@@ -423,6 +485,54 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` === dayStr;
   }
 
+  function showWeightReason(msg, dir) {
+    const bar = $('tkWeightBar');
+    if (!bar) return;
+    bar.textContent = msg;
+    bar.className = 'tk-weight-bar ' + (dir === 'up' ? 'up' : (dir === 'down' ? 'down' : ''));
+    bar.style.display = 'block';
+  }
+
+  function setSleepTimer(minutes) {
+    clearInterval(sleepInterval);
+    sleepInterval = null;
+    const mins = Number(minutes) || 0;
+    if (mins <= 0) {
+      sleepEndTs = 0;
+      $('tkTimerBtn').textContent = '⏱ 定时';
+      $('tkTimerBtn').className = 'btn';
+      return;
+    }
+    sleepEndTs = Date.now() + mins * 60000;
+    updateSleepTimerUI();
+    sleepInterval = setInterval(() => {
+      const remain = sleepEndTs - Date.now();
+      if (remain <= 0) {
+        clearInterval(sleepInterval); sleepInterval = null; sleepEndTs = 0;
+        $('tkTimerBtn').textContent = '⏱ 定时';
+        $('tkTimerBtn').className = 'btn';
+        if (viewMode === 'tiktok') {
+          tkPaused = true; isPlaying = false; playSessionId++; clearTimeout(playTimer); stopAudio();
+          $('tkPauseBadge').textContent = '⏱ 定时已到，已自动停止';
+          $('tkPauseBadge').style.display = 'flex';
+          renderTiktokCard();
+        } else {
+          stopPlay();
+        }
+        return;
+      }
+      updateSleepTimerUI();
+    }, 1000);
+  }
+
+  function updateSleepTimerUI() {
+    if (!sleepEndTs) { $('tkTimerBtn').textContent = '⏱ 定时'; $('tkTimerBtn').className = 'btn'; return; }
+    const sec = Math.max(0, Math.ceil((sleepEndTs - Date.now()) / 1000));
+    const m = Math.floor(sec / 60), s = String(sec % 60).padStart(2, '0');
+    $('tkTimerBtn').textContent = `⏱ ${m}:${s}`;
+    $('tkTimerBtn').className = 'btn timer-on';
+  }
+
   function getHeatPercent(c) {
     const n = Math.max(0, Number(c) || 0);
     if (n <= 50) return (n / 50) * 33;
@@ -438,7 +548,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const w = window.innerWidth || 390;
     const h = window.innerHeight || 780;
     const scale = Math.min(1.2, Math.max(0.85, w / 390));
-
     let base = 32;
     if (wordsCnt <= 2 && len <= 16) base = 42;
     else if (wordsCnt <= 4 && len <= 28) base = 36;
@@ -446,7 +555,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     else if (wordsCnt <= 12 && len <= 75) base = 26;
     else if (wordsCnt <= 18 && len <= 115) base = 22;
     else base = 19;
-
     if (h < 700) base = Math.round(base * 0.9);
     const size = Math.round(base * scale);
     document.documentElement.style.setProperty('--tk-auto-size', size + 'px');
@@ -530,7 +638,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     playTimer = setTimeout(() => { if (sid === playSessionId) onDone(); }, 380);
   }
 
-  // === 词根词缀（直接紧贴在每个单词正下方显示） + 连读 + 语法分析 ===
+  // === 词根词缀 + 连读 + 语法分析 ===
   const PREFIXES = [
     {p:'under',m:'不足/在下'},{p:'over',m:'过度/在上'},{p:'inter',m:'之间/互相'},{p:'trans',m:'跨越/转变'},
     {p:'super',m:'超级/之上'},{p:'anti',m:'反/抗'},{p:'auto',m:'自动'},{p:'semi',m:'半'},{p:'multi',m:'多'},
@@ -567,20 +675,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     {r:'val',m:'价值/强'},{r:'var',m:'变化'},{r:'veni',m:'来'},{r:'vent',m:'来'},{r:'ver',m:'真实'}
   ];
 
-  // 为单个单词生成尽量详尽的词根词缀小字（前缀 + 词根 + 后缀）
   function getWordSplitHint(w) {
     const c = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
     if (c.length < 4) return '';
     const parts = [];
-    for (const x of PREFIXES) {
-      if (c.startsWith(x.p) && c.length - x.p.length >= 3) { parts.push(`${x.p}(${x.m})`); break; }
-    }
-    for (const x of ROOTS) {
-      if (c.includes(x.r) && c.length >= x.r.length + 1) { parts.push(`根${x.r}(${x.m})`); break; }
-    }
-    for (const x of SUFFIXES) {
-      if (c.endsWith(x.s) && c.length - x.s.length >= 3) { parts.push(`+${x.s}(${x.m})`); break; }
-    }
+    for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) { parts.push(`${x.p}(${x.m})`); break; }
+    for (const x of ROOTS) if (c.includes(x.r) && c.length >= x.r.length + 1) { parts.push(`根${x.r}(${x.m})`); break; }
+    for (const x of SUFFIXES) if (c.endsWith(x.s) && c.length - x.s.length >= 3) { parts.push(`+${x.s}(${x.m})`); break; }
     return parts.join(' ');
   }
 
@@ -588,43 +689,18 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const s = String(text || '').trim();
     const tips = [];
     if (!s) return tips;
-
-    if (/\b(have|has|'ve|'s)\s+(been\s+)?\w+(ed|en|wn|ne|pt|nt|ft|ht|ck)\b/i.test(s)) {
-      tips.push('完成时：have/has + 过去分词，强调过去动作对现在的影响或持续。');
-    }
-    if (/\b(am|is|are|was|were|be|been|being)\s+\w+(ed|en|wn|ne|pt|nt|ft|ht)\b/i.test(s)) {
-      tips.push('被动语态：be + 过去分词，强调动作承受者。');
-    }
-    if (/\b(if\s+i\s+were|would\s+have|could\s+have|should\s+have|might\s+have)\b/i.test(s)) {
-      tips.push('虚拟/假设语气：情态动词 + have done 或 if + were，表达与事实相反或懊悔推测。');
-    }
-    if (/\b(would|could|should|might|must|may|can|ought to)\b/i.test(s)) {
-      tips.push('情态动词：后接动词原形，表达能力、推测、建议或义务。');
-    }
-    if (/\b(who|whom|whose|which|that)\s+[a-z]/i.test(s)) {
-      tips.push('从句/关系词：注意 that/which/who/whose 引导的定语或宾语从句，先找主干再看修饰。');
-    }
-    if (/\b(because|although|though|even though|unless|until|while|since|before|after|when|as soon as)\b/i.test(s)) {
-      tips.push('状语从句：连接词引出原因/让步/条件/时间逻辑关系。');
-    }
-    if (/\bto\s+[a-z]{2,}\b/i.test(s) && !/\b(to the|to a|to an|to me|to you|to him|to her|to us|to them)\b/i.test(s)) {
-      tips.push('不定式 to do：常表目的、将来动作或作宾语/定语补足语。');
-    }
-    if (/\b[a-z]{3,}ing\b/i.test(s)) {
-      tips.push('V-ing 形式：可能构成进行时、动名词主/宾语，或现在分词作定语/状语。');
-    }
-    if (/\b(more|less|better|worse|faster|higher|bigger|smaller)\s+than\b|\bthe\s+(most|least|best|worst|\w+est)\b/i.test(s)) {
-      tips.push('比较结构：比较级 + than 或 the + 最高级，突出程度对比。');
-    }
-    if (/\b(don't|doesn't|didn't|won't|wouldn't|can't|couldn't|shouldn't|isn't|aren't|wasn't|weren't)\b/i.test(s)) {
-      tips.push('否定缩略：听力中常弱读或吞音，重点听前面的辅音和语调重音。');
-    }
-    if (/\?\s*$/.test(s)) {
-      tips.push('疑问句型：注意助动词提前与句尾升降调（一般疑问升调，特殊疑问降调）。');
-    }
-    if (!tips.length) {
-      tips.push('简单句主干：先抓取「主语 + 谓语 + 宾语」，再把介词短语/副词当作修饰成分叠加。');
-    }
+    if (/\b(have|has|'ve|'s)\s+(been\s+)?\w+(ed|en|wn|ne|pt|nt|ft|ht|ck)\b/i.test(s)) tips.push('完成时：have/has + 过去分词，强调过去动作对现在的影响或持续。');
+    if (/\b(am|is|are|was|were|be|been|being)\s+\w+(ed|en|wn|ne|pt|nt|ft|ht)\b/i.test(s)) tips.push('被动语态：be + 过去分词，强调动作承受者。');
+    if (/\b(if\s+i\s+were|would\s+have|could\s+have|should\s+have|might\s+have)\b/i.test(s)) tips.push('虚拟/假设语气：情态动词 + have done 或 if + were，表达与事实相反或推测。');
+    if (/\b(would|could|should|might|must|may|can|ought to)\b/i.test(s)) tips.push('情态动词：后接动词原形，表达能力、推测、建议或义务。');
+    if (/\b(who|whom|whose|which|that)\s+[a-z]/i.test(s)) tips.push('从句/关系词：that/which/who/whose 引导定语或宾语从句，先抓主干。');
+    if (/\b(because|although|though|even though|unless|until|while|since|before|after|when|as soon as)\b/i.test(s)) tips.push('状语从句：连接词引出原因/让步/条件/时间逻辑。');
+    if (/\bto\s+[a-z]{2,}\b/i.test(s) && !/\b(to the|to a|to an|to me|to you|to him|to her|to us|to them)\b/i.test(s)) tips.push('不定式 to do：常表目的、将来动作或作宾语补足语。');
+    if (/\b[a-z]{3,}ing\b/i.test(s)) tips.push('V-ing 形式：可能构成进行时、动名词或现在分词修饰。');
+    if (/\b(more|less|better|worse|faster|higher|bigger|smaller)\s+than\b|\bthe\s+(most|least|best|worst|\w+est)\b/i.test(s)) tips.push('比较结构：比较级 + than 或 the + 最高级，突出程度对比。');
+    if (/\b(don't|doesn't|didn't|won't|wouldn't|can't|couldn't|shouldn't|isn't|aren't|wasn't|weren't)\b/i.test(s)) tips.push('否定缩略：听力中常弱读吞音，重点听前辅音和重音。');
+    if (/\?\s*$/.test(s)) tips.push('疑问句型：注意助动词提前与句尾升降调。');
+    if (!tips.length) tips.push('简单句主干：先抓「主语 + 谓语 + 宾语」，再看介词短语/副词修饰。');
     return tips.slice(0, 5);
   }
 
@@ -665,7 +741,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     });
   }
 
-  // === TikTok 动态权重算法 + 预加载队列 ===
+  // === TikTok 动态权重算法（带变化与简短理由提示） ===
   function getWeight(item) {
     if (typeof item.weight === 'number' && !Number.isNaN(item.weight)) return item.weight;
     const isNew = (Date.now() - Number(item.addedAt || 0)) < 48 * 3600 * 1000 && Number(item.count || 0) < 10;
@@ -677,14 +753,26 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const entry = tkHistory[tkPos], item = stats[entry.key];
     if (!item || item.archived) return;
     const stayMs = Date.now() - tkEnterTs;
-    let w = getWeight(item), changed = false;
-    if (tkRoundsDone === 0 && stayMs < 2500 && !tkHadInteract) { w = Math.max(15, w - 25); changed = true; }
-    else if (tkRoundsDone >= 3 || tkHadInteract) {
-      w = Math.min(300, w + (tkHadInteract ? 28 : 18));
-      if (item.mastered && tkRoundsDone >= 3) item.mastered = false;
-      changed = true;
+    const oldW = Math.round(getWeight(item));
+    let newW = oldW, reason = '', dir = '';
+
+    if (tkRoundsDone === 0 && stayMs < 2500 && !tkHadInteract) {
+      newW = Math.max(15, oldW - 25);
+      reason = '停留不足2.5秒且直接划走，判定偏熟';
+      dir = 'down';
+    } else if (tkRoundsDone >= 3 || tkHadInteract) {
+      const delta = tkHadInteract ? 28 : 18;
+      newW = Math.min(300, oldW + delta);
+      reason = tkHadInteract ? '你刚调整过倍速，说明需要重点强化' : `本句连听了 ${tkRoundsDone} 遍，自动提高出现频率`;
+      if (item.mastered && tkRoundsDone >= 3) { item.mastered = false; reason += '（已移回攻坚池）'; }
+      dir = 'up';
     }
-    if (changed) { item.weight = Math.round(w); saveAllLocal(); pushSupabase(false); }
+    if (newW !== oldW) {
+      item.weight = newW;
+      const diff = newW - oldW;
+      showWeightReason(`上句权重 ${oldW} → ${newW}（${diff > 0 ? '+' : ''}${diff}）：${reason}`, dir);
+      saveAllLocal(); pushSupabase(false);
+    }
   }
 
   function pickOneCandidate(excludeKeys) {
@@ -727,7 +815,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   let prefetchRunning = false;
   async function prefetchAzureBatch() {
-    if (prefetchRunning || voiceEngine !== 'azure' || !azureCfg.key) return;
+    if (prefetchRunning || !azureCfg.key) return;
     prefetchRunning = true;
     try {
       const keysToWarm = [];
@@ -865,8 +953,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   }
 
   function updateTotalReadsDisplay() {
-    const total = getPersistentTotal();
-    $('tkTotalReadsPill').textContent = `🔊 总 ${total} 次`;
+    $('tkTotalReadsPill').textContent = `🔊 总 ${getPersistentTotal()} 次`;
     updateFloatingPill();
   }
 
@@ -874,6 +961,22 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const btn = $('tkAutoPlayBtn');
     if (tkAutoAdvance) { btn.textContent = '自动连播: 开'; btn.className = 'btn autoplay-on'; }
     else { btn.textContent = '自动连播: 关'; btn.className = 'btn autoplay-off'; }
+  }
+
+  function updateRateUI() {
+    $('rateBtn').textContent = `⚡ ${speechRate}x`;
+    $('tkRateBtn').textContent = `${speechRate}x`;
+    $('tkRateGrid').querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', Math.abs(Number(b.dataset.rate) - speechRate) < 0.01);
+    });
+  }
+
+  function setSpeechRate(val) {
+    speechRate = Number(val) || 1.0;
+    saveLS('en_vocab_speech_rate_v123', speechRate);
+    player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
+    updateRateUI();
+    if (viewMode === 'tiktok') { tkHadInteract = true; }
   }
 
   function saveAllLocal() {
@@ -946,14 +1049,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3000);
   }
 
-  // === 语音引擎 ===
+  // === 语音引擎（App 端仅使用微软 Azure 神经语音） ===
   function updateEngineBtnUI() {
     const label = voiceEngine === 'azure' ? (azureCfg.key ? '🎙 微软美音' : '🎙 微软(未配)')
       : (voiceEngine === 'youdao' ? '🎙 有道美音' : '🎙 离线美音');
     const cls = voiceEngine === 'azure' ? 'btn azure' : (voiceEngine === 'youdao' ? 'btn good' : 'btn');
     $('engineBtn').textContent = label; $('engineBtn').className = cls;
-    $('tkEngineBtn').textContent = voiceEngine === 'azure' ? '🎙微软' : (voiceEngine === 'youdao' ? '🎙有道' : '🎙离线');
-    $('tkEngineBtn').className = cls;
   }
 
   function getAzureCacheKey(text) {
@@ -992,114 +1093,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     try { return await task; } finally { inflightFetchMap.delete(cacheKey); }
   }
 
-  // === MP3 导出 ===
-  function stripId3Header(u8) {
-    if (u8.length > 10 && u8[0] === 0x49 && u8[1] === 0x44 && u8[2] === 0x33) {
-      const size = ((u8[6] & 0x7f) << 21) | ((u8[7] & 0x7f) << 14) | ((u8[8] & 0x7f) << 7) | (u8[9] & 0x7f);
-      if (10 + size < u8.length) return u8.subarray(10 + size);
-    }
-    return u8;
-  }
-  function createSilenceMp3Chunks() {
-    const f = new Uint8Array(144); f[0] = 0xff; f[1] = 0xf3; f[2] = 0x60; f[3] = 0xc4;
-    return Array.from({ length: 20 }, () => f);
-  }
-  function encodeUtf16LeWithBom(str) {
-    const s = String(str || ''), b = new Uint8Array(2 + s.length * 2); b[0] = 0xff; b[1] = 0xfe;
-    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); b[2 + i * 2] = c & 0xff; b[3 + i * 2] = (c >> 8) & 0xff; }
-    return b;
-  }
-  function buildId3v2Frame(id, payload) {
-    const f = new Uint8Array(10 + payload.length); for (let i = 0; i < 4; i++) f[i] = id.charCodeAt(i);
-    const n = payload.length; f[4] = (n >> 24) & 0xff; f[5] = (n >> 16) & 0xff; f[6] = (n >> 8) & 0xff; f[7] = n & 0xff;
-    f.set(payload, 10); return f;
-  }
-  function buildId3v2LyricsTag(lyrics, title) {
-    const frames = [];
-    if (title) { const t = encodeUtf16LeWithBom(title), p = new Uint8Array(1 + t.length); p[0] = 0x01; p.set(t, 1); frames.push(buildId3v2Frame('TIT2', p)); }
-    if (lyrics) {
-      const d = new Uint8Array([0xff, 0xfe, 0x00, 0x00]), t = encodeUtf16LeWithBom(lyrics);
-      const p = new Uint8Array(1 + 3 + d.length + t.length); p[0] = 0x01; p[1] = 0x65; p[2] = 0x6e; p[3] = 0x67;
-      p.set(d, 4); p.set(t, 4 + d.length); frames.push(buildId3v2Frame('USLT', p));
-    }
-    const len = frames.reduce((s, f) => s + f.length, 0);
-    const hdr = new Uint8Array(10); hdr[0] = 0x49; hdr[1] = 0x44; hdr[2] = 0x33; hdr[3] = 0x03;
-    hdr[6] = (len >> 21) & 0x7f; hdr[7] = (len >> 14) & 0x7f; hdr[8] = (len >> 7) & 0x7f; hdr[9] = len & 0x7f;
-    const tag = new Uint8Array(10 + len); tag.set(hdr, 0);
-    let off = 10; for (const f of frames) { tag.set(f, off); off += f.length; }
-    return tag;
-  }
-
-  function renderMp3PickList(scope) {
-    const today = todayKey(), allActive = getSortedAll().filter(w => !w.archived);
-    let list = [];
-    if (scope === 'today') { list = allActive.filter(w => isSameDay(w.addedAt, today) || isSameDay(w.last, today)); if (!list.length) list = allActive.slice(0, 10); }
-    else if (scope === 'page') { const vis = getVisibleList(); list = vis.slice(page * pageSize, Math.min((page + 1) * pageSize, vis.length)); }
-    else list = allActive;
-    mp3PickItems = list.map(item => ({ item, checked: true }));
-    $('mp3PickList').innerHTML = '';
-    $('mp3ScopeInfo').textContent = `共列出 ${mp3PickItems.length} 条（已掌握 ${EXPORT_REPEAT_MASTERED} 遍 / 未掌握 ${EXPORT_REPEAT_UNMASTERED} 遍）`;
-    mp3PickItems.forEach(entry => {
-      const row = document.createElement('label'); row.className = 'mp3-pick-item';
-      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.onchange = () => { entry.checked = cb.checked; };
-      const txt = document.createElement('span'); txt.className = 'mp3-pick-text'; txt.textContent = getSpoken(entry.item) || entry.item.text;
-      const tag = document.createElement('span'); tag.className = entry.item.mastered ? 'badge-m' : 'stat-pill';
-      tag.textContent = entry.item.mastered ? `已掌握·${EXPORT_REPEAT_MASTERED}遍` : `未掌握·${EXPORT_REPEAT_UNMASTERED}遍`;
-      row.append(cb, txt, tag); $('mp3PickList').appendChild(row);
-    });
-  }
-
-  async function exportSelectedMp3() {
-    if (isExportingMp3) return;
-    const selected = mp3PickItems.filter(e => e.checked).map(e => e.item);
-    if (!selected.length) { showToast('请至少勾选一条句子', false); return; }
-    if (!azureCfg.key) { $('mp3Modal').style.display = 'none'; openAzureModal(); showToast('导出 MP3 需先配置微软语音密钥', false); return; }
-    $('mp3Modal').style.display = 'none';
-    stopPlay(true); isExportingMp3 = true; $('mp3Btn').disabled = true;
-    const targets = [...selected.filter(i => i.mastered), ...selected.filter(i => !i.mastered)]
-      .map(item => ({ item, spoken: getSpoken(item).replace(/["“”()[\]]/g, '').trim(), repeat: item.mastered ? EXPORT_REPEAT_MASTERED : EXPORT_REPEAT_UNMASTERED }))
-      .filter(t => t.spoken.length > 0);
-    const mp3Chunks = [], silence = createSilenceMp3Chunks(), lyricsLines = [];
-    try {
-      for (let i = 0; i < targets.length; i++) {
-        const t = targets[i];
-        $('mp3Btn').textContent = `⏳ ${i + 1}/${targets.length}`;
-        $('playStatus').textContent = `合成MP3 ${i + 1}/${targets.length}...`;
-        const cKey = getAzureCacheKey(t.spoken);
-        const cached = await idbGetBlob(cKey);
-        const raw = cached ? new Uint8Array(await cached.arrayBuffer()) : await fetchAzureMp3Bytes(t.spoken);
-        if (!cached) idbPutBlob(cKey, new Blob([raw], { type: 'audio/mpeg' }));
-        const frame = stripId3Header(raw);
-        lyricsLines.push(`${i + 1}. ${t.spoken} (${t.item.mastered ? '已掌握' : '未掌握'}·${t.repeat}遍)`);
-        for (let r = 0; r < t.repeat; r++) { mp3Chunks.push(frame); for (const s of silence) mp3Chunks.push(s); }
-      }
-      const title = `听力为王_${todayKey()}_${targets.length}条`;
-      const blob = new Blob([buildId3v2LyricsTag(lyricsLines.join('\r\n'), title), ...mp3Chunks], { type: 'audio/mpeg' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `${title}.mp3`;
-      document.body.appendChild(a); a.click();
-      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 10000);
-      $('playStatus').textContent = '✅ MP3导出完成';
-      showToast(`✅ 已下载 ${targets.length} 条（内嵌 ID3v2 歌词）`, false);
-    } catch { $('playStatus').textContent = '❌ 导出失败'; showToast('❌ 导出 MP3 失败，请检查微软配置', false); }
-    finally { isExportingMp3 = false; $('mp3Btn').disabled = false; $('mp3Btn').textContent = '🎵 MP3'; }
-  }
-
-  // === 核心播放引擎 ===
+  // === 核心播放引擎（App 端严格仅用微软 Azure） ===
   function stopAudio() {
     try { player.pause(); player.onended = null; player.onerror = null; } catch {}
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
   }
 
-  function getBestLocalVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    const list = speechSynthesis.getVoices().filter(v => /en[-_]US/i.test(v.lang));
-    const pref = ['Jenny Online (Natural)', 'Aria Online (Natural)', 'Ava (Premium)', 'Samantha (Premium)', 'Google US English', 'Samantha'];
-    for (const p of pref) { const hit = list.find(v => v.name && v.name.includes(p)); if (hit) return hit; }
-    return list[0] || null;
-  }
-
-  function speakOnce(text, sid, onDone) {
+  function speakOnce(text, sid, onDone, azureOnly) {
     const clean = String(text || '').replace(/["“”()[\]]/g, '').trim();
     if (!clean) { onDone('error'); return; }
     stopAudio();
@@ -1107,18 +1107,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
     let done = false;
     const fin = status => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(status); } };
-    watchdogTimer = setTimeout(() => { stopAudio(); fin('error'); }, Math.max(9000, clean.split(/\s+/).length * 850 + 6000));
-
-    const playLocal = () => {
-      if (done || sid !== playSessionId) return;
-      if (!('speechSynthesis' in window)) { fin('error'); return; }
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US'; u.rate = speechRate;
-      const v = getBestLocalVoice(); if (v) u.voice = v;
-      u.onend = () => fin('ok');
-      u.onerror = () => fin('error');
-      try { speechSynthesis.speak(u); } catch { fin('error'); }
-    };
+    watchdogTimer = setTimeout(() => { stopAudio(); fin('error'); }, Math.max(10000, clean.split(/\s+/).length * 900 + 6500));
 
     const playAudioUrl = (url, fallbackFn) => {
       if (done || sid !== playSessionId) return;
@@ -1129,21 +1118,28 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       player.onerror = () => fallbackFn();
       const p = player.play();
       if (p && typeof p.then === 'function') {
-        p.then(() => { audioUnlocked = true; }).catch(err => {
-          if (err && (err.name === 'NotAllowedError' || /user.*gesture|interact/i.test(err.message || ''))) playLocal();
-          else fallbackFn();
-        });
+        p.then(() => { audioUnlocked = true; }).catch(() => fallbackFn());
       }
     };
 
-    const playYoudao = () => playAudioUrl(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`, playLocal);
+    if (azureOnly) {
+      if (!azureCfg.key) { fin('error'); return; }
+      fetchAzureAudioUrl(clean)
+        .then(url => playAudioUrl(url, () => fin('error')))
+        .catch(() => fin('error'));
+      return;
+    }
 
+    const playLocal = () => {
+      if (done || sid !== playSessionId || !('speechSynthesis' in window)) { fin('error'); return; }
+      const u = new SpeechSynthesisUtterance(clean); u.lang = 'en-US'; u.rate = speechRate;
+      u.onend = () => fin('ok'); u.onerror = () => fin('error');
+      try { speechSynthesis.speak(u); } catch { fin('error'); }
+    };
+    const playYoudao = () => playAudioUrl(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`, playLocal);
     if (voiceEngine === 'local') { playLocal(); return; }
     if (voiceEngine === 'youdao' || !azureCfg.key) { playYoudao(); return; }
-
-    fetchAzureAudioUrl(clean)
-      .then(url => playAudioUrl(url, playYoudao))
-      .catch(() => playYoudao());
+    fetchAzureAudioUrl(clean).then(url => playAudioUrl(url, playYoudao)).catch(() => playYoudao());
   }
 
   function updateMediaSession(title, subtitle) {
@@ -1151,7 +1147,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: title || `听力为王 ${APP_VERSION}`,
-        artist: voiceEngine === 'azure' ? '微软神经语音' : '听力为王',
+        artist: '微软神经语音',
         album: subtitle || '美音连读训练'
       });
       navigator.mediaSession.playbackState = (isPlaying && !isPaused && !tkPaused) ? 'playing' : 'paused';
@@ -1191,9 +1187,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     $('playBtn').style.display = 'none';
     $('pauseBtn').style.display = 'inline-block'; $('pauseBtn').textContent = '⏸';
     $('stopBtn').style.display = 'inline-block';
-
-    let idx = Math.max(0, Math.min(startIdx, list.length - 1));
-    let round = 0;
+    let idx = Math.max(0, Math.min(startIdx, list.length - 1)), round = 0;
 
     function step() {
       const curList = getVisibleList();
@@ -1203,7 +1197,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       const maxRep = item.mastered ? Math.max(1, Math.floor(repeatCount / 2)) : repeatCount;
       const targetPage = Math.floor(idx / pageSize);
       if (page !== targetPage) page = targetPage;
-
       activeKey = item.key; resumeIdx = idx; round++;
       const statusTxt = `${isRandom ? '🎲' : '▶'} #${idx + 1}/${curList.length} (${round}/${maxRep})`;
       $('playStatus').textContent = statusTxt;
@@ -1212,10 +1205,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       updateMediaSession(spoken || item.text, statusTxt);
       render(true);
       prefetchAzureBatch();
-
       speakOnce(spoken, sid, status => {
         if (!isPlaying || sid !== playSessionId) return;
-        if (status === 'error') { stopPlay(); showToast('朗读失败（请检查网络或切换引擎）', false); return; }
+        if (status === 'error') { stopPlay(); showToast('朗读失败（请检查网络或微软配置）', false); return; }
         if (stats[item.key] && Number(stats[item.key].count || 0) < MAX_READ_COUNT) {
           stats[item.key].count = Math.min(MAX_READ_COUNT, Number(stats[item.key].count || 0) + 1);
           stats[item.key].last = Date.now();
@@ -1227,12 +1219,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           if (round < maxRep) step();
           else { round = 0; const nl = getVisibleList(); idx = isRandom ? Math.floor(Math.random() * nl.length) : (idx + 1) % nl.length; step(); }
         });
-      });
+      }, false);
     }
     step();
   }
 
-  // ==================== TikTok 满屏自适应刷句模式 V12.2 ====================
+  // ==================== TikTok 满屏自适应刷句模式 V12.3 ====================
   function setViewMode(mode, autoPlay = true) {
     viewMode = mode;
     saveLS('en_vocab_view_mode_v1', viewMode);
@@ -1242,6 +1234,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       $('floatingPill').style.display = 'none';
       updateTotalReadsDisplay();
       updateAutoPlayBtnUI();
+      updateRateUI();
       if (tkPos < 0 || !tkHistory[tkPos] || !stats[tkHistory[tkPos].key] || stats[tkHistory[tkPos].key].archived) {
         tkLoadNext(autoPlay);
       } else {
@@ -1271,9 +1264,8 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   function tkLoadNext(autoPlay = true) {
     settleCurrentTiktokFeedback();
-    if (tkPos < tkHistory.length - 1) {
-      tkPos++;
-    } else {
+    if (tkPos < tkHistory.length - 1) tkPos++;
+    else {
       refillAndPrefetchQueue();
       const next = tkUpcoming.shift();
       if (!next) { renderTiktokCard(); return; }
@@ -1328,7 +1320,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     else { poolEl.textContent = `🔥 攻坚·${weightVal}`; poolEl.className = 'tk-pool-badge'; }
 
     const spoken = getSpoken(wObj);
-    $('tkCacheBadge').style.display = (voiceEngine === 'azure' && memAudioUrlCache.has(getAzureCacheKey(spoken))) ? 'inline-block' : 'none';
+    $('tkCacheBadge').style.display = memAudioUrlCache.has(getAzureCacheKey(spoken)) ? 'inline-block' : 'none';
 
     const cntPill = $('tkCountPill');
     cntPill.textContent = `本句 ${cnt} 次`;
@@ -1360,9 +1352,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (grammarTips.length) {
       $('tkGrammarCard').style.display = 'block';
       $('tkGrammarList').innerHTML = grammarTips.map(g => `<div class="tk-grammar-item">• ${g}</div>`).join('');
-    } else {
-      $('tkGrammarCard').style.display = 'none';
-    }
+    } else $('tkGrammarCard').style.display = 'none';
 
     autoFitTkFontSize(singleDisplay);
   }
@@ -1379,6 +1369,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
     function loopStep() {
       if (viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
+      if (sleepEndTs && Date.now() >= sleepEndTs) return;
       const cur = stats[entry.key];
       if (!cur || cur.archived) { tkLoadNext(true); return; }
       const wObj = { key: entry.key, ...cur };
@@ -1392,7 +1383,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         if (viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
         if (status === 'error') {
           tkPaused = true; isPlaying = false;
-          $('tkPauseBadge').textContent = '⏸ 音频加载失败，点屏幕重试';
+          $('tkPauseBadge').textContent = '⏸ 微软语音加载失败，请点屏幕重试或检查配置';
           $('tkPauseBadge').style.display = 'flex';
           renderTiktokCard();
           return;
@@ -1405,14 +1396,14 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
             totalReads = getPersistentTotal() + 1;
             saveAllLocal(); pushSupabase(false); updateTotalReadsDisplay();
           }
-          $('tkCacheBadge').style.display = (voiceEngine === 'azure' && memAudioUrlCache.has(getAzureCacheKey(spoken))) ? 'inline-block' : 'none';
+          $('tkCacheBadge').style.display = memAudioUrlCache.has(getAzureCacheKey(spoken)) ? 'inline-block' : 'none';
         }
         playSilenceGap(sid, () => {
           if (viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
           if (tkAutoAdvance && tkCurRound >= maxRep) tkLoadNext(true);
           else loopStep();
         });
-      });
+      }, true); // App 端严格仅用微软 Azure
     }
     loopStep();
   }
@@ -1424,9 +1415,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       $('tkPauseBadge').style.display = 'flex';
       renderTiktokCard();
       updateMediaSession(`听力为王 ${APP_VERSION}`, '已暂停');
-    } else {
-      tkStartPlayCurrent();
-    }
+    } else tkStartPlayCurrent();
   }
 
   function tkMarkMaster(withPop) {
@@ -1434,9 +1423,11 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (!entry || !stats[entry.key]) return;
     pushHistory('标记已掌握');
     const it = stats[entry.key];
+    const oldW = Math.round(getWeight(it));
     it.mastered = true;
-    it.weight = Math.max(12, Math.round(getWeight(it) * 0.35));
+    it.weight = Math.max(12, Math.round(oldW * 0.35));
     it.last = Date.now();
+    showWeightReason(`上句权重 ${oldW} → ${it.weight}（${it.weight - oldW}）：右滑标记已掌握，大幅降低出现频率`, 'down');
     saveAllLocal(); pushSupabase(true);
     if (withPop) {
       const pop = $('tkHeartPop'); pop.textContent = '✅'; pop.classList.add('show');
@@ -1445,70 +1436,57 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     setTimeout(() => tkLoadNext(true), 220);
   }
 
-  // === TikTok 双向手势：上滑下句 / 下滑上句 / 右滑掌握 / 左滑归档 / 单击播停 / 长按直接删（无弹窗） ===
+  // === TikTok 手势：长左滑归档 / 长右滑掌握 / 上滑下句 / 下滑弹出倍速面板（取消长按删除） ===
   (() => {
     const stage = $('tkStage'), card = $('tkCard'), hintBg = $('tkSwipeHintBg');
-    let sy = 0, sx = 0, dx = 0, dy = 0, swipeDir = '', moved = false, longT = null, longFired = false;
-
-    const cancelLong = () => { if (longT) { clearTimeout(longT); longT = null; } };
+    let sy = 0, sx = 0, dx = 0, dy = 0, swipeDir = '', moved = false;
 
     stage.addEventListener('touchstart', e => {
-      cancelLong();
       if (e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-      dx = 0; dy = 0; swipeDir = ''; moved = false; longFired = false;
-      longT = setTimeout(() => {
-        if (moved || swipeDir) return;
-        longFired = true;
-        if (navigator.vibrate) navigator.vibrate(35);
-        const entry = tkHistory[tkPos];
-        if (entry && stats[entry.key]) hardDeleteItem(entry.key, -1);
-      }, 900);
+      dx = 0; dy = 0; swipeDir = ''; moved = false;
     }, { passive: true });
 
     stage.addEventListener('touchmove', e => {
-      if (e.touches.length !== 1) { cancelLong(); return; }
+      if (e.touches.length !== 1) return;
       const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
-      if (Math.abs(mx) > 6 || Math.abs(my) > 6) { moved = true; cancelLong(); }
-      if (!swipeDir && (Math.abs(mx) > 16 || Math.abs(my) > 16)) {
+      if (Math.abs(mx) > 8 || Math.abs(my) > 8) moved = true;
+      if (!swipeDir && (Math.abs(mx) > 18 || Math.abs(my) > 18)) {
         swipeDir = Math.abs(mx) > Math.abs(my) * 1.15 ? 'h' : 'v';
       }
       if (swipeDir === 'h') {
-        dx = Math.max(-160, Math.min(160, mx));
+        dx = Math.max(-200, Math.min(200, mx));
         card.style.transition = 'none';
         card.style.transform = `translateX(${dx * 0.72}px)`;
-        hintBg.className = 'tk-swipe-hint-bg ' + (dx > 28 ? 'show-master' : (dx < -28 ? 'show-archive' : ''));
+        hintBg.className = 'tk-swipe-hint-bg ' + (dx > 50 ? 'show-master' : (dx < -50 ? 'show-archive' : ''));
       } else if (swipeDir === 'v') {
         dy = Math.max(-140, Math.min(140, my));
         card.style.transition = 'none';
-        card.style.transform = `translateY(${dy * 0.55}px)`;
+        card.style.transform = `translateY(${dy * 0.5}px)`;
         hintBg.className = 'tk-swipe-hint-bg';
       }
     }, { passive: true });
 
     stage.addEventListener('touchcancel', () => {
-      cancelLong(); swipeDir = ''; moved = true;
+      swipeDir = ''; moved = true;
       card.style.transition = 'transform .2s ease'; card.style.transform = '';
       hintBg.className = 'tk-swipe-hint-bg';
     }, { passive: true });
 
     stage.addEventListener('touchend', e => {
-      cancelLong();
       card.style.transition = 'transform .2s ease'; card.style.transform = '';
       hintBg.className = 'tk-swipe-hint-bg';
-      if (longFired) return;
-
       if (swipeDir === 'h') {
         const entry = tkHistory[tkPos];
         if (entry && stats[entry.key]) {
-          if (dx > 72) tkMarkMaster(true);
-          else if (dx < -72) archiveItem(entry.key, -1);
+          if (dx > 125) tkMarkMaster(true);        // 需较长距离右滑才触发掌握
+          else if (dx < -125) archiveItem(entry.key, -1); // 需较长距离左滑才触发归档
         }
         return;
       }
       if (swipeDir === 'v') {
-        if (dy < -52) tkLoadNext(true);
-        else if (dy > 52) tkLoadPrev();
+        if (dy < -55) tkLoadNext(true);            // 上滑下一句
+        else if (dy > 55) { $('tkRateSheetMask').classList.add('open'); } // 下滑弹出倍速选择
         return;
       }
       if (moved) return;
@@ -1539,7 +1517,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     }
   }
 
-  // === 核心数据操作（App 刷句模式静默执行，无弹窗，靠顶部撤销按钮回退） ===
+  // === 核心数据操作 ===
   function toggleMaster(key, vIdx) {
     if (!stats[key]) return;
     const wasPlaying = isPlaying;
@@ -1561,12 +1539,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (willArch) stats[key].mastered = true;
     stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    if (viewMode === 'tiktok') { tkLoadNext(true); return; }
-    const nextList = getVisibleList();
-    if (willArch && nextList.length && filterMode !== 'archived') {
-      const nextIdx = Math.min(vIdx, nextList.length - 1);
-      playFrom(nextIdx, isRandom);
+    if (viewMode === 'tiktok') {
+      showWeightReason('已归档移出刷句池（权重清零，不再随机出现）', 'down');
+      tkLoadNext(true);
+      return;
     }
+    const nextList = getVisibleList();
+    if (willArch && nextList.length && filterMode !== 'archived') playFrom(Math.min(vIdx, nextList.length - 1), isRandom);
   }
 
   function hardDeleteItem(key, vIdx) {
@@ -1579,10 +1558,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveAllLocal(); pushSupabase(true); render(true);
     if (viewMode === 'tiktok') { tkLoadNext(true); return; }
     const nextList = getVisibleList();
-    if (nextList.length && filterMode !== 'archived') {
-      const nextIdx = Math.min(vIdx, nextList.length - 1);
-      playFrom(nextIdx, isRandom);
-    }
+    if (nextList.length && filterMode !== 'archived') playFrom(Math.min(vIdx, nextList.length - 1), isRandom);
   }
 
   function addPhrase(raw) {
@@ -1673,21 +1649,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
             + ((col.ph || col.tip) ? `<div class="w-tip-inline">${col.ph ? `<span class="w-r2 ${col.type}">${col.ph}</span>` : ''}${col.tip ? `<span class="w-r3 ${col.type}">${col.tip}</span>` : ''}</div>` : '')
             + (col.split ? `<div class="w-r4">${col.split}</div>` : '');
           if (!IS_MOBILE) {
-            wCol.title = '单击静音/恢复 | 中键保留前部3遍';
             wCol.onclick = e => {
               e.stopPropagation(); pushHistory('切换静音');
               const s = new Set(mutedMap[w.key] || []);
               if (s.has(wIdx)) s.delete(wIdx); else s.add(wIdx);
               mutedMap[w.key] = Array.from(s).sort((a, b) => a - b);
               saveAllLocal(); render(true); playFrom(vIdx, isRandom);
-            };
-            wCol.onmousedown = e => {
-              if (e.button === 1) {
-                e.preventDefault(); e.stopPropagation(); pushHistory('精简前部3遍');
-                const pre = toks.slice(0, wIdx + 1);
-                stats[w.key].text = [...pre, ...pre, ...pre].join(' ');
-                saveAllLocal(); pushSupabase(true); render(true); playFrom(vIdx, isRandom);
-              }
             };
           }
           wordRow.appendChild(wCol);
@@ -1701,50 +1668,14 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
         const side = document.createElement('div'); side.className = 'card-side';
         const mBtn = document.createElement('button'); mBtn.className = 'btn side-icon ' + (w.mastered ? 'warn' : 'good');
-        mBtn.textContent = w.mastered ? '↩' : '✅'; mBtn.title = '标记已掌握';
-        mBtn.onclick = e => { e.stopPropagation(); toggleMaster(w.key, vIdx); };
+        mBtn.textContent = w.mastered ? '↩' : '✅'; mBtn.onclick = e => { e.stopPropagation(); toggleMaster(w.key, vIdx); };
         const aBtn = document.createElement('button'); aBtn.className = 'btn side-icon ' + (w.archived ? 'warn' : 'danger');
-        aBtn.textContent = w.archived ? '♻' : '🗑'; aBtn.title = '归档留存（退格键直接彻底删除）';
-        aBtn.onclick = e => { e.stopPropagation(); archiveItem(w.key, vIdx); };
+        aBtn.textContent = w.archived ? '♻' : '🗑'; aBtn.onclick = e => { e.stopPropagation(); archiveItem(w.key, vIdx); };
         side.append(mBtn, aBtn); right.append(cntBox, side);
 
         const layout = document.createElement('div'); layout.className = 'card-layout'; layout.append(main, right);
         card.appendChild(layout);
-
-        let sx = 0, sy = 0, dx = 0, swiping = false, moved = false, longTimer = null, longFired = false;
-        const clearCardLong = () => { if (longTimer) { clearTimeout(longTimer); longTimer = null; } };
-        card.addEventListener('touchstart', e => {
-          clearCardLong();
-          if (e.touches.length !== 1) return;
-          sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; swiping = false; moved = false; longFired = false;
-          longTimer = setTimeout(() => {
-            if (moved || swiping) return;
-            longFired = true;
-            if (navigator.vibrate) navigator.vibrate(35);
-            hardDeleteItem(w.key, vIdx);
-          }, 900);
-        }, { passive: true });
-        card.addEventListener('touchmove', e => {
-          if (e.touches.length !== 1) { clearCardLong(); return; }
-          const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
-          if (Math.abs(mx) > 5 || Math.abs(my) > 5) { moved = true; clearCardLong(); }
-          if (!swiping && Math.abs(mx) > 16 && Math.abs(mx) > Math.abs(my) * 1.4) swiping = true;
-          if (swiping) {
-            dx = Math.max(-130, Math.min(130, mx));
-            card.style.transition = 'none'; card.style.transform = `translateX(${dx}px)`;
-            bg.className = 'swipe-bg ' + (dx > 25 ? 'show-right' : (dx < -25 ? 'show-left' : ''));
-          }
-        }, { passive: true });
-        card.addEventListener('touchcancel', () => {
-          clearCardLong(); swiping = false; moved = true;
-          card.style.transition = 'transform .18s ease'; card.style.transform = ''; bg.className = 'swipe-bg';
-        }, { passive: true });
-        card.addEventListener('touchend', () => {
-          clearCardLong(); card.style.transition = 'transform .18s ease'; card.style.transform = ''; bg.className = 'swipe-bg';
-          if (swiping) { if (dx > 75) toggleMaster(w.key, vIdx); else if (dx < -75) archiveItem(w.key, vIdx); }
-        });
-        card.onclick = () => { if (!longFired && !swiping) playFrom(vIdx, false); };
-
+        card.onclick = () => playFrom(vIdx, false);
         wrap.append(bg, card); frag.appendChild(wrap);
       });
     }
@@ -1763,7 +1694,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     const next = ENGINE_STEPS[(ENGINE_STEPS.indexOf(voiceEngine) + 1) % ENGINE_STEPS.length];
     if (next === 'azure' && !azureCfg.key) { openAzureModal(); showToast('请先填入微软 Azure KEY 1', false); return; }
     voiceEngine = next; saveLS('en_vocab_voice_engine_pwa_v1', voiceEngine); updateEngineBtnUI();
-    showToast(voiceEngine === 'azure' ? '已切换：微软真人神经语音' : (voiceEngine === 'youdao' ? '已切换：有道美音' : '已切换：本地离线美音'), false);
     if (voiceEngine === 'azure') refillAndPrefetchQueue();
   }
   function cycleRepeat() {
@@ -1771,24 +1701,32 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveLS('en_vocab_repeat_count_v1', repeatCount);
     $('repeatBtn').textContent = `🔁 ${repeatCount}遍`;
   }
-  function cycleRate() {
-    rateIdx = (rateIdx + 1) % RATE_STEPS.length;
-    speechRate = RATE_STEPS[rateIdx];
-    $('rateBtn').textContent = `⚡ ${speechRate}x`;
-    $('tkRateBtn').textContent = `${speechRate}x`;
-    if (viewMode === 'tiktok' && speechRate < 1.0) tkHadInteract = true;
-  }
 
   $('enterTiktokBtn').onclick = () => setViewMode('tiktok', true);
   $('tkExitBtn').onclick = () => setViewMode('list', false);
   $('tkAutoPlayBtn').onclick = () => {
     tkAutoAdvance = !tkAutoAdvance;
     saveLS('en_vocab_tk_auto_advance_v12', tkAutoAdvance);
-    updateAutoPlayBtnUI();
-    renderTiktokCard();
+    updateAutoPlayBtnUI(); renderTiktokCard();
   };
-  $('tkRateBtn').onclick = cycleRate;
-  $('tkEngineBtn').onclick = cycleEngine;
+  $('tkRateBtn').onclick = () => $('tkRateSheetMask').classList.add('open');
+  $('tkRateSheetClose').onclick = () => $('tkRateSheetMask').classList.remove('open');
+  $('tkRateSheetMask').onclick = e => { if (e.target === $('tkRateSheetMask')) $('tkRateSheetMask').classList.remove('open'); };
+  $('tkRateGrid').querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => { setSpeechRate(btn.dataset.rate); $('tkRateSheetMask').classList.remove('open'); };
+  });
+
+  $('tkTimerBtn').onclick = () => $('tkTimerSheetMask').classList.add('open');
+  $('tkTimerSheetClose').onclick = () => $('tkTimerSheetMask').classList.remove('open');
+  $('tkTimerSheetMask').onclick = e => { if (e.target === $('tkTimerSheetMask')) $('tkTimerSheetMask').classList.remove('open'); };
+  $('tkTimerSheetMask').querySelectorAll('button[data-min]').forEach(btn => {
+    btn.onclick = () => { setSleepTimer(Number(btn.dataset.min)); $('tkTimerSheetMask').classList.remove('open'); };
+  });
+  $('tkTimerCustomBtn').onclick = () => {
+    const val = Number($('tkTimerCustomInput').value);
+    if (val > 0) { setSleepTimer(val); $('tkTimerSheetMask').classList.remove('open'); }
+  };
+
   $('tkSyncBtn').onclick = () => pullSupabase(true);
   $('tkUndoBtn').onclick = undoLast;
 
@@ -1813,15 +1751,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   };
   $('engineBtn').onclick = cycleEngine;
 
-  $('mp3Btn').onclick = () => { renderMp3PickList('today'); $('mp3Modal').style.display = 'flex'; };
-  $('mp3CancelBtn').onclick = () => { $('mp3Modal').style.display = 'none'; };
-  $('mp3ScopeToday').onclick = () => renderMp3PickList('today');
-  $('mp3ScopePage').onclick = () => renderMp3PickList('page');
-  $('mp3ScopeAll').onclick = () => renderMp3PickList('all');
-  $('mp3SelectAll').onclick = () => { mp3PickItems.forEach(e => e.checked = true); $('mp3PickList').querySelectorAll('input[type=checkbox]').forEach(c => c.checked = true); };
-  $('mp3SelectNone').onclick = () => { mp3PickItems.forEach(e => e.checked = false); $('mp3PickList').querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false); };
-  $('mp3StartBtn').onclick = exportSelectedMp3;
-
   $('syncBtn').onclick = () => pullSupabase(true);
   $('addBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); };
   $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; $('addTextarea').value = ''; };
@@ -1837,7 +1766,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
   $('repeatBtn').textContent = `🔁 ${repeatCount}遍`;
   $('repeatBtn').onclick = cycleRepeat;
-  $('rateBtn').onclick = cycleRate;
+  $('rateBtn').onclick = () => { rateIdx = (rateIdx + 1) % RATE_STEPS.length; setSpeechRate(RATE_STEPS[rateIdx]); };
 
   $('playBtn').onclick = () => playFrom(page * pageSize, false);
   $('randomBtn').onclick = () => playFrom(Math.floor(Math.random() * Math.max(1, getVisibleList().length)), true);
@@ -1855,54 +1784,14 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   $('nextPageBtn').onclick = () => { page++; render(false); window.scrollTo(0, 0); };
   $('floatingPill').onclick = () => { const el = $('card-' + resumeIdx); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 
-  document.addEventListener('keydown', async e => {
-    const tag = (e.target?.tagName || '').toUpperCase();
-    const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable;
-    if (e.key === 'Escape') {
-      if ($('addModal').style.display === 'flex' || $('azureModal').style.display === 'flex' || $('mp3Modal').style.display === 'flex') {
-        $('addModal').style.display = 'none'; $('azureModal').style.display = 'none'; $('mp3Modal').style.display = 'none';
-      } else if (viewMode === 'tiktok') setViewMode('list', false);
-      return;
-    }
-    if (isInput) return;
-
-    if (viewMode === 'tiktok') {
-      if (e.key === 'ArrowDown' || e.code === 'Space') { e.preventDefault(); tkLoadNext(true); return; }
-      if (e.key === 'ArrowUp') { e.preventDefault(); tkLoadPrev(); return; }
-      if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); tkMarkMaster(true); return; }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); const cur = tkHistory[tkPos]; if (cur) archiveItem(cur.key, -1); return; }
-      if (e.key === 'Backspace') { e.preventDefault(); const cur = tkHistory[tkPos]; if (cur) hardDeleteItem(cur.key, -1); return; }
-    } else {
-      if (e.key === 'Backspace' && !e.altKey && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault();
-        const list = getVisibleList();
-        if (!list.length) return;
-        const idx = activeKey ? Math.max(0, list.findIndex(w => w.key === activeKey)) : Math.min(resumeIdx, list.length - 1);
-        hardDeleteItem(list[idx].key, idx);
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
-        if (e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; }
-        if (e.key.toLowerCase() === 'v') {
-          e.preventDefault();
-          try { const clip = await navigator.clipboard.readText(); if (clip && clip.trim()) addPhrase(clip); }
-          catch { $('addModal').style.display = 'flex'; $('addTextarea').focus(); }
-          return;
-        }
-      }
-    }
-
-    if (e.altKey && e.shiftKey) {
-      if (e.code === 'KeyJ') { e.preventDefault(); viewMode === 'tiktok' ? tkLoadPrev() : $('prevBtn').click(); }
-      else if (e.code === 'KeyK') { e.preventDefault(); viewMode === 'tiktok' ? tkTogglePause() : (isPlaying ? $('pauseBtn').click() : $('playBtn').click()); }
-      else if (e.code === 'KeyL') { e.preventDefault(); viewMode === 'tiktok' ? tkLoadNext(true) : $('nextBtn').click(); }
-    }
+  // 切后台/息屏时不暂停播放，只同步数据
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pullSupabase(false);
   });
-
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) pullSupabase(false); });
 
   updateEngineBtnUI();
   updateAutoPlayBtnUI();
+  updateRateUI();
   render(false);
   if (viewMode === 'tiktok') setViewMode('tiktok', true);
   pullSupabase(false);

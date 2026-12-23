@@ -8,11 +8,11 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior-y:contain}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:8px 10px 40px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:8px 10px 64px}
 .top,.pager{width:100%;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(23,32,51,.06)}
 .top{margin-bottom:8px;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(255,255,255,.95)}
 .top-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.top-left,.top-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top-left,.top-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .top h1{margin:0;font-size:16px;font-weight:900;white-space:nowrap}
 .stat-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#f1f5f9;color:#334155;white-space:nowrap}
 .sync-pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e6f4e6;color:#008000}
@@ -23,13 +23,13 @@ html,body{margin:0;padding:0;width:100%;background:#f4f6fa;color:#000;font:14px/
 .btn:active{transform:scale(.96)}
 .btn.primary{background:#0000ff;color:#fff}
 .btn.good{background:#e6f4e6;color:#008000}
+.btn.azure{background:#e0f2fe;color:#0369a1}
 .btn.danger{background:#ffe6e6;color:#ff0000}
 .btn.warn{background:#fef3c7;color:#92400e}
 .btn.filter-active{background:#008000;color:#fff}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:12px;background:#f8fafc;color:#000}
 
-/* 顶部居中浮标（随机播放时显示当前句） */
 .floating-pill{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:999;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(239,246,255,.95);backdrop-filter:blur(8px);color:#0000ff;font-size:15px;font-weight:900;border:1.5px solid #0000ff;box-shadow:0 4px 14px rgba(0,0,255,.18);max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;user-select:none}
 .floating-pill.random-sentence{background:rgba(0,0,0,.92);color:#fff;border-color:#000;font-size:14px;padding:6px 16px}
 
@@ -54,17 +54,11 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .muted{color:#64748b;font-size:11px;font-weight:600;white-space:nowrap}
 .badge-m{padding:1px 6px;border-radius:999px;background:#e6f4e6;color:#008000;font-size:10.5px;font-weight:700}
 .badge-a{padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#334155;font-size:10.5px;font-weight:700}
-.btn-mini{border:1px dashed #0000ff;background:#eef2ff;color:#0000ff;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer}
-.btn-mini.reset{border-color:#008000;background:#e6f4e6;color:#008000}
+.btn-mini{border:1px dashed #008000;background:#e6f4e6;color:#008000;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer}
 .context{flex:1;min-width:120px;border-left:3px solid #0000ff;padding:2px 8px;background:#f8faff;border-radius:0 5px 5px 0;font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:text}
 .context:hover{white-space:normal}
 
 .word-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 0}
-.word-gap{display:inline-flex;align-items:center;justify-content:center;width:10px;height:32px;cursor:pointer;border-radius:4px;transition:width .15s,background .15s}
-.word-gap:hover{width:22px;background:#dbeafe}
-.word-gap::after{content:'+';opacity:0;font-size:13px;font-weight:900;color:#0000ff}
-.word-gap:hover::after{opacity:1}
-.inline-input{height:28px;width:105px;padding:2px 6px;margin:2px 4px;border:2px solid #0000ff;border-radius:6px;font:700 13px sans-serif;outline:none}
 .word-col{display:inline-flex;flex-direction:column;align-items:center;padding:1px 3px;border-radius:6px;cursor:pointer}
 .word-col:hover{background:#dbeafe}
 .word-col.muted-word{opacity:.4;background:#f1f5f9}
@@ -84,18 +78,27 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 .toast button{border:0;background:#0000ff;color:#fff;padding:4px 9px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px}
 
 .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:10000;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-box{width:100%;max-width:480px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px}
+.modal-box{width:100%;max-width:520px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px}
 .modal-title{margin:0;font-size:16px;font-weight:800}
-.modal-textarea{width:100%;min-height:90px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:14px/1.4 sans-serif;outline:none}
-.modal-textarea:focus{border-color:#0000ff}
-.modal-footer{display:flex;justify-content:flex-end;gap:8px}
+.modal-field{display:flex;flex-direction:column;gap:4px}
+.modal-field label{font-size:12px;font-weight:700;color:#334155}
+.modal-input,.modal-textarea{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:14px/1.4 sans-serif;outline:none;background:#fff;color:#000}
+.modal-textarea{min-height:90px}
+.modal-input:focus,.modal-textarea:focus{border-color:#0000ff}
+.modal-hint{font-size:11.5px;color:#64748b;line-height:1.4}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+.mp3-scope-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mp3-pick-list{max-height:280px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.mp3-pick-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:#f8fafc;cursor:pointer;font-size:13px}
+.mp3-pick-item:hover{background:#eef2ff}
+.mp3-pick-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#000}
 
 /* 手机端专属适配：隐藏右侧删除/已掌握按钮，改用左滑/右滑/长按 */
 @media (max-width:768px), (hover:none) and (pointer:coarse){
-  .wrap{padding:6px 6px 60px}
+  .wrap{padding:6px 6px 64px}
   .card-side{display:none!important}
   .mobile-tip{display:block}
-  .word-gap{width:6px}
   .item-card{padding:10px 11px}
 }
 </style>
@@ -111,6 +114,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         <span id="playStatus" class="status-inline"></span>
       </div>
       <div class="top-right">
+        <button id="engineBtn" class="btn azure" title="切换发音引擎：微软神经语音 / 有道美音 / 离线美音">🎙 微软美音</button>
+        <button id="azureCfgBtn" class="btn" title="配置微软 Azure 神经语音（自动云同步到手机和电脑）">⚙ 微软配置</button>
+        <button id="mp3Btn" class="btn good" title="选择句子合成并导出带内嵌 ID3v2 歌词的 MP3">🎵 MP3</button>
         <button id="syncBtn" class="btn">🔄 同步</button>
         <button id="addBtn" class="btn good">➕ 添加</button>
         <button id="filterBtn" class="btn">🔍 在读</button>
@@ -147,6 +153,59 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 <div id="floatingPill" class="floating-pill" title="点击定位当前朗读句">🔊 0 次</div>
 <div id="toast" class="toast"><span id="toastText"></span><button id="toastUndoBtn">撤销</button></div>
 
+<!-- 微软 Azure 神经语音配置弹窗（支持云同步） -->
+<div id="azureModal" class="modal-mask">
+  <div class="modal-box">
+    <h3 class="modal-title">⚙ 微软 Azure 神经语音配置（☁ 自动云同步）</h3>
+    <div class="modal-hint">保存后会自动同步到云端，电脑和手机只需填一次即可共用。同一句子循环朗读自动走本地缓存，极省免费额度。</div>
+    <div class="modal-field">
+      <label for="azKeyInput">语音密钥（KEY 1）</label>
+      <input id="azKeyInput" class="modal-input" type="password" placeholder="粘贴你的 Azure Speech KEY 1">
+    </div>
+    <div class="modal-field">
+      <label for="azRegionInput">服务区域（全小写无空格，如 eastasia / southeastasia / eastus2 / westus2）</label>
+      <input id="azRegionInput" class="modal-input" type="text" placeholder="例如：eastasia">
+    </div>
+    <div class="modal-field">
+      <label for="azVoiceSel">真人神经音色（美式英语）</label>
+      <select id="azVoiceSel" class="modal-input">
+        <option value="en-US-JennyNeural">Jenny（女声 · 自然亲切推荐）</option>
+        <option value="en-US-AriaNeural">Aria（女声 · 情感丰富新闻腔）</option>
+        <option value="en-US-AndrewMultilingualNeural">Andrew（男声 · 极度逼真多语种）</option>
+        <option value="en-US-AvaMultilingualNeural">Ava（女声 · 极度逼真多语种）</option>
+        <option value="en-US-GuyNeural">Guy（男声 · 沉稳美式）</option>
+        <option value="en-US-EmmaNeural">Emma（女声 · 清晰日常口语）</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button id="azTestBtn" class="btn azure">🔊 测试发音</button>
+      <button id="azCancelBtn" class="btn">取消</button>
+      <button id="azSaveBtn" class="btn primary">保存并同步到云端</button>
+    </div>
+  </div>
+</div>
+
+<!-- MP3 选择导出弹窗 -->
+<div id="mp3Modal" class="modal-mask">
+  <div class="modal-box">
+    <h3 class="modal-title">🎵 选择要导出的 MP3 句子（内嵌歌词）</h3>
+    <div class="modal-hint">使用微软真人神经语音合成：已掌握 3 遍 / 未掌握 5 遍，自动写入 ID3v2 歌词（USLT），手机音乐播放器直接显示字幕。</div>
+    <div class="mp3-scope-row">
+      <button id="mp3ScopeToday" class="btn primary">今天的句子</button>
+      <button id="mp3ScopePage" class="btn">当前页</button>
+      <button id="mp3ScopeAll" class="btn">全部未归档</button>
+      <button id="mp3SelectAll" class="btn">全选</button>
+      <button id="mp3SelectNone" class="btn">全不选</button>
+    </div>
+    <span id="mp3ScopeInfo" class="muted"></span>
+    <div id="mp3PickList" class="mp3-pick-list"></div>
+    <div class="modal-footer">
+      <button id="mp3CancelBtn" class="btn">取消</button>
+      <button id="mp3StartBtn" class="btn good">开始合成并下载 MP3</button>
+    </div>
+  </div>
+</div>
+
 <!-- 添加句子弹窗 -->
 <div id="addModal" class="modal-mask">
   <div class="modal-box">
@@ -176,21 +235,32 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 (() => {
   'use strict';
 
-  // === Supabase 实时同步配置（与油猴完全一致） ===
+  // === Supabase 实时同步配置 ===
   const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_o7Cx8zafNUQkxFsAYgLdCw_tyec9RcA';
   const SYNC_ROW_ID = 'default_user';
+  const AZURE_ROW_ID = 'azure_cfg_user'; // 独立行存微软配置，不会被油猴同步覆盖
 
   const MAX_READ_COUNT = 888;
+  const EXPORT_REPEAT_MASTERED = 3;
+  const EXPORT_REPEAT_UNMASTERED = 5;
   const REPEAT_STEPS = [3, 5, 10, 20, 30];
   const RATE_STEPS = [1.0, 1.15, 1.2, 1.35, 1.5, 0.7, 0.85];
   const FILTER_STEPS = ['active', 'unmastered', 'mastered', 'archived'];
+  const ENGINE_STEPS = ['azure', 'youdao', 'local'];
 
-  // === 状态 ===
+  // === 本地状态 ===
   let stats = loadLS('en_vocab_stats_v1', {});
   let totalReads = Number(loadLS('en_vocab_total_reads_v1', 0)) || 0;
   let mutedMap = loadLS('en_vocab_muted_words_v1', {});
   let deletedMap = loadLS('en_vocab_deleted_keys_v1', {});
+
+  let azureCfg = loadLS('en_vocab_azure_cfg_v1', null)
+    || loadLS('azure_tts_cfg', null)
+    || { key: '', region: 'eastasia', voice: 'en-US-JennyNeural', updatedAt: 0 };
+
+  let voiceEngine = loadLS('en_vocab_voice_engine_pwa_v1', azureCfg.key ? 'azure' : 'youdao');
+  if (!ENGINE_STEPS.includes(voiceEngine)) voiceEngine = azureCfg.key ? 'azure' : 'youdao';
 
   let pageSize = Number(loadLS('en_vocab_page_size_v1', 10)) || 10;
   let repeatCount = Number(loadLS('en_vocab_repeat_count_v1', 10)) || 10;
@@ -203,15 +273,17 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   let isPlaying = false;
   let isRandom = false;
   let isPaused = false;
+  let isExportingMp3 = false;
   let activeKey = '';
   let resumeIdx = 0;
   let playSessionId = 0;
   let playTimer = null;
   let watchdogTimer = null;
   let activeAudio = null;
-  let activeInlineInsert = null;
   let pendingHardDel = null;
+  let mp3PickItems = [];
   const historyStack = [];
+  const azureAudioCache = new Map();
 
   const $ = id => document.getElementById(id);
 
@@ -224,12 +296,49 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
   function normalize(t) {
     return String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
   }
+  function escapeXml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
   function repeat3x(t) {
     const c = String(t || '').trim().replace(/[;\s]+$/, '');
     return c ? `${c} ${c} ${c}` : '';
   }
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function isSameDay(ts, dayStr) {
+    if (!ts) return false;
+    const d = new Date(Number(ts));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` === dayStr;
+  }
 
-  // === 构词两段拆分 & 连读分析（完整沿用 v10.0） ===
+  // === 0.5 秒静音 WAV（手机息屏连播保活） ===
+  const SILENT_WAV_URL = (() => {
+    const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    ws(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    let bin = ''; const u8 = new Uint8Array(buf);
+    for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+    return 'data:audio/wav;base64,' + btoa(bin);
+  })();
+
+  function playSilenceGap(sid, onDone) {
+    const a = new Audio(SILENT_WAV_URL);
+    a.volume = 0.01;
+    activeAudio = a;
+    let done = false;
+    const fin = () => { if (!done) { done = true; if (sid === playSessionId) onDone(); } };
+    a.onended = fin;
+    a.onerror = () => { playTimer = setTimeout(fin, 450); };
+    a.play().catch(() => { playTimer = setTimeout(fin, 450); });
+  }
+
+  // === 构词两段拆分 & 连读分析 ===
   const PREFIXES = [
     {p:'under',m:'不足/在下'},{p:'over',m:'过度/在上'},{p:'inter',m:'之间/互相'},{p:'trans',m:'跨越/转变'},
     {p:'super',m:'超级/之上'},{p:'anti',m:'反/抗'},{p:'auto',m:'自动'},{p:'semi',m:'半'},{p:'multi',m:'多'},
@@ -298,7 +407,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     });
   }
 
-  // === Supabase 同步 ===
+  // === Supabase 同步：词库 + 微软配置独立云同步 ===
   let pushTimer = null;
   function pushSupabase(immediate) {
     clearTimeout(pushTimer);
@@ -331,42 +440,91 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (immediate) run(); else pushTimer = setTimeout(run, 500);
   }
 
-  async function pullSupabase(showNotice) {
-    $('syncBadge').textContent = '拉取中...';
+  async function pushAzureConfigToCloud(cfg) {
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${SYNC_ROW_ID}&select=*`, {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({ id: AZURE_ROW_ID, data: cfg, updated_at: Date.now() })
+      });
+      return res.ok;
+    } catch { return false; }
+  }
+
+  async function pullAzureConfigFromCloud() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${AZURE_ROW_ID}&select=*`, {
         headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) return false;
       const rows = await res.json();
-      const snap = rows?.[0]?.data;
-      if (snap && snap.items) {
-        Object.entries(snap.items).forEach(([k, r]) => {
-          if (!r || !r.t) return;
-          const rTs = Number(r.a || r.l || 0);
-          if (deletedMap[k] && deletedMap[k] >= rTs) return;
-          if (deletedMap[k] && rTs > deletedMap[k]) delete deletedMap[k];
-          const loc = stats[k];
-          if (!loc) {
-            stats[k] = {
-              text: r.t, originalText: r.o || r.t, count: Math.min(MAX_READ_COUNT, Number(r.c || 0)),
-              addedAt: rTs || Date.now(), last: Number(r.l) || Date.now(),
-              mastered: Boolean(r.d), archived: Boolean(r.ar), contexts: Array.isArray(r.x) ? r.x : []
-            };
-          } else {
-            loc.count = Math.min(MAX_READ_COUNT, Math.max(Number(loc.count || 0), Number(r.c || 0)));
-            if (Number(r.l || 0) >= Number(loc.last || 0)) {
-              loc.mastered = Boolean(r.d); loc.archived = Boolean(r.ar);
-            }
-          }
-        });
-        if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads);
-        saveAllLocal();
-        render(true);
+      const remoteCfg = rows?.[0]?.data;
+      const remoteTs = Number(rows?.[0]?.updated_at || remoteCfg?.updatedAt || 0);
+      if (remoteCfg && remoteCfg.key && (!azureCfg.key || remoteTs > Number(azureCfg.updatedAt || 0))) {
+        azureCfg = {
+          key: String(remoteCfg.key || '').trim(),
+          region: String(remoteCfg.region || 'eastasia').trim().toLowerCase(),
+          voice: String(remoteCfg.voice || 'en-US-JennyNeural'),
+          updatedAt: remoteTs || Date.now()
+        };
+        saveLS('en_vocab_azure_cfg_v1', azureCfg);
+        voiceEngine = 'azure';
+        saveLS('en_vocab_voice_engine_pwa_v1', 'azure');
+        updateEngineBtnUI();
+        return true;
       }
-      $('syncBadge').textContent = '☁ 已同步';
-      if (showNotice) showToast('已与云端同步最新词库');
-    } catch { $('syncBadge').textContent = '离线'; }
+    } catch {}
+    return false;
+  }
+
+  async function pullSupabase(showNotice) {
+    $('syncBadge').textContent = '拉取中...';
+    const [azureSynced] = await Promise.all([
+      pullAzureConfigFromCloud(),
+      (async () => {
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${SYNC_ROW_ID}&select=*`, {
+            headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+          });
+          if (!res.ok) throw new Error();
+          const rows = await res.json();
+          const snap = rows?.[0]?.data;
+          if (snap && snap.items) {
+            Object.entries(snap.items).forEach(([k, r]) => {
+              if (!r || !r.t) return;
+              const rTs = Number(r.a || r.l || 0);
+              if (deletedMap[k] && deletedMap[k] >= rTs) return;
+              if (deletedMap[k] && rTs > deletedMap[k]) delete deletedMap[k];
+              const loc = stats[k];
+              if (!loc) {
+                stats[k] = {
+                  text: r.t, originalText: r.o || r.t, count: Math.min(MAX_READ_COUNT, Number(r.c || 0)),
+                  addedAt: rTs || Date.now(), last: Number(r.l) || Date.now(),
+                  mastered: Boolean(r.d), archived: Boolean(r.ar), contexts: Array.isArray(r.x) ? r.x : []
+                };
+              } else {
+                loc.count = Math.min(MAX_READ_COUNT, Math.max(Number(loc.count || 0), Number(r.c || 0)));
+                if (Number(r.l || 0) >= Number(loc.last || 0)) {
+                  loc.mastered = Boolean(r.d); loc.archived = Boolean(r.ar);
+                }
+              }
+            });
+            if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads);
+            saveAllLocal();
+            render(true);
+          }
+          $('syncBadge').textContent = '☁ 已同步';
+        } catch { $('syncBadge').textContent = '离线'; }
+      })()
+    ]);
+    if (showNotice) {
+      showToast(azureSynced ? '✅ 已同步最新词库与微软语音配置' : '☁ 已与云端同步最新词库');
+    } else if (azureSynced) {
+      showToast('☁ 已自动从云端同步微软真人语音配置');
+    }
   }
 
   function getPersistentTotal() {
@@ -382,7 +540,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     saveLS('en_vocab_deleted_keys_v1', deletedMap);
   }
 
-  // === 数据列表与工具 ===
   function getSortedAll() {
     return Object.entries(stats)
       .filter(([k, it]) => it && it.text && !deletedMap[k])
@@ -437,16 +594,241 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     $('toastText').textContent = msg;
     $('toast').style.display = 'flex';
     clearTimeout(toastT);
-    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3000);
+    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3500);
   }
 
-  // === 语音引擎（有道美音直连 + 本地 SpeechSynthesis 兜底） ===
+  // === 微软 Azure 神经语音 + 有道美音 + 离线美音 ===
+  function updateEngineBtnUI() {
+    const btn = $('engineBtn');
+    if (voiceEngine === 'azure') {
+      btn.textContent = azureCfg.key ? '🎙 微软美音' : '🎙 微软(未配)';
+      btn.className = 'btn azure';
+    } else if (voiceEngine === 'youdao') {
+      btn.textContent = '🎙 有道美音';
+      btn.className = 'btn good';
+    } else {
+      btn.textContent = '🎙 离线美音';
+      btn.className = 'btn';
+    }
+  }
+
+  async function fetchAzureMp3Bytes(text) {
+    const key = (azureCfg.key || '').trim();
+    const region = (azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, '');
+    const voice = azureCfg.voice || 'en-US-JennyNeural';
+    if (!key || !region) throw new Error('未配置微软密钥或区域');
+
+    const ssml = `<speak version='1.0' xml:lang='en-US'><voice xml:lang='en-US' name='${voice}'>${escapeXml(text)}</voice></speak>`;
+    const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/ssml+xml',
+        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'
+      },
+      body: ssml
+    });
+    if (!res.ok) throw new Error(`Azure HTTP ${res.status}`);
+    const buf = await res.arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function fetchAzureAudioUrl(text) {
+    const region = (azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, '');
+    const voice = azureCfg.voice || 'en-US-JennyNeural';
+    const cacheKey = `${region}|${voice}|${normalize(text)}`;
+    if (azureAudioCache.has(cacheKey)) return azureAudioCache.get(cacheKey);
+
+    const bytes = await fetchAzureMp3Bytes(text);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+    if (azureAudioCache.size > 120) {
+      const first = azureAudioCache.keys().next().value;
+      try { URL.revokeObjectURL(azureAudioCache.get(first)); } catch {}
+      azureAudioCache.delete(first);
+    }
+    azureAudioCache.set(cacheKey, url);
+    return url;
+  }
+
+  // === MP3 拼接与 ID3v2.3 内嵌歌词（USLT） ===
+  function stripId3Header(u8) {
+    if (u8.length > 10 && u8[0] === 0x49 && u8[1] === 0x44 && u8[2] === 0x33) {
+      const size = ((u8[6] & 0x7f) << 21) | ((u8[7] & 0x7f) << 14) | ((u8[8] & 0x7f) << 7) | (u8[9] & 0x7f);
+      if (10 + size < u8.length) return u8.subarray(10 + size);
+    }
+    return u8;
+  }
+
+  function createSilenceMp3Chunks() {
+    // 24kHz 48kbps MPEG-2 Layer III 静音帧（与 Azure 输出格式完美匹配）
+    const frame = new Uint8Array(144);
+    frame[0] = 0xff; frame[1] = 0xf3; frame[2] = 0x60; frame[3] = 0xc4;
+    const arr = [];
+    for (let i = 0; i < 20; i++) arr.push(frame);
+    return arr;
+  }
+
+  function encodeUtf16LeWithBom(str) {
+    const s = String(str || '');
+    const b = new Uint8Array(2 + s.length * 2);
+    b[0] = 0xff; b[1] = 0xfe;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      b[2 + i * 2] = c & 0xff;
+      b[3 + i * 2] = (c >> 8) & 0xff;
+    }
+    return b;
+  }
+
+  function buildId3v2Frame(id, payload) {
+    const f = new Uint8Array(10 + payload.length);
+    for (let i = 0; i < 4; i++) f[i] = id.charCodeAt(i);
+    const n = payload.length;
+    f[4] = (n >> 24) & 0xff; f[5] = (n >> 16) & 0xff; f[6] = (n >> 8) & 0xff; f[7] = n & 0xff;
+    f.set(payload, 10);
+    return f;
+  }
+
+  function buildId3v2LyricsTag(lyrics, title) {
+    const frames = [];
+    if (title) {
+      const t = encodeUtf16LeWithBom(title);
+      const p = new Uint8Array(1 + t.length);
+      p[0] = 0x01; p.set(t, 1);
+      frames.push(buildId3v2Frame('TIT2', p));
+    }
+    if (lyrics) {
+      const desc = new Uint8Array([0xff, 0xfe, 0x00, 0x00]);
+      const txt = encodeUtf16LeWithBom(lyrics);
+      const p = new Uint8Array(1 + 3 + desc.length + txt.length);
+      p[0] = 0x01; p[1] = 0x65; p[2] = 0x6e; p[3] = 0x67;
+      p.set(desc, 4); p.set(txt, 4 + desc.length);
+      frames.push(buildId3v2Frame('USLT', p));
+    }
+    const len = frames.reduce((s, f) => s + f.length, 0);
+    const hdr = new Uint8Array(10);
+    hdr[0] = 0x49; hdr[1] = 0x44; hdr[2] = 0x33; hdr[3] = 0x03;
+    hdr[6] = (len >> 21) & 0x7f; hdr[7] = (len >> 14) & 0x7f; hdr[8] = (len >> 7) & 0x7f; hdr[9] = len & 0x7f;
+    const tag = new Uint8Array(10 + len);
+    tag.set(hdr, 0);
+    let off = 10;
+    for (const f of frames) { tag.set(f, off); off += f.length; }
+    return tag;
+  }
+
+  function renderMp3PickList(scope) {
+    const today = todayKey();
+    const allActive = getSortedAll().filter(w => !w.archived);
+    let list = [];
+    if (scope === 'today') {
+      list = allActive.filter(w => isSameDay(w.addedAt, today) || isSameDay(w.last, today));
+      if (!list.length) list = allActive.slice(0, 10);
+    } else if (scope === 'page') {
+      const vis = getVisibleList();
+      list = vis.slice(page * pageSize, Math.min((page + 1) * pageSize, vis.length));
+    } else {
+      list = allActive;
+    }
+
+    mp3PickItems = list.map(item => ({ item, checked: true }));
+    $('mp3PickList').innerHTML = '';
+    $('mp3ScopeInfo').textContent = `共列出 ${mp3PickItems.length} 条（已掌握 ${EXPORT_REPEAT_MASTERED} 遍 / 未掌握 ${EXPORT_REPEAT_UNMASTERED} 遍）`;
+
+    mp3PickItems.forEach(entry => {
+      const row = document.createElement('label');
+      row.className = 'mp3-pick-item';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = true;
+      cb.onchange = () => { entry.checked = cb.checked; };
+      const txt = document.createElement('span');
+      txt.className = 'mp3-pick-text';
+      txt.textContent = getSpoken(entry.item) || entry.item.text;
+      const tag = document.createElement('span');
+      tag.className = entry.item.mastered ? 'badge-m' : 'stat-pill';
+      tag.textContent = entry.item.mastered ? `已掌握·${EXPORT_REPEAT_MASTERED}遍` : `未掌握·${EXPORT_REPEAT_UNMASTERED}遍`;
+      row.append(cb, txt, tag);
+      $('mp3PickList').appendChild(row);
+    });
+  }
+
+  async function exportSelectedMp3() {
+    if (isExportingMp3) return;
+    const selected = mp3PickItems.filter(e => e.checked).map(e => e.item);
+    if (!selected.length) { showToast('请至少勾选一条句子'); return; }
+    if (!azureCfg.key) {
+      $('mp3Modal').style.display = 'none';
+      openAzureModal();
+      showToast('导出 MP3 需要先配置微软 Azure 神经语音密钥');
+      return;
+    }
+
+    $('mp3Modal').style.display = 'none';
+    stopPlay(true);
+    isExportingMp3 = true;
+    $('mp3Btn').disabled = true;
+
+    // 已掌握排前面，未掌握排后面
+    const targets = [
+      ...selected.filter(i => i.mastered),
+      ...selected.filter(i => !i.mastered)
+    ].map(item => ({
+      item,
+      spoken: getSpoken(item).replace(/["“”()[\]]/g, '').trim(),
+      repeat: item.mastered ? EXPORT_REPEAT_MASTERED : EXPORT_REPEAT_UNMASTERED
+    })).filter(t => t.spoken.length > 0);
+
+    const mp3Chunks = [];
+    const silence = createSilenceMp3Chunks();
+    const lyricsLines = [];
+
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        const t = targets[i];
+        $('mp3Btn').textContent = `⏳ ${i + 1}/${targets.length}`;
+        $('playStatus').textContent = `合成MP3 ${i + 1}/${targets.length}...`;
+        const raw = await fetchAzureMp3Bytes(t.spoken);
+        const frame = stripId3Header(raw);
+        lyricsLines.push(`${i + 1}. ${t.spoken} (${t.item.mastered ? '已掌握' : '未掌握'}·${t.repeat}遍)`);
+        for (let r = 0; r < t.repeat; r++) {
+          mp3Chunks.push(frame);
+          for (const s of silence) mp3Chunks.push(s);
+        }
+      }
+      const title = `听力为王_${todayKey()}_${targets.length}条`;
+      const id3 = buildId3v2LyricsTag(lyricsLines.join('\r\n'), title);
+      const blob = new Blob([id3, ...mp3Chunks], { type: 'audio/mpeg' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${title}.mp3`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 10000);
+      $('playStatus').textContent = '✅ MP3导出完成';
+      showToast(`✅ 已下载 ${targets.length} 条（内嵌 ID3v2 歌词）`);
+    } catch (err) {
+      $('playStatus').textContent = '❌ 导出失败';
+      showToast('❌ 导出 MP3 失败，请检查微软语音配置或网络');
+    } finally {
+      isExportingMp3 = false;
+      $('mp3Btn').disabled = false;
+      $('mp3Btn').textContent = '🎵 MP3';
+    }
+  }
+
+  // === 播放引擎 ===
   function stopAudio() {
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.onended = null; activeAudio.onerror = null; activeAudio.src = ''; } catch {}
       activeAudio = null;
     }
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+  }
+
+  function getBestLocalVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const list = speechSynthesis.getVoices().filter(v => /en[-_]US/i.test(v.lang));
+    const pref = ['Jenny Online (Natural)', 'Aria Online (Natural)', 'Guy Online (Natural)', 'Ava (Premium)', 'Samantha (Premium)', 'Google US English', 'Samantha'];
+    for (const p of pref) { const hit = list.find(v => v.name && v.name.includes(p)); if (hit) return hit; }
+    return list[0] || null;
   }
 
   function speakOnce(text, sid, onDone) {
@@ -457,26 +839,60 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
 
     let done = false;
     const fin = ok => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(ok); } };
-    watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, Math.max(7000, clean.split(/\s+/).length * 800 + 5000));
+    watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, Math.max(8000, clean.split(/\s+/).length * 850 + 6000));
 
     const playLocal = () => {
       if (done || sid !== playSessionId) return;
       if (!('speechSynthesis' in window)) { fin(false); return; }
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = 'en-US'; u.rate = speechRate;
-      const us = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang));
-      if (us) u.voice = us;
+      const v = getBestLocalVoice();
+      if (v) u.voice = v;
       u.onend = () => fin(true);
       u.onerror = () => fin(false);
       try { speechSynthesis.speak(u); } catch { fin(false); }
     };
 
-    const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`);
-    audio.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
-    activeAudio = audio;
-    audio.onended = () => fin(true);
-    audio.onerror = () => playLocal();
-    audio.play().catch(() => playLocal());
+    const playYoudao = () => {
+      if (done || sid !== playSessionId) return;
+      const a = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`);
+      a.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
+      a.preservesPitch = true;
+      activeAudio = a;
+      a.onended = () => fin(true);
+      a.onerror = () => playLocal();
+      a.play().catch(() => playLocal());
+    };
+
+    if (voiceEngine === 'local') { playLocal(); return; }
+    if (voiceEngine === 'youdao' || !azureCfg.key) { playYoudao(); return; }
+
+    fetchAzureAudioUrl(clean).then(url => {
+      if (done || sid !== playSessionId) return;
+      const a = new Audio(url);
+      a.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
+      a.preservesPitch = true;
+      activeAudio = a;
+      a.onended = () => fin(true);
+      a.onerror = () => playYoudao();
+      a.play().catch(() => playYoudao());
+    }).catch(() => playYoudao());
+  }
+
+  function updateMediaSession(title, subtitle) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title || '听力为王',
+        artist: voiceEngine === 'azure' ? '微软神经语音' : '听力为王',
+        album: subtitle || '美音连读训练'
+      });
+      navigator.mediaSession.playbackState = (isPlaying && !isPaused) ? 'playing' : 'paused';
+      navigator.mediaSession.setActionHandler('play', () => { if (isPaused) $('pauseBtn').click(); else if (!isPlaying) $('playBtn').click(); });
+      navigator.mediaSession.setActionHandler('pause', () => { if (isPlaying && !isPaused) $('pauseBtn').click(); });
+      navigator.mediaSession.setActionHandler('nexttrack', () => $('nextBtn').click());
+      navigator.mediaSession.setActionHandler('previoustrack', () => $('prevBtn').click());
+    } catch {}
   }
 
   function stopPlay(skipRender) {
@@ -487,8 +903,9 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     $('playBtn').style.display = 'inline-block';
     $('pauseBtn').style.display = 'none';
     $('stopBtn').style.display = 'none';
-    $('playStatus').textContent = '';
+    if (!isExportingMp3) $('playStatus').textContent = '';
     updateFloatingPill();
+    updateMediaSession('听力为王', '已停止');
     if (!skipRender) render(true);
   }
 
@@ -518,11 +935,14 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
       activeKey = item.key;
       resumeIdx = idx;
       round++;
-      $('playStatus').textContent = `${isRandom ? '🎲' : '▶'} #${idx + 1}/${curList.length} (${round}/${maxRep})`;
+      const statusTxt = `${isRandom ? '🎲' : '▶'} #${idx + 1}/${curList.length} (${round}/${maxRep})`;
+      $('playStatus').textContent = statusTxt;
       updateFloatingPill();
+      const spoken = getSpoken(item);
+      updateMediaSession(spoken || item.text, statusTxt);
       render(true);
 
-      speakOnce(getSpoken(item), sid, ok => {
+      speakOnce(spoken, sid, ok => {
         if (!isPlaying || sid !== playSessionId) return;
         if (ok && stats[item.key] && Number(stats[item.key].count || 0) < MAX_READ_COUNT) {
           stats[item.key].count = Math.min(MAX_READ_COUNT, Number(stats[item.key].count || 0) + 1);
@@ -531,14 +951,16 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           saveAllLocal(); pushSupabase(false);
           updateFloatingPill();
         }
-        if (round < maxRep) {
-          playTimer = setTimeout(step, 450);
-        } else {
-          round = 0;
-          const nextList = getVisibleList();
-          idx = isRandom ? Math.floor(Math.random() * nextList.length) : (idx + 1) % nextList.length;
-          playTimer = setTimeout(step, 600);
-        }
+        playSilenceGap(sid, () => {
+          if (!isPlaying || sid !== playSessionId) return;
+          if (round < maxRep) step();
+          else {
+            round = 0;
+            const nextList = getVisibleList();
+            idx = isRandom ? Math.floor(Math.random() * nextList.length) : (idx + 1) % nextList.length;
+            step();
+          }
+        });
       });
     }
     step();
@@ -556,7 +978,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     }
   }
 
-  // === 核心操作（掌握 / 归档 / 彻底删除） ===
+  // === 核心操作 ===
   function toggleMaster(key, vIdx) {
     if (!stats[key]) return;
     const wasPlaying = isPlaying;
@@ -633,7 +1055,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     return true;
   }
 
-  // === 渲染列表（含手机手势绑定） ===
+  // === 渲染列表 ===
   function render(preserveScroll) {
     const sy = preserveScroll ? window.scrollY : 0;
     const all = getSortedAll();
@@ -687,14 +1109,13 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           + (activeKey === w.key ? ' speaking' : '')
           + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : ''));
 
-        // Meta 行（原句必显）
         const metaRow = document.createElement('div');
         metaRow.className = 'meta-row';
         const idxSpan = document.createElement('span');
         idxSpan.className = 'muted';
         idxSpan.textContent = `#${vIdx + 1}`;
         const resetBtn = document.createElement('button');
-        resetBtn.className = 'btn-mini reset';
+        resetBtn.className = 'btn-mini';
         resetBtn.textContent = '↺ 还原';
         resetBtn.onclick = e => {
           e.stopPropagation();
@@ -715,7 +1136,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         ctxDiv.onclick = e => e.stopPropagation();
         metaRow.appendChild(ctxDiv);
 
-        // 单词列
         const wordRow = document.createElement('div');
         wordRow.className = 'word-row';
         cols.forEach((col, wIdx) => {
@@ -756,7 +1176,6 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         cntBox.style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
         cntBox.textContent = `🔊 ${w.count || 0}`;
 
-        // 电脑端按键区（手机端通过 CSS 自动隐藏）
         const side = document.createElement('div');
         side.className = 'card-side';
         const mBtn = document.createElement('button');
@@ -779,7 +1198,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
         layout.append(main, right);
         card.appendChild(layout);
 
-        // === 手机端手势：左滑归档 / 右滑掌握 / 长按彻底删除 ===
+        // 手机手势：右滑=已掌握 / 左滑=归档 / 长按=彻底删除
         let sx = 0, sy = 0, dx = 0, swiping = false, longTimer = null, longFired = false;
         card.addEventListener('touchstart', e => {
           if (e.touches.length !== 1) return;
@@ -816,10 +1235,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
           }
         });
 
-        card.onclick = () => {
-          if (longFired || swiping) return;
-          playFrom(vIdx, false);
-        };
+        card.onclick = () => { if (!longFired && !swiping) playFrom(vIdx, false); };
 
         wrap.append(bg, card);
         frag.appendChild(wrap);
@@ -830,7 +1246,87 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (preserveScroll) window.scrollTo(0, sy);
   }
 
-  // === 顶部按钮事件 ===
+  // === 微软配置弹窗逻辑（自动云同步） ===
+  function openAzureModal() {
+    $('azKeyInput').value = azureCfg.key || '';
+    $('azRegionInput').value = azureCfg.region || 'eastasia';
+    $('azVoiceSel').value = azureCfg.voice || 'en-US-JennyNeural';
+    $('azureModal').style.display = 'flex';
+  }
+
+  $('azureCfgBtn').onclick = openAzureModal;
+  $('azCancelBtn').onclick = () => { $('azureModal').style.display = 'none'; };
+  $('azSaveBtn').onclick = async () => {
+    azureCfg = {
+      key: $('azKeyInput').value.trim(),
+      region: $('azRegionInput').value.trim().toLowerCase().replace(/\s+/g, '') || 'eastasia',
+      voice: $('azVoiceSel').value || 'en-US-JennyNeural',
+      updatedAt: Date.now()
+    };
+    saveLS('en_vocab_azure_cfg_v1', azureCfg);
+    if (azureCfg.key) {
+      voiceEngine = 'azure';
+      saveLS('en_vocab_voice_engine_pwa_v1', voiceEngine);
+    }
+    updateEngineBtnUI();
+    $('azureModal').style.display = 'none';
+    const ok = await pushAzureConfigToCloud(azureCfg);
+    showToast(ok ? '✅ 微软语音已保存并同步到云端（手机刷新即生效）' : '已保存到本地（云同步稍后重试）');
+  };
+
+  $('azTestBtn').onclick = async () => {
+    const tmpCfg = {
+      key: $('azKeyInput').value.trim(),
+      region: $('azRegionInput').value.trim().toLowerCase().replace(/\s+/g, ''),
+      voice: $('azVoiceSel').value || 'en-US-JennyNeural',
+      updatedAt: Date.now()
+    };
+    if (!tmpCfg.key || !tmpCfg.region) { showToast('请先填写 KEY 1 和服务区域'); return; }
+    const prev = azureCfg;
+    azureCfg = tmpCfg;
+    $('azTestBtn').textContent = '⏳ 测试中...';
+    try {
+      const url = await fetchAzureAudioUrl('Hello! Microsoft neural voice is ready.');
+      new Audio(url).play();
+      showToast('✅ 微软神经语音连接成功！');
+    } catch {
+      azureCfg = prev;
+      showToast('❌ 连接失败，请检查 KEY 1 或区域代码');
+    } finally {
+      $('azTestBtn').textContent = '🔊 测试发音';
+    }
+  };
+
+  $('engineBtn').onclick = () => {
+    const next = ENGINE_STEPS[(ENGINE_STEPS.indexOf(voiceEngine) + 1) % ENGINE_STEPS.length];
+    if (next === 'azure' && !azureCfg.key) {
+      openAzureModal();
+      showToast('请先填入微软 Azure KEY 1 与服务区域');
+      return;
+    }
+    voiceEngine = next;
+    saveLS('en_vocab_voice_engine_pwa_v1', voiceEngine);
+    updateEngineBtnUI();
+    showToast(voiceEngine === 'azure' ? '已切换：微软真人神经语音' : (voiceEngine === 'youdao' ? '已切换：有道美音' : '已切换：本地离线美音'));
+  };
+
+  // === MP3 导出弹窗绑定 ===
+  $('mp3Btn').onclick = () => { renderMp3PickList('today'); $('mp3Modal').style.display = 'flex'; };
+  $('mp3CancelBtn').onclick = () => { $('mp3Modal').style.display = 'none'; };
+  $('mp3ScopeToday').onclick = () => renderMp3PickList('today');
+  $('mp3ScopePage').onclick = () => renderMp3PickList('page');
+  $('mp3ScopeAll').onclick = () => renderMp3PickList('all');
+  $('mp3SelectAll').onclick = () => {
+    mp3PickItems.forEach(e => e.checked = true);
+    $('mp3PickList').querySelectorAll('input[type=checkbox]').forEach(c => c.checked = true);
+  };
+  $('mp3SelectNone').onclick = () => {
+    mp3PickItems.forEach(e => e.checked = false);
+    $('mp3PickList').querySelectorAll('input[type=checkbox]').forEach(c => c.checked = false);
+  };
+  $('mp3StartBtn').onclick = exportSelectedMp3;
+
+  // === 顶部其余按钮 ===
   $('syncBtn').onclick = () => pullSupabase(true);
   $('addBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); };
   $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; $('addTextarea').value = ''; };
@@ -897,11 +1393,12 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (e.key === 'Escape') {
       $('addModal').style.display = 'none';
       $('hardDelModal').style.display = 'none';
+      $('azureModal').style.display = 'none';
+      $('mp3Modal').style.display = 'none';
       return;
     }
     if (isInput) return;
 
-    // 退格键：彻底删除当前句并自动连读下一句
     if (e.key === 'Backspace' && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       const list = getVisibleList();
@@ -934,6 +1431,7 @@ select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:
     if (!document.hidden) pullSupabase(false);
   });
 
+  updateEngineBtnUI();
   render(false);
   pullSupabase(false);
 })();

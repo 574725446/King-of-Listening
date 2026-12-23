@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>听力为王</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;background:#f4f6fa;color:#000;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;overscroll-behavior-y:contain}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:8px 10px 40px}
+.top,.pager{width:100%;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(23,32,51,.06)}
+.top{margin-bottom:8px;position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(255,255,255,.95)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.top-left,.top-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top h1{margin:0;font-size:16px;font-weight:900;white-space:nowrap}
+.stat-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700;background:#f1f5f9;color:#334155;white-space:nowrap}
+.sync-pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e6f4e6;color:#008000}
+.status-inline{font-size:12px;color:#0000ff;font-weight:700;white-space:nowrap}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid #eef2f7}
+.mobile-tip{display:none;font-size:11px;color:#64748b;margin-top:4px;width:100%}
+.btn{border:0;border-radius:7px;padding:5px 9px;background:#e9eef7;color:#000;cursor:pointer;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:#0000ff;color:#fff}
+.btn.good{background:#e6f4e6;color:#008000}
+.btn.danger{background:#ffe6e6;color:#ff0000}
+.btn.warn{background:#fef3c7;color:#92400e}
+.btn.filter-active{background:#008000;color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+select.sel{border:1px solid #d5deeb;border-radius:7px;padding:4px 6px;font-size:12px;background:#f8fafc;color:#000}
+
+/* 顶部居中浮标（随机播放时显示当前句） */
+.floating-pill{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:999;display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:rgba(239,246,255,.95);backdrop-filter:blur(8px);color:#0000ff;font-size:15px;font-weight:900;border:1.5px solid #0000ff;box-shadow:0 4px 14px rgba(0,0,255,.18);max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;user-select:none}
+.floating-pill.random-sentence{background:rgba(0,0,0,.92);color:#fff;border-color:#000;font-size:14px;padding:6px 16px}
+
+.list-wrap{display:flex;flex-direction:column;gap:7px}
+.swipe-wrapper{position:relative;border-radius:11px;overflow:hidden;background:#e2e8f0}
+.swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:14px;font-weight:800;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
+.swipe-bg.show-right{opacity:1;background:#008000}
+.swipe-bg.show-left{opacity:1;background:#ef4444}
+
+.item-card{position:relative;width:100%;background:#fff;border-radius:11px;padding:9px 13px;box-shadow:0 2px 8px rgba(23,32,51,.05);border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,border-color .15s,background .15s;touch-action:pan-y;user-select:none}
+.item-card.speaking{border-color:#0000ff;box-shadow:0 2px 12px rgba(0,0,255,.18)}
+.item-card.mastered-card{background:#f8fafc;opacity:.88}
+.item-card.archived-card{background:#f1f5f9;opacity:.75;border-style:dashed;border-color:#94a3b8}
+.card-layout{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.card-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.item-count-hero{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:9px;font-size:16px;font-weight:900;border:1.5px solid transparent;min-width:56px;white-space:nowrap}
+.card-side{display:flex;align-items:center;gap:5px}
+.btn.side-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;font-size:19px;border-radius:9px}
+
+.meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.muted{color:#64748b;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-m{padding:1px 6px;border-radius:999px;background:#e6f4e6;color:#008000;font-size:10.5px;font-weight:700}
+.badge-a{padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#334155;font-size:10.5px;font-weight:700}
+.btn-mini{border:1px dashed #0000ff;background:#eef2ff;color:#0000ff;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;cursor:pointer}
+.btn-mini.reset{border-color:#008000;background:#e6f4e6;color:#008000}
+.context{flex:1;min-width:120px;border-left:3px solid #0000ff;padding:2px 8px;background:#f8faff;border-radius:0 5px 5px 0;font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:text}
+.context:hover{white-space:normal}
+
+.word-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 0}
+.word-gap{display:inline-flex;align-items:center;justify-content:center;width:10px;height:32px;cursor:pointer;border-radius:4px;transition:width .15s,background .15s}
+.word-gap:hover{width:22px;background:#dbeafe}
+.word-gap::after{content:'+';opacity:0;font-size:13px;font-weight:900;color:#0000ff}
+.word-gap:hover::after{opacity:1}
+.inline-input{height:28px;width:105px;padding:2px 6px;margin:2px 4px;border:2px solid #0000ff;border-radius:6px;font:700 13px sans-serif;outline:none}
+.word-col{display:inline-flex;flex-direction:column;align-items:center;padding:1px 3px;border-radius:6px;cursor:pointer}
+.word-col:hover{background:#dbeafe}
+.word-col.muted-word{opacity:.4;background:#f1f5f9}
+.word-col.muted-word .w-r1{color:#94a3b8!important;text-decoration:line-through}
+.w-r1{font-size:clamp(17px,2.2vw,23px);font-weight:800;line-height:1.15}
+.w-tip-inline{display:inline-flex;align-items:center;gap:3px;margin-top:2px;white-space:nowrap}
+.w-r2{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;padding:0 3px;border-radius:3px}
+.w-r2.link{color:#008000;background:#e6f4e6}
+.w-r2.silent{color:#64748b;text-decoration:underline dotted #94a3b8}
+.w-r3{font-size:9.5px;font-weight:700;white-space:nowrap}
+.w-r3.link{color:#008000}
+.w-r3.silent{color:#b45309}
+.w-r4{font-size:9.5px;font-weight:700;color:#6d28d9;margin-top:1px;white-space:nowrap}
+
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.9);color:#fff;padding:8px 14px;border-radius:10px;display:none;align-items:center;gap:10px;z-index:10001;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast button{border:0;background:#0000ff;color:#fff;padding:4px 9px;border-radius:6px;cursor:pointer;font-weight:700;font-size:12px}
+
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:10000;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:100%;max-width:480px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px}
+.modal-title{margin:0;font-size:16px;font-weight:800}
+.modal-textarea{width:100%;min-height:90px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:14px/1.4 sans-serif;outline:none}
+.modal-textarea:focus{border-color:#0000ff}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px}
+
+/* 手机端专属适配：隐藏右侧删除/已掌握按钮，改用左滑/右滑/长按 */
+@media (max-width:768px), (hover:none) and (pointer:coarse){
+  .wrap{padding:6px 6px 60px}
+  .card-side{display:none!important}
+  .mobile-tip{display:block}
+  .word-gap{width:6px}
+  .item-card{padding:10px 11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-bar">
+      <div class="top-left">
+        <h1>🎧 听力为王</h1>
+        <span id="totalItemsBadge" class="stat-pill">0条</span>
+        <span id="syncBadge" class="sync-pill">同步中</span>
+        <span id="playStatus" class="status-inline"></span>
+      </div>
+      <div class="top-right">
+        <button id="syncBtn" class="btn">🔄 同步</button>
+        <button id="addBtn" class="btn good">➕ 添加</button>
+        <button id="filterBtn" class="btn">🔍 在读</button>
+        <button id="undoBtn" class="btn warn" disabled>↩ 撤销</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="repeatBtn" class="btn primary">🔁 10遍</button>
+      <button id="rateBtn" class="btn primary">⚡ 1.0x</button>
+      <button id="prevBtn" class="btn" title="Alt+Shift+J">⏮</button>
+      <button id="playBtn" class="btn primary">▶ 连读</button>
+      <button id="pauseBtn" class="btn warn" style="display:none" title="Alt+Shift+K">⏸</button>
+      <button id="nextBtn" class="btn" title="Alt+Shift+L">⏭</button>
+      <button id="stopBtn" class="btn danger" style="display:none">⏹</button>
+      <button id="randomBtn" class="btn primary" title="随机播放">🎲</button>
+      <select id="pageSizeSel" class="sel">
+        <option value="10">10条/页</option>
+        <option value="20">20条/页</option>
+        <option value="40">40条/页</option>
+      </select>
+      <div class="mobile-tip">👆 手机手势：右滑=已掌握 · 左滑=归档 · 长按=彻底删除</div>
+    </div>
+  </header>
+
+  <main id="listWrap" class="list-wrap"></main>
+
+  <footer class="pager">
+    <button id="prevPageBtn" class="btn">← 上一页</button>
+    <span id="pageInfo" class="muted">第 1 / 1 页</span>
+    <button id="nextPageBtn" class="btn primary">下一页 →</button>
+  </footer>
+</div>
+
+<div id="floatingPill" class="floating-pill" title="点击定位当前朗读句">🔊 0 次</div>
+<div id="toast" class="toast"><span id="toastText"></span><button id="toastUndoBtn">撤销</button></div>
+
+<!-- 添加句子弹窗 -->
+<div id="addModal" class="modal-mask">
+  <div class="modal-box">
+    <h3 class="modal-title">➕ 新增英文短语 / 句子</h3>
+    <textarea id="addTextarea" class="modal-textarea" placeholder="输入英文句子，自动生成3遍并解析连读与构词..."></textarea>
+    <div class="modal-footer">
+      <button id="addCancelBtn" class="btn">取消</button>
+      <button id="addConfirmBtn" class="btn primary">确认添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 手机长按彻底删除确认弹窗 -->
+<div id="hardDelModal" class="modal-mask">
+  <div class="modal-box">
+    <h3 class="modal-title" style="color:#ff0000">⚠️ 彻底删除该句？</h3>
+    <div id="hardDelPreview" style="font-size:14px;font-weight:700;color:#334155;background:#f8fafc;padding:10px;border-radius:8px;word-break:break-word"></div>
+    <div style="font-size:12px;color:#64748b">彻底删除后将不会保留归档记录，并同步从云端移除。</div>
+    <div class="modal-footer">
+      <button id="hardDelCancelBtn" class="btn">取消</button>
+      <button id="hardDelConfirmBtn" class="btn danger">确认彻底删除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // === Supabase 实时同步配置（与油猴完全一致） ===
+  const SUPABASE_URL = 'https://uemvxlhdcwxssogytduh.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_o7Cx8zafNUQkxFsAYgLdCw_tyec9RcA';
+  const SYNC_ROW_ID = 'default_user';
+
+  const MAX_READ_COUNT = 888;
+  const REPEAT_STEPS = [3, 5, 10, 20, 30];
+  const RATE_STEPS = [1.0, 1.15, 1.2, 1.35, 1.5, 0.7, 0.85];
+  const FILTER_STEPS = ['active', 'unmastered', 'mastered', 'archived'];
+
+  // === 状态 ===
+  let stats = loadLS('en_vocab_stats_v1', {});
+  let totalReads = Number(loadLS('en_vocab_total_reads_v1', 0)) || 0;
+  let mutedMap = loadLS('en_vocab_muted_words_v1', {});
+  let deletedMap = loadLS('en_vocab_deleted_keys_v1', {});
+
+  let pageSize = Number(loadLS('en_vocab_page_size_v1', 10)) || 10;
+  let repeatCount = Number(loadLS('en_vocab_repeat_count_v1', 10)) || 10;
+  let rateIdx = 0;
+  let speechRate = RATE_STEPS[0];
+  let filterIdx = 0;
+  let filterMode = 'active';
+  let page = 0;
+
+  let isPlaying = false;
+  let isRandom = false;
+  let isPaused = false;
+  let activeKey = '';
+  let resumeIdx = 0;
+  let playSessionId = 0;
+  let playTimer = null;
+  let watchdogTimer = null;
+  let activeAudio = null;
+  let activeInlineInsert = null;
+  let pendingHardDel = null;
+  const historyStack = [];
+
+  const $ = id => document.getElementById(id);
+
+  function loadLS(k, fb) {
+    try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fb; } catch { return fb; }
+  }
+  function saveLS(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  }
+  function normalize(t) {
+    return String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  }
+  function repeat3x(t) {
+    const c = String(t || '').trim().replace(/[;\s]+$/, '');
+    return c ? `${c} ${c} ${c}` : '';
+  }
+
+  // === 构词两段拆分 & 连读分析（完整沿用 v10.0） ===
+  const PREFIXES = [
+    {p:'under',m:'不足/在下'},{p:'over',m:'过度/在上'},{p:'inter',m:'之间/互相'},{p:'trans',m:'跨越/转变'},
+    {p:'super',m:'超级/之上'},{p:'anti',m:'反/抗'},{p:'auto',m:'自动'},{p:'semi',m:'半'},{p:'multi',m:'多'},
+    {p:'micro',m:'微'},{p:'sub',m:'下/次'},{p:'pre',m:'提前/前'},{p:'pro',m:'向前'},{p:'post',m:'之后'},
+    {p:'dis',m:'不/分开'},{p:'mis',m:'错误'},{p:'non',m:'非/不'},{p:'out',m:'向外/超过'},{p:'re',m:'再/回'},
+    {p:'un',m:'不/反向'},{p:'de',m:'去除/向下'},{p:'co',m:'共同'}
+  ];
+  const SUFFIXES = [
+    {s:'isation',m:'化(名)'},{s:'ization',m:'化(名)'},{s:'ation',m:'动作(名)'},{s:'ment',m:'结果(名)'},
+    {s:'ness',m:'性质(名)'},{s:'ship',m:'关系(名)'},{s:'able',m:'可…的'},{s:'ible',m:'可…的'},
+    {s:'less',m:'无…的'},{s:'ful',m:'充满…的'},{s:'tion',m:'状态(名)'},{s:'sion',m:'状态(名)'},
+    {s:'ally',m:'地(副)'},{s:'ing',m:'正在/动名'},{s:'ous',m:'有…性质'},{s:'ive',m:'倾向…的'},
+    {s:'ist',m:'…者(名)'},{s:'ism',m:'主义'},{s:'ize',m:'使…化'},{s:'er',m:'人/物'},{s:'or',m:'人/物'},
+    {s:'ly',m:'地(副)'},{s:'ed',m:'过去/被动'}
+  ];
+
+  function getWordSplitHint(w) {
+    const c = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (c.length < 5) return '';
+    for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) return `${x.p}(${x.m}) + ${c.slice(x.p.length)}`;
+    for (const x of SUFFIXES) if (c.endsWith(x.s) && c.length - x.s.length >= 3) return `${c.slice(0, c.length - x.s.length)} + ${x.s}(${x.m})`;
+    return '';
+  }
+
+  function analyzeWordColumns(tokens) {
+    const clean = t => String(t || '').toLowerCase().replace(/[^a-z']/g, '');
+    const norm = tokens.map(clean);
+    let firstEnd = tokens.length;
+    for (let len = 1; len <= Math.floor(norm.length / 2); len++) {
+      let rep = true;
+      for (let i = 0; i < len; i++) if (norm[i] !== norm[i + len]) { rep = false; break; }
+      if (rep) { firstEnd = len; break; }
+    }
+    const seen = new Set();
+    const reductions = {
+      'going to':{ph:'gonn[a]',tip:'弱读 gonna',type:'link'},
+      'want to':{ph:'wan[t]',tip:'吞音 wanna',type:'silent'},
+      'got to':{ph:'go[t]',tip:'闪音 gotta',type:'silent'},
+      'kind of':{ph:'kin[d]‿',tip:'连读 kinda',type:'link'},
+      'sort of':{ph:'sor[t]‿',tip:'连读 sorta',type:'link'},
+      'out of':{ph:'ou[t]‿',tip:'闪音 outta',type:'link'},
+      'lot of':{ph:'lo[t]‿',tip:'闪音 lotta',type:'link'},
+      'let me':{ph:'le[t]',tip:'t 不发音',type:'silent'},
+      'give me':{ph:'gi[ve]',tip:'v 省略',type:'silent'}
+    };
+    return tokens.map((cur, i) => {
+      if (i >= firstEnd || /^\(\d+\)$/.test(cur)) return { word: cur, ph: '', tip: '', split: '', type: 'normal' };
+      const lk = clean(cur);
+      const split = (lk && !seen.has(lk)) ? getWordSplitHint(cur) : '';
+      if (lk) seen.add(lk);
+
+      const next = tokens[i + 1];
+      const cc = cur.replace(/[^A-Za-z']/g, '');
+      const nc = next ? next.replace(/[^A-Za-z']/g, '') : '';
+      const pair = (cc + ' ' + nc).toLowerCase();
+      if (reductions[pair]) return { word: cur, ...reductions[pair], split };
+
+      if (!/[,;:!?]$/.test(cur) && cc && nc) {
+        const lc = cc.slice(-1).toLowerCase(), fc = nc[0].toLowerCase();
+        const lv = 'aeiouy'.includes(lc), fv = 'aeiou'.includes(fc) || /^h(our|onest|onor)/i.test(nc);
+        if (!lv && fv) return { word: cur, ph: `${cur}‿`, tip: '辅元连读', split, type: 'link' };
+        if ('tdpbkg'.includes(lc) && !fv && lc !== fc) return { word: cur, ph: cur.replace(/([tdpbkgTDPBKG])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}失爆`, split, type: 'silent' };
+        if (!lv && lc === fc) return { word: cur, ph: cur.replace(/([a-zA-Z])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}叠合`, split, type: 'silent' };
+      }
+      return { word: cur, ph: '', tip: '', split, type: 'normal' };
+    });
+  }
+
+  // === Supabase 同步 ===
+  let pushTimer = null;
+  function pushSupabase(immediate) {
+    clearTimeout(pushTimer);
+    const run = async () => {
+      $('syncBadge').textContent = '同步中...';
+      const items = {};
+      Object.entries(stats).forEach(([k, it]) => {
+        if (it && it.text && !deletedMap[k]) {
+          items[k] = {
+            t: it.text, o: it.originalText || it.text,
+            c: Math.min(MAX_READ_COUNT, Number(it.count || 0)),
+            a: Number(it.addedAt || it.last) || 0, l: Number(it.last) || 0,
+            d: it.mastered ? 1 : 0, ar: it.archived ? 1 : 0,
+            x: Array.isArray(it.contexts) && it.contexts.length ? [it.contexts[0]] : []
+          };
+        }
+      });
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ id: SYNC_ROW_ID, data: { totalReads: getPersistentTotal(), items }, updated_at: Date.now() })
+        });
+        $('syncBadge').textContent = res.ok ? '☁ 已同步' : '同步失败';
+      } catch { $('syncBadge').textContent = '离线'; }
+    };
+    if (immediate) run(); else pushTimer = setTimeout(run, 500);
+  }
+
+  async function pullSupabase(showNotice) {
+    $('syncBadge').textContent = '拉取中...';
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${SYNC_ROW_ID}&select=*`, {
+        headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+      });
+      if (!res.ok) throw new Error();
+      const rows = await res.json();
+      const snap = rows?.[0]?.data;
+      if (snap && snap.items) {
+        Object.entries(snap.items).forEach(([k, r]) => {
+          if (!r || !r.t) return;
+          const rTs = Number(r.a || r.l || 0);
+          if (deletedMap[k] && deletedMap[k] >= rTs) return;
+          if (deletedMap[k] && rTs > deletedMap[k]) delete deletedMap[k];
+          const loc = stats[k];
+          if (!loc) {
+            stats[k] = {
+              text: r.t, originalText: r.o || r.t, count: Math.min(MAX_READ_COUNT, Number(r.c || 0)),
+              addedAt: rTs || Date.now(), last: Number(r.l) || Date.now(),
+              mastered: Boolean(r.d), archived: Boolean(r.ar), contexts: Array.isArray(r.x) ? r.x : []
+            };
+          } else {
+            loc.count = Math.min(MAX_READ_COUNT, Math.max(Number(loc.count || 0), Number(r.c || 0)));
+            if (Number(r.l || 0) >= Number(loc.last || 0)) {
+              loc.mastered = Boolean(r.d); loc.archived = Boolean(r.ar);
+            }
+          }
+        });
+        if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads);
+        saveAllLocal();
+        render(true);
+      }
+      $('syncBadge').textContent = '☁ 已同步';
+      if (showNotice) showToast('已与云端同步最新词库');
+    } catch { $('syncBadge').textContent = '离线'; }
+  }
+
+  function getPersistentTotal() {
+    const sum = Object.values(stats).reduce((a, b) => a + Number(b?.count || 0), 0);
+    if (sum > totalReads) totalReads = sum;
+    return totalReads;
+  }
+
+  function saveAllLocal() {
+    saveLS('en_vocab_stats_v1', stats);
+    saveLS('en_vocab_total_reads_v1', getPersistentTotal());
+    saveLS('en_vocab_muted_words_v1', mutedMap);
+    saveLS('en_vocab_deleted_keys_v1', deletedMap);
+  }
+
+  // === 数据列表与工具 ===
+  function getSortedAll() {
+    return Object.entries(stats)
+      .filter(([k, it]) => it && it.text && !deletedMap[k])
+      .map(([key, it]) => ({ key, ...it }))
+      .sort((a, b) => (a.archived ? 1 : 0) - (b.archived ? 1 : 0)
+        || (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0)
+        || (Number(b.addedAt || b.last) || 0) - (Number(a.addedAt || a.last) || 0));
+  }
+
+  function getVisibleList() {
+    const all = getSortedAll();
+    if (filterMode === 'archived') return all.filter(w => w.archived);
+    if (filterMode === 'unmastered') return all.filter(w => !w.archived && !w.mastered);
+    if (filterMode === 'mastered') return all.filter(w => !w.archived && w.mastered);
+    return all.filter(w => !w.archived);
+  }
+
+  function getHeat(c) {
+    if (c < 50) return { color: '#0000ff', bg: '#eef2ff', border: '#0000ff' };
+    if (c < 150) return { color: '#008000', bg: '#e6f4e6', border: '#008000' };
+    if (c < 500) return { color: '#ff0000', bg: '#ffe6e6', border: '#ff0000' };
+    return { color: '#000000', bg: '#e5e7eb', border: '#000000' };
+  }
+
+  function getSpoken(item) {
+    const toks = String(item.text || '').replace(/\s*\(\d+\)\s*$/, '').trim().split(/\s+/).filter(Boolean);
+    const muted = new Set(mutedMap[item.key] || []);
+    return toks.filter((_, i) => !muted.has(i)).join(' ');
+  }
+
+  function pushHistory(label) {
+    historyStack.push({ label, stats: JSON.parse(JSON.stringify(stats)), muted: JSON.parse(JSON.stringify(mutedMap)), del: JSON.parse(JSON.stringify(deletedMap)) });
+    if (historyStack.length > 5) historyStack.shift();
+    $('undoBtn').disabled = !historyStack.length;
+    $('undoBtn').textContent = `↩ 撤销(${historyStack.length})`;
+  }
+
+  function undoLast() {
+    if (!historyStack.length) return;
+    stopPlay(true);
+    const prev = historyStack.pop();
+    stats = prev.stats; mutedMap = prev.muted; deletedMap = prev.del;
+    saveAllLocal(); pushSupabase(true);
+    $('undoBtn').disabled = !historyStack.length;
+    $('undoBtn').textContent = `↩ 撤销(${historyStack.length})`;
+    render(true);
+    showToast(`已撤销「${prev.label}」`);
+  }
+
+  let toastT = null;
+  function showToast(msg) {
+    $('toastText').textContent = msg;
+    $('toast').style.display = 'flex';
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 3000);
+  }
+
+  // === 语音引擎（有道美音直连 + 本地 SpeechSynthesis 兜底） ===
+  function stopAudio() {
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.onended = null; activeAudio.onerror = null; activeAudio.src = ''; } catch {}
+      activeAudio = null;
+    }
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+  }
+
+  function speakOnce(text, sid, onDone) {
+    const clean = String(text || '').replace(/["“”()[\]]/g, '').trim();
+    if (!clean) { setTimeout(() => sid === playSessionId && onDone(false), 120); return; }
+    stopAudio();
+    clearTimeout(watchdogTimer);
+
+    let done = false;
+    const fin = ok => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(ok); } };
+    watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, Math.max(7000, clean.split(/\s+/).length * 800 + 5000));
+
+    const playLocal = () => {
+      if (done || sid !== playSessionId) return;
+      if (!('speechSynthesis' in window)) { fin(false); return; }
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-US'; u.rate = speechRate;
+      const us = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang));
+      if (us) u.voice = us;
+      u.onend = () => fin(true);
+      u.onerror = () => fin(false);
+      try { speechSynthesis.speak(u); } catch { fin(false); }
+    };
+
+    const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`);
+    audio.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
+    activeAudio = audio;
+    audio.onended = () => fin(true);
+    audio.onerror = () => playLocal();
+    audio.play().catch(() => playLocal());
+  }
+
+  function stopPlay(skipRender) {
+    playSessionId++;
+    isPlaying = false; isRandom = false; isPaused = false; activeKey = '';
+    clearTimeout(playTimer); clearTimeout(watchdogTimer);
+    stopAudio();
+    $('playBtn').style.display = 'inline-block';
+    $('pauseBtn').style.display = 'none';
+    $('stopBtn').style.display = 'none';
+    $('playStatus').textContent = '';
+    updateFloatingPill();
+    if (!skipRender) render(true);
+  }
+
+  function playFrom(startIdx, randomMode) {
+    stopPlay(true);
+    const list = getVisibleList();
+    if (!list.length) return;
+    const sid = playSessionId;
+    isPlaying = true; isRandom = Boolean(randomMode); isPaused = false;
+    $('playBtn').style.display = 'none';
+    $('pauseBtn').style.display = 'inline-block'; $('pauseBtn').textContent = '⏸';
+    $('stopBtn').style.display = 'inline-block';
+
+    let idx = Math.max(0, Math.min(startIdx, list.length - 1));
+    let round = 0;
+
+    function step() {
+      const curList = getVisibleList();
+      if (!isPlaying || sid !== playSessionId || !curList.length) { if (!curList.length) stopPlay(); return; }
+      if (idx >= curList.length) idx = 0;
+      const item = curList[idx];
+      const maxRep = item.mastered ? Math.max(1, Math.floor(repeatCount / 2)) : repeatCount;
+
+      const targetPage = Math.floor(idx / pageSize);
+      if (page !== targetPage) page = targetPage;
+
+      activeKey = item.key;
+      resumeIdx = idx;
+      round++;
+      $('playStatus').textContent = `${isRandom ? '🎲' : '▶'} #${idx + 1}/${curList.length} (${round}/${maxRep})`;
+      updateFloatingPill();
+      render(true);
+
+      speakOnce(getSpoken(item), sid, ok => {
+        if (!isPlaying || sid !== playSessionId) return;
+        if (ok && stats[item.key] && Number(stats[item.key].count || 0) < MAX_READ_COUNT) {
+          stats[item.key].count = Math.min(MAX_READ_COUNT, Number(stats[item.key].count || 0) + 1);
+          stats[item.key].last = Date.now();
+          totalReads = getPersistentTotal() + 1;
+          saveAllLocal(); pushSupabase(false);
+          updateFloatingPill();
+        }
+        if (round < maxRep) {
+          playTimer = setTimeout(step, 450);
+        } else {
+          round = 0;
+          const nextList = getVisibleList();
+          idx = isRandom ? Math.floor(Math.random() * nextList.length) : (idx + 1) % nextList.length;
+          playTimer = setTimeout(step, 600);
+        }
+      });
+    }
+    step();
+  }
+
+  function updateFloatingPill() {
+    const pill = $('floatingPill');
+    if (isPlaying && isRandom && activeKey && stats[activeKey]) {
+      const txt = getSpoken({ key: activeKey, ...stats[activeKey] }) || stats[activeKey].text;
+      pill.textContent = `🎲 ${txt}`;
+      pill.classList.add('random-sentence');
+    } else {
+      pill.classList.remove('random-sentence');
+      pill.textContent = `🔊 ${getPersistentTotal()} 次`;
+    }
+  }
+
+  // === 核心操作（掌握 / 归档 / 彻底删除） ===
+  function toggleMaster(key, vIdx) {
+    if (!stats[key]) return;
+    const wasPlaying = isPlaying;
+    if (wasPlaying) stopPlay(true);
+    pushHistory(stats[key].mastered ? '取消已掌握' : '标记已掌握');
+    stats[key].mastered = !stats[key].mastered;
+    stats[key].last = Date.now();
+    saveAllLocal(); pushSupabase(true); render(true);
+    showToast(stats[key].mastered ? '✅ 已标记掌握（排到最后·遍数减半）' : '已取消掌握');
+    if (wasPlaying && getVisibleList().length) playFrom(Math.min(vIdx, getVisibleList().length - 1), isRandom);
+  }
+
+  function archiveItem(key, vIdx) {
+    if (!stats[key]) return;
+    const willArch = !stats[key].archived;
+    stopPlay(true);
+    pushHistory(willArch ? '归档留存' : '恢复在读');
+    stats[key].archived = willArch;
+    if (willArch) stats[key].mastered = true;
+    stats[key].last = Date.now();
+    saveAllLocal(); pushSupabase(true); render(true);
+    const nextList = getVisibleList();
+    if (willArch && nextList.length && filterMode !== 'archived') {
+      const nextIdx = Math.min(vIdx, nextList.length - 1);
+      showToast(`🗑 已归档留存，自动连读 #${nextIdx + 1}`);
+      playFrom(nextIdx, isRandom);
+    } else {
+      showToast(willArch ? '已归档留存' : '已恢复在读');
+    }
+  }
+
+  function hardDeleteItem(key, vIdx) {
+    if (!stats[key]) return;
+    stopPlay(true);
+    pushHistory('彻底删除');
+    delete stats[key];
+    delete mutedMap[key];
+    deletedMap[key] = Date.now();
+    saveAllLocal(); pushSupabase(true); render(true);
+    const nextList = getVisibleList();
+    if (nextList.length && filterMode !== 'archived') {
+      const nextIdx = Math.min(vIdx, nextList.length - 1);
+      showToast(`💥 已彻底删除，自动连读 #${nextIdx + 1}`);
+      playFrom(nextIdx, isRandom);
+    } else {
+      showToast('💥 已彻底删除');
+    }
+  }
+
+  function openHardDelModal(key, vIdx) {
+    if (!stats[key]) return;
+    pendingHardDel = { key, vIdx };
+    $('hardDelPreview').textContent = stats[key].text;
+    $('hardDelModal').style.display = 'flex';
+  }
+
+  function addPhrase(raw) {
+    const clean = String(raw || '').trim();
+    if (!clean || !/[A-Za-z]/.test(clean)) return false;
+    const phrase = repeat3x(clean);
+    const key = normalize(phrase);
+    pushHistory('新增句子');
+    delete deletedMap[key];
+    const now = Date.now();
+    stats[key] = {
+      text: phrase, originalText: phrase, count: stats[key]?.count || 0,
+      addedAt: now, last: now, mastered: false, archived: false,
+      contexts: [clean]
+    };
+    if (filterMode === 'mastered' || filterMode === 'archived') { filterIdx = 0; filterMode = 'active'; }
+    page = 0;
+    saveAllLocal(); pushSupabase(true); render(false);
+    playFrom(0, false);
+    return true;
+  }
+
+  // === 渲染列表（含手机手势绑定） ===
+  function render(preserveScroll) {
+    const sy = preserveScroll ? window.scrollY : 0;
+    const all = getSortedAll();
+    const activeCnt = all.filter(w => !w.archived).length;
+    const unmCnt = all.filter(w => !w.archived && !w.mastered).length;
+    const masCnt = activeCnt - unmCnt;
+    const archCnt = all.length - activeCnt;
+
+    $('totalItemsBadge').textContent = masCnt ? `${activeCnt}条(${masCnt}✓)` : `${activeCnt}条`;
+    $('filterBtn').textContent = filterMode === 'unmastered' ? `🔍 未掌握(${unmCnt})`
+      : filterMode === 'mastered' ? `🔍 已掌握(${masCnt})`
+      : filterMode === 'archived' ? `🔍 已归档(${archCnt})` : `🔍 在读(${activeCnt})`;
+    $('filterBtn').className = 'btn' + (filterMode !== 'active' ? ' filter-active' : '');
+    updateFloatingPill();
+
+    const visible = getVisibleList();
+    const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+    if (page >= totalPages) page = totalPages - 1;
+    if (page < 0) page = 0;
+    const start = page * pageSize, end = Math.min(start + pageSize, visible.length);
+    const items = visible.slice(start, end);
+
+    $('pageInfo').textContent = visible.length ? `第 ${page + 1} / ${totalPages} 页 (${start + 1}-${end}/${visible.length})` : '暂无短语';
+    $('prevPageBtn').disabled = page === 0;
+    $('nextPageBtn').disabled = page >= totalPages - 1;
+
+    const frag = document.createDocumentFragment();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'item-card';
+      empty.style.cssText = 'text-align:center;color:#64748b;padding:20px';
+      empty.textContent = '当前筛选下暂无短语';
+      frag.appendChild(empty);
+    } else {
+      items.forEach((w, off) => {
+        const vIdx = start + off;
+        const heat = getHeat(w.count || 0);
+        const muted = new Set(mutedMap[w.key] || []);
+        const toks = String(w.text || '').trim().split(/\s+/).filter(Boolean);
+        const cols = analyzeWordColumns(toks);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'swipe-wrapper';
+        const bg = document.createElement('div');
+        bg.className = 'swipe-bg';
+        bg.innerHTML = '<span>✅ 已掌握</span><span>🗑 归档</span>';
+
+        const card = document.createElement('div');
+        card.id = 'card-' + vIdx;
+        card.className = 'item-card'
+          + (activeKey === w.key ? ' speaking' : '')
+          + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : ''));
+
+        // Meta 行（原句必显）
+        const metaRow = document.createElement('div');
+        metaRow.className = 'meta-row';
+        const idxSpan = document.createElement('span');
+        idxSpan.className = 'muted';
+        idxSpan.textContent = `#${vIdx + 1}`;
+        const resetBtn = document.createElement('button');
+        resetBtn.className = 'btn-mini reset';
+        resetBtn.textContent = '↺ 还原';
+        resetBtn.onclick = e => {
+          e.stopPropagation();
+          pushHistory('还原原句');
+          stats[w.key].text = stats[w.key].originalText || stats[w.key].text;
+          delete mutedMap[w.key];
+          saveAllLocal(); pushSupabase(true); render(true);
+        };
+        metaRow.append(idxSpan, resetBtn);
+        if (w.archived) {
+          const b = document.createElement('span'); b.className = 'badge-a'; b.textContent = '已归档'; metaRow.appendChild(b);
+        } else if (w.mastered) {
+          const b = document.createElement('span'); b.className = 'badge-m'; b.textContent = '已掌握'; metaRow.appendChild(b);
+        }
+        const ctxDiv = document.createElement('div');
+        ctxDiv.className = 'context';
+        ctxDiv.textContent = (w.contexts && w.contexts[0]) || w.originalText || w.text;
+        ctxDiv.onclick = e => e.stopPropagation();
+        metaRow.appendChild(ctxDiv);
+
+        // 单词列
+        const wordRow = document.createElement('div');
+        wordRow.className = 'word-row';
+        cols.forEach((col, wIdx) => {
+          const wCol = document.createElement('div');
+          wCol.className = 'word-col' + (muted.has(wIdx) ? ' muted-word' : '');
+          wCol.title = '单击静音/恢复 | 中键保留前部3遍';
+          wCol.innerHTML = `<div class="w-r1" style="color:${heat.color}">${col.word}</div>`
+            + ((col.ph || col.tip) ? `<div class="w-tip-inline">${col.ph ? `<span class="w-r2 ${col.type}">${col.ph}</span>` : ''}${col.tip ? `<span class="w-r3 ${col.type}">${col.tip}</span>` : ''}</div>` : '')
+            + (col.split ? `<div class="w-r4">${col.split}</div>` : '');
+          wCol.onclick = e => {
+            e.stopPropagation();
+            pushHistory('切换静音');
+            const s = new Set(mutedMap[w.key] || []);
+            if (s.has(wIdx)) s.delete(wIdx); else s.add(wIdx);
+            mutedMap[w.key] = Array.from(s).sort((a, b) => a - b);
+            saveAllLocal(); render(true); playFrom(vIdx, isRandom);
+          };
+          wCol.onmousedown = e => {
+            if (e.button === 1) {
+              e.preventDefault(); e.stopPropagation();
+              pushHistory('精简前部3遍');
+              const pre = toks.slice(0, wIdx + 1);
+              stats[w.key].text = [...pre, ...pre, ...pre].join(' ');
+              saveAllLocal(); pushSupabase(true); render(true); playFrom(vIdx, isRandom);
+            }
+          };
+          wordRow.appendChild(wCol);
+        });
+
+        const main = document.createElement('div');
+        main.className = 'card-main';
+        main.append(metaRow, wordRow);
+
+        const right = document.createElement('div');
+        right.className = 'card-right';
+        const cntBox = document.createElement('div');
+        cntBox.className = 'item-count-hero';
+        cntBox.style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
+        cntBox.textContent = `🔊 ${w.count || 0}`;
+
+        // 电脑端按键区（手机端通过 CSS 自动隐藏）
+        const side = document.createElement('div');
+        side.className = 'card-side';
+        const mBtn = document.createElement('button');
+        mBtn.className = 'btn side-icon ' + (w.mastered ? 'warn' : 'good');
+        mBtn.textContent = w.mastered ? '↩' : '✅';
+        mBtn.title = '标记已掌握';
+        mBtn.onclick = e => { e.stopPropagation(); toggleMaster(w.key, vIdx); };
+
+        const aBtn = document.createElement('button');
+        aBtn.className = 'btn side-icon ' + (w.archived ? 'warn' : 'danger');
+        aBtn.textContent = w.archived ? '♻' : '🗑';
+        aBtn.title = '归档留存（电脑按退格键可彻底删除）';
+        aBtn.onclick = e => { e.stopPropagation(); archiveItem(w.key, vIdx); };
+
+        side.append(mBtn, aBtn);
+        right.append(cntBox, side);
+
+        const layout = document.createElement('div');
+        layout.className = 'card-layout';
+        layout.append(main, right);
+        card.appendChild(layout);
+
+        // === 手机端手势：左滑归档 / 右滑掌握 / 长按彻底删除 ===
+        let sx = 0, sy = 0, dx = 0, swiping = false, longTimer = null, longFired = false;
+        card.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          dx = 0; swiping = false; longFired = false;
+          longTimer = setTimeout(() => {
+            longFired = true;
+            if (navigator.vibrate) navigator.vibrate(35);
+            openHardDelModal(w.key, vIdx);
+          }, 650);
+        }, { passive: true });
+
+        card.addEventListener('touchmove', e => {
+          if (e.touches.length !== 1) return;
+          const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+          if (Math.abs(mx) > 10 || Math.abs(my) > 10) clearTimeout(longTimer);
+          if (!swiping && Math.abs(mx) > 16 && Math.abs(mx) > Math.abs(my) * 1.4) swiping = true;
+          if (swiping) {
+            dx = Math.max(-130, Math.min(130, mx));
+            card.style.transition = 'none';
+            card.style.transform = `translateX(${dx}px)`;
+            bg.className = 'swipe-bg ' + (dx > 25 ? 'show-right' : (dx < -25 ? 'show-left' : ''));
+          }
+        }, { passive: true });
+
+        card.addEventListener('touchend', () => {
+          clearTimeout(longTimer);
+          card.style.transition = 'transform .18s ease';
+          card.style.transform = '';
+          bg.className = 'swipe-bg';
+          if (swiping) {
+            if (dx > 75) toggleMaster(w.key, vIdx);
+            else if (dx < -75) archiveItem(w.key, vIdx);
+          }
+        });
+
+        card.onclick = () => {
+          if (longFired || swiping) return;
+          playFrom(vIdx, false);
+        };
+
+        wrap.append(bg, card);
+        frag.appendChild(wrap);
+      });
+    }
+
+    $('listWrap').replaceChildren(frag);
+    if (preserveScroll) window.scrollTo(0, sy);
+  }
+
+  // === 顶部按钮事件 ===
+  $('syncBtn').onclick = () => pullSupabase(true);
+  $('addBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); };
+  $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; $('addTextarea').value = ''; };
+  $('addConfirmBtn').onclick = () => {
+    const lines = $('addTextarea').value.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+    lines.reverse().forEach(l => addPhrase(l));
+    $('addModal').style.display = 'none'; $('addTextarea').value = '';
+  };
+
+  $('hardDelCancelBtn').onclick = () => { $('hardDelModal').style.display = 'none'; pendingHardDel = null; };
+  $('hardDelConfirmBtn').onclick = () => {
+    $('hardDelModal').style.display = 'none';
+    if (pendingHardDel) hardDeleteItem(pendingHardDel.key, pendingHardDel.vIdx);
+    pendingHardDel = null;
+  };
+
+  $('filterBtn').onclick = () => {
+    filterIdx = (filterIdx + 1) % FILTER_STEPS.length;
+    filterMode = FILTER_STEPS[filterIdx];
+    page = 0; render(false);
+  };
+  $('undoBtn').onclick = undoLast;
+  $('toastUndoBtn').onclick = undoLast;
+
+  $('repeatBtn').textContent = `🔁 ${repeatCount}遍`;
+  $('repeatBtn').onclick = () => {
+    repeatCount = REPEAT_STEPS[(REPEAT_STEPS.indexOf(repeatCount) + 1) % REPEAT_STEPS.length];
+    saveLS('en_vocab_repeat_count_v1', repeatCount);
+    $('repeatBtn').textContent = `🔁 ${repeatCount}遍`;
+  };
+  $('rateBtn').onclick = () => {
+    rateIdx = (rateIdx + 1) % RATE_STEPS.length;
+    speechRate = RATE_STEPS[rateIdx];
+    $('rateBtn').textContent = `⚡ ${speechRate}x`;
+  };
+
+  $('playBtn').onclick = () => playFrom(page * pageSize, false);
+  $('randomBtn').onclick = () => playFrom(Math.floor(Math.random() * Math.max(1, getVisibleList().length)), true);
+  $('stopBtn').onclick = () => stopPlay();
+  $('pauseBtn').onclick = () => {
+    if (!isPaused) {
+      isPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio();
+      $('pauseBtn').textContent = '▶'; $('playStatus').textContent = '⏸ 已暂停';
+    } else {
+      playFrom(resumeIdx, isRandom);
+    }
+  };
+  $('prevBtn').onclick = () => { const l = getVisibleList(); if (l.length) playFrom((resumeIdx - 1 + l.length) % l.length, isRandom); };
+  $('nextBtn').onclick = () => { const l = getVisibleList(); if (l.length) playFrom((resumeIdx + 1) % l.length, isRandom); };
+
+  $('pageSizeSel').value = String(pageSize);
+  $('pageSizeSel').onchange = e => { pageSize = Number(e.target.value) || 10; saveLS('en_vocab_page_size_v1', pageSize); page = 0; render(false); };
+  $('prevPageBtn').onclick = () => { page--; render(false); window.scrollTo(0, 0); };
+  $('nextPageBtn').onclick = () => { page++; render(false); window.scrollTo(0, 0); };
+  $('floatingPill').onclick = () => {
+    const el = $('card-' + resumeIdx);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  // === 电脑网页端快捷键 ===
+  document.addEventListener('keydown', async e => {
+    const tag = (e.target?.tagName || '').toUpperCase();
+    const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable;
+    if (e.key === 'Escape') {
+      $('addModal').style.display = 'none';
+      $('hardDelModal').style.display = 'none';
+      return;
+    }
+    if (isInput) return;
+
+    // 退格键：彻底删除当前句并自动连读下一句
+    if (e.key === 'Backspace' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      const list = getVisibleList();
+      if (!list.length) return;
+      const idx = activeKey ? Math.max(0, list.findIndex(w => w.key === activeKey)) : Math.min(resumeIdx, list.length - 1);
+      hardDeleteItem(list[idx].key, idx);
+      return;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+      if (e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; }
+      if (e.key.toLowerCase() === 'v') {
+        e.preventDefault();
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip && clip.trim()) addPhrase(clip);
+        } catch { $('addModal').style.display = 'flex'; $('addTextarea').focus(); }
+        return;
+      }
+    }
+
+    if (e.altKey && e.shiftKey) {
+      if (e.code === 'KeyJ') { e.preventDefault(); $('prevBtn').click(); }
+      else if (e.code === 'KeyK') { e.preventDefault(); isPlaying ? $('pauseBtn').click() : $('playBtn').click(); }
+      else if (e.code === 'KeyL') { e.preventDefault(); $('nextBtn').click(); }
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) pullSupabase(false);
+  });
+
+  render(false);
+  pullSupabase(false);
+})();
+</script>
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V15.0">
-<title>听力为王 V15.0</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V15.3">
+<title>听力为王 V15.3</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -88,22 +88,21 @@ body.dark .context-box{background:rgba(37,99,235,.15)}
 
 .word-col{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:1px 4px;border-radius:6px;cursor:pointer;user-select:text}
 .word-col:hover{background:rgba(37,99,235,.08)}
-.w-tone{font-size:15px;font-weight:900;line-height:1;height:16px;margin-bottom:2px;user-select:none}
+.w-tone{font-size:14px;font-weight:900;line-height:1;height:15px;margin-bottom:2px;user-select:none}
 .w-tone.stress{color:#f59e0b}
 .w-tone.rise{color:#22c55e}
-.w-tone.fall{color:#ef4444}
-.w-tone.light{color:var(--muted);opacity:.55;font-size:13px}
+.w-tone.light{color:var(--muted);opacity:.55;font-size:12px}
 .w-r1{font-size:clamp(17px,2.1vw,22px);font-weight:800;line-height:1.18}
 .w-slur-wrap{width:100%;height:12px;display:flex;justify-content:flex-end;pointer-events:none;margin-top:-2px;margin-bottom:1px;overflow:visible}
 .w-slur-svg{width:calc(100% + 18px);height:12px;overflow:visible;margin-right:-16px}
 .w-tip-inline{display:inline-flex;align-items:center;gap:3px;margin-top:2px;white-space:nowrap}
-.w-r2{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;padding:0 3px;border-radius:3px}
+.w-r2{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700;padding:0 3px;border-radius:3px}
 .w-r2.link{color:var(--good);background:rgba(22,163,74,.14)}
 .w-r2.silent{color:var(--muted);text-decoration:underline dotted var(--muted)}
-.w-r3{font-size:9.5px;font-weight:700;white-space:nowrap}
+.w-r3{font-size:9px;font-weight:700;white-space:nowrap}
 .w-r3.link{color:var(--good)}
 .w-r3.silent{color:var(--warn)}
-.w-r4{font-size:9.5px;font-weight:700;color:#7c3aed;margin-top:1px;white-space:nowrap}
+.w-r4{font-size:9px;font-weight:700;color:#7c3aed;margin-top:1px;white-space:nowrap}
 body.dark .w-r4{color:#a78bfa}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 
@@ -130,13 +129,15 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .nav-stat-box.mas .val{color:var(--good)}
 .nav-stat-box.del .val{color:var(--danger)}
 
+/* OPT-89: 功能键独立分离浮动 + 边界磁吸对齐动画 */
 .nav-action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 0;border-bottom:1px solid var(--border)}
-.nav-action-grid.is-floating{position:fixed!important;z-index:910!important;width:208px;padding:8px!important;background:var(--surface)!important;border:1.5px solid var(--accent)!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.32)!important;cursor:grab!important}
-.nav-action-grid.is-floating:active{cursor:grabbing!important}
-.nav-act-btn{display:flex;align-items:center;justify-content:center;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font-size:16px;cursor:pointer;transition:transform .1s,background .12s,border-color .12s}
+.nav-act-btn{display:flex;align-items:center;justify-content:center;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);font-size:16px;cursor:pointer;transition:transform .12s,background .12s,border-color .12s,box-shadow .15s}
 .nav-act-btn:hover{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.05)}
 .nav-act-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .nav-act-btn.danger-btn:hover{border-color:var(--danger);color:var(--danger);background:rgba(220,38,38,.08)}
+.nav-act-btn.is-btn-floating{position:fixed!important;z-index:920!important;width:42px!important;height:42px!important;border-radius:12px!important;background:var(--surface)!important;border:1.5px solid var(--accent)!important;box-shadow:0 8px 22px rgba(0,0,0,.32)!important;cursor:grab!important;transition:left .14s cubic-bezier(.22,1,.36,1),top .14s cubic-bezier(.22,1,.36,1),box-shadow .15s,border-color .15s}
+.nav-act-btn.is-btn-floating.dragging-now{transition:none!important;cursor:grabbing!important}
+.nav-act-btn.is-btn-floating.snapped{box-shadow:0 0 0 3px rgba(37,99,235,.48),0 10px 24px rgba(0,0,0,.36)!important;border-color:#60a5fa!important}
 
 .nav-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;text-align:left}
 .nav-item:hover{background:var(--surface-2)}
@@ -154,22 +155,23 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .tk-web-topbar{display:none;width:100%;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tk-web-topbar-left,.tk-web-topbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-.tk-card{position:relative;width:100%;min-height:var(--card-min-h);background:var(--surface);border-radius:24px;padding:28px 26px;box-shadow:0 16px 44px rgba(15,23,42,.08);border:2px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .15s,box-shadow .15s}
+.tk-card{position:relative;width:100%;min-height:var(--card-min-h);background:var(--surface);border-radius:24px;padding:28px 26px;box-shadow:0 16px 44px rgba(15,23,42,.08);border:2px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .15s,box-shadow .15s}
 .tk-card.speaking{border-color:var(--accent)}
 .tk-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.tk-count-pill{font-size:14px;font-weight:900;padding:4px 12px;border-radius:999px;border:1.5px solid transparent}
-.tk-round-pill{font-size:12px;font-weight:800;color:var(--muted);background:var(--surface-2);padding:4px 10px;border-radius:999px}
-.tk-ctx{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 12px 12px 0;font-size:14px;line-height:1.55;color:var(--text);user-select:text}
-body.dark .tk-ctx{background:rgba(37,99,235,.14)}
-.tk-ctx-zh{font-size:12.5px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);line-height:1.45;user-select:text}
+.tk-count-pill{font-size:13px;font-weight:900;padding:3px 11px;border-radius:999px;border:1.5px solid transparent}
+.tk-round-pill{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--surface-2);padding:3px 9px;border-radius:999px}
 
-.tk-words .w-r1{font-size:clamp(28px,4.6vw,44px);line-height:1.2}
-.tk-words .w-r2{font-size:12px}
-.tk-words .w-r3{font-size:11px}
-.tk-words .w-r4{font-size:11px}
-.tk-words .w-tone{font-size:18px;height:20px}
+/* OPT-87: 原句与中文翻译字号调小，突出核心划词句子 */
+.tk-ctx{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 10px 10px 0;font-size:12px;line-height:1.45;color:var(--muted);user-select:text}
+body.dark .tk-ctx{background:rgba(37,99,235,.12);color:#cbd5e1}
+.tk-ctx-zh{font-size:11px;color:var(--muted);opacity:.78;margin-top:4px;padding-top:4px;border-top:1px dashed var(--border);line-height:1.38;user-select:text}
+.tk-words .w-r1{font-size:clamp(30px,5vw,48px);line-height:1.18}
+.tk-words .w-r2{font-size:10.5px}
+.tk-words .w-r3{font-size:9.5px}
+.tk-words .w-r4{font-size:9.5px}
+.tk-words .w-tone{font-size:16px;height:18px}
 
-.tk-group-bar{width:100%;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--muted)}
+.tk-group-bar{width:100%;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--muted)}
 .tk-group-bar.show{display:flex}
 .tk-group-chip{padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-weight:600;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .12s,background .12s}
 .tk-group-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -182,9 +184,9 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-big-nav-btn.prev{text-align:left}
 .tk-big-nav-btn.next{text-align:right}
 .tk-big-nav-btn.hold-prev{border-color:var(--warn)!important;background:rgba(217,119,6,.16)!important}
-.tk-big-nav-lbl{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tk-big-nav-lbl{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tk-big-nav-btn.next .tk-big-nav-lbl{flex-direction:row-reverse}
-.tk-big-nav-txt{font-size:15.5px;font-weight:800;color:var(--text);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-big-nav-txt{font-size:15px;font-weight:800;color:var(--text);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .pin-float-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;cursor:pointer}
 .pin-float-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -234,15 +236,18 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   .tk-overlay.web-tiktok .tk-web-topbar{display:flex}
 }
 
-/* 手机端 TikTok 无边框纯净全屏 */
+/* 手机端 TikTok 无边框纯净全屏 + 丝滑左右滑动动画 */
 @media (max-width:860px){
-  .tk-stage{padding:16px 14px}
-  .tk-scale-wrap{width:100%!important;transform:none!important;gap:0!important}
-  .tk-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 6px!important;min-height:auto!important}
+  .tk-stage{padding:16px 14px;overflow:hidden}
+  .tk-scale-wrap{width:100%!important;gap:0!important;will-change:transform,opacity}
+  .tk-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 6px!important;min-height:auto!important;transform:none!important}
   .tk-words .w-r1{font-size:clamp(32px,8vw,46px)}
   .tk-ctx{background:transparent!important;border-left:3px solid var(--accent);padding:6px 12px}
-  .tk-card-nav-row,.rh,.card-side,.pin-float-btn,.assist-dot,.word-gap,.tk-group-bar{display:none!important}
+  .tk-card-nav-row,.rh,.card-side,.pin-float-btn,.assist-dot,.word-gap,.tk-group-bar,.nav-act-btn.is-btn-floating{display:none!important}
   .tk-bottom{padding:6px 10px;background:transparent;border-top:0}
+  .tk-swipe-hint{position:absolute;top:50%;transform:translateY(-50%);font-size:15px;font-weight:900;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:12}
+  .tk-swipe-hint.left{left:14px;background:rgba(22,163,74,.18);color:var(--good)}
+  .tk-swipe-hint.right{right:14px;background:rgba(220,38,38,.18);color:var(--danger)}
 }
 
 .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;padding:8px 14px;border-radius:10px;display:none;align-items:center;gap:10px;z-index:10002;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:90vw}
@@ -277,7 +282,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList">V15.0</span>
+        <span class="ver-pill" id="verBtnList">V15.3</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -324,7 +329,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V15.0</span>
+      <span class="ver-pill" id="verBtnTk">V15.3</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -341,7 +346,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb">V15.0</span>
+        <span class="ver-pill" id="verBtnWeb">V15.3</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" id="statBoxUnm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -351,17 +356,17 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       </div>
 
       <div class="nav-action-grid" id="navActionGrid">
-        <button class="nav-act-btn" id="railPrevBtn" title="上一句 (↑)">⬆️</button>
-        <button class="nav-act-btn" id="railNextBtn" title="下一句 (↓)">⬇️</button>
-        <button class="nav-act-btn" id="railMasterBtn" title="标记掌握 (→)">❤️</button>
-        <button class="nav-act-btn" id="railLoopBtn" title="自动连播开关 (R)">🔁</button>
-        <button class="nav-act-btn" id="railRateBtn" title="切换语速">⚡</button>
-        <button class="nav-act-btn" id="railEngineBtn" title="切换语音引擎">🎙</button>
-        <button class="nav-act-btn" id="railArchiveBtn" title="归档留存">📦</button>
-        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (← / Backspace / 空白区中键)">🗑</button>
+        <button class="nav-act-btn" id="railPrevBtn" title="上一句 (↑) · 右键分离浮动">⬆️</button>
+        <button class="nav-act-btn" id="railNextBtn" title="下一句 (↓) · 右键分离浮动">⬇️</button>
+        <button class="nav-act-btn" id="railMasterBtn" title="标记掌握 (→) · 右键分离浮动">❤️</button>
+        <button class="nav-act-btn" id="railLoopBtn" title="自动连播开关 (R) · 右键分离浮动">🔁</button>
+        <button class="nav-act-btn" id="railRateBtn" title="切换语速 · 右键分离浮动">⚡</button>
+        <button class="nav-act-btn" id="railEngineBtn" title="切换语音引擎 · 右键分离浮动">🎙</button>
+        <button class="nav-act-btn" id="railArchiveBtn" title="归档留存 · 右键分离浮动">📦</button>
+        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (← / 中键) · 右键分离浮动">🗑</button>
       </div>
 
-      <button class="nav-item" id="navFloatPanelBtn">📌 浮动按钮面板</button>
+      <button class="nav-item" id="navFloatPanelBtn">📍 收回所有浮动键（右键单键浮动）</button>
       <button class="nav-item active" id="navTiktokBtn">🎬 刷句模式</button>
       <button class="nav-item" id="navListBtn">📋 列表管理</button>
       <button class="nav-item" id="navAddBtn">➕ 新增句子</button>
@@ -373,9 +378,10 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       <button class="nav-item" id="navResetScaleBtn">🔍 重置卡片/浮窗/小白点</button>
       <div class="nav-spacer"></div>
       <div class="nav-hotkey-box">
-        <div><kbd>空白区左键</kbd>：下一句 · <kbd>右键</kbd>：上一句</div>
-        <div><kbd>空白区中键</kbd>：彻底删除 · <kbd>右键右滑</kbd>：删</div>
-        <div><kbd>小白点</kbd>：左键执行 / 右键设置功能</div>
+        <div><kbd>卡片内左键</kbd>：播放/暂停</div>
+        <div><kbd>空白区左键</kbd>：下句 · <kbd>右键</kbd>：上句</div>
+        <div><kbd>空白区中键</kbd>：彻底删除</div>
+        <div><kbd>功能键右键</kbd>：单键分离浮动 + 磁吸对齐</div>
       </div>
     </aside>
 
@@ -393,7 +399,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
           </div>
         </div>
 
-        <div id="tkCard" class="tk-card" title="在单词上按鼠标中键可将前置词在最前方复制两遍">
+        <div id="tkCard" class="tk-card" title="左键点击卡片播放/暂停 · 中键点单词将前置词复制两遍">
           <div class="rh rh-c rh-nw" data-rh="nw"></div>
           <div class="rh rh-c rh-ne" data-rh="ne"></div>
           <div class="rh rh-c rh-sw" data-rh="sw"></div>
@@ -437,7 +443,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide" id="tkGuideText">空白区：左键下一句 / 右键上一句 / 中键彻底删除 · 上方声调标重音，下方弧线标连读</span>
+    <span class="tk-guide" id="tkGuideText">卡片内左键播停 · 右键单键浮动靠近磁吸对齐 · 空白区左键下句/右键上句/中键删除</span>
   </div>
 </div>
 
@@ -456,9 +462,10 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V15.0 · 全部历史优化编号清单</h3>
+    <h3 class="modal-title">📜 听力为王 V15.3 · 版本检测与全部历史优化编号</h3>
     <div id="verCheckBox" class="ver-check-box">
-      <span id="verCheckText">已开启静默自动更新（发现新版自动刷新）</span>
+      <span id="verCheckText">已开启自动静默更新，也可随时手动强制更新</span>
+      <button id="verForceUpdateBtn" class="btn primary">🚀 手动强制更新</button>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:5px"></div>
     <div class="modal-footer"><button id="changelogCloseBtn" class="btn primary">关闭</button></div>
@@ -497,33 +504,35 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V15.0';
+  const APP_VERSION = 'V15.3';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const OPT_CATALOG = [
-    { group: '一、V15.0 最新升级', items: [
-      { id: 'OPT-81', ver: 'V15.0', desc: '手机端还原双指放大进入纯净模式、双指缩小退出还原手势' },
-      { id: 'OPT-82', ver: 'V15.0', desc: '网页端和平板网页端鼠标中键点击空白区域直接彻底删除当前句' },
-      { id: 'OPT-83', ver: 'V15.0', desc: '句子正上方新增中文声调/重音符号提示（ˊ 重读 / ˇ 句尾核心重读 / ˙ 虚词轻读）' },
-      { id: 'OPT-84', ver: 'V15.0', desc: '句子正下方连读处新增音乐连读弧线符号（SVG 弧线桥接）' }
+    { group: '一、V15.1 ~ V15.3 最新升级', items: [
+      { id: 'OPT-89', ver: 'V15.3', desc: '网页端单个功能键右键独立分离浮动，拖动靠近其他浮动键时自动边界磁吸对齐并高亮动画' },
+      { id: 'OPT-90', ver: 'V15.3', desc: '保留自动静默更新的同时，在版本号弹窗保留「🚀 手动强制更新」按钮' },
+      { id: 'OPT-86', ver: 'V15.2', desc: '网页端左键点击卡片内部 = 播放/暂停（空白处仍为下一句）' },
+      { id: 'OPT-87', ver: 'V15.2', desc: '网页端调小原句、中文翻译及连读/词根角标字号，突出核心划词句子' },
+      { id: 'OPT-88', ver: 'V15.2', desc: '每个功能键支持右键独立浮动、自由组合摆放位置' },
+      { id: 'OPT-85', ver: 'V15.1', desc: '恢复手机端左右跟手滑动、归档/删除意图提示与丝滑滑出/回弹动画' }
     ]},
-    { group: '二、V14.6 ~ V14.9 历史升级', items: [
-      { id: 'OPT-76', ver: 'V14.9', desc: '手机和网页各自静默自动检测更新，发现新版自动刷新' },
-      { id: 'OPT-77', ver: 'V14.9', desc: '手机端恢复「纯净模式」与「定时关闭」按钮，呈 TikTok 手机版纯净全屏' },
+    { group: '二、V14.8 ~ V15.0 历史升级', items: [
+      { id: 'OPT-81', ver: 'V15.0', desc: '手机端还原双指放大进入纯净模式、双指缩小退出还原手势' },
+      { id: 'OPT-82', ver: 'V15.0', desc: '网页端和平板网页端鼠标中键点击空白区域彻底删除当前句' },
+      { id: 'OPT-83', ver: 'V15.0', desc: '句子正上方新增中文声调/重音符号提示（ˊ 重读 / ˇ 句尾核心 / ˙ 轻读）' },
+      { id: 'OPT-84', ver: 'V15.0', desc: '句子正下方连读处新增音乐连读弧线符号（SVG 弧线）' },
+      { id: 'OPT-77', ver: 'V14.9', desc: '手机端恢复「纯净模式」与「定时关闭」按钮，呈 TikTok 纯净全屏' },
       { id: 'OPT-78', ver: 'V14.9', desc: '网页端空白处左键 = 下一句，右键 = 上一句（右键右滑仍为删除）' },
       { id: 'OPT-79', ver: 'V14.9', desc: '网页端小白点精简为 1 个，3 秒不用自动降为半透明' },
-      { id: 'OPT-80', ver: 'V14.9', desc: '网页端功能按钮面板支持「固定 / 浮动」自由切换与拖拽' },
-      { id: 'OPT-73', ver: 'V14.8', desc: '彻底隔离手机 App 端与网页端界面及交互' },
-      { id: 'OPT-75', ver: 'V14.8', desc: '平板网页端开放触摸手势，支持上下滑动切句' },
+      { id: 'OPT-75', ver: 'V14.8', desc: '平板网页端开放触摸手势，支持上下滑动切句' }
+    ]},
+    { group: '三、V10.0 ~ V14.7 基础与三端同步', items: [
       { id: 'OPT-68', ver: 'V14.6', desc: '「下一句」支持 📌 浮窗自由拖动并单独调整大小' },
       { id: 'OPT-69', ver: 'V14.6', desc: '首尾 + 号默认隐藏（鼠标悬停弹出并保留插词功能）' },
-      { id: 'OPT-70', ver: 'V14.6', desc: '句子排序智能词干聚类（如 go/went about to 自动成组）' }
-    ]},
-    { group: '三、V10.0 ~ V14.5 基础与三端同步', items: [
+      { id: 'OPT-70', ver: 'V14.6', desc: '句子排序智能词干聚类（如 go/went about to 自动成组）' },
       { id: 'OPT-67', ver: 'V14.5', desc: '彻底根治原句向右划词时误选中前面所有词汇的问题' },
       { id: 'OPT-59', ver: 'V14.4', desc: '点击「已掌握」不自动跳句，并用 tkCurKey 锚定杜绝串音' },
-      { id: 'OPT-58', ver: 'V14.3', desc: '左右箭头互换：→ 掌握，← 彻底删除' },
       { id: 'OPT-52', ver: 'V14.1', desc: '新增快捷键：/ 撤销，。或 . 纯净模式' },
       { id: 'OPT-53', ver: 'V14.1', desc: '点击左侧统计方块弹出对应列表浮窗' },
       { id: 'OPT-40', ver: 'V13.8', desc: '所有句子全部自动后台静默缓存微软读音' },
@@ -532,7 +541,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     ]}
   ];
 
-  // 启动静默检测并自动更新
+  // 启动时静默自动检测更新
   setTimeout(async () => {
     try {
       const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' });
@@ -588,10 +597,10 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     voiceEngine: azureCfg.key ? 'azure' : 'youdao', theme: 'light', pageSize: 10,
     cardScale: 1, cardW: 780, cardH: 240,
     nextFloat: false, nextFloatPos: null,
-    panelFloat: false, panelFloatPos: null,
-    dot: defaultDot
+    btnFloats: {}, dot: defaultDot
   }, loadLS(PREF_KEY, {}));
   if (!pref.dot || typeof pref.dot !== 'object') pref.dot = { ...defaultDot };
+  if (!pref.btnFloats || typeof pref.btnFloats !== 'object') pref.btnFloats = {};
   const savePref = () => saveLS(PREF_KEY, pref);
 
   const applyCardGeom = () => {
@@ -717,27 +726,103 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     return all.filter(w => !w.archived);
   }
 
-  // 功能按钮面板「固定 / 浮动」切换与拖拽
-  function applyPanelFloatState() {
+  // === OPT-89: 单个功能键独立浮动 + 边界磁吸对齐动画 ===
+  const btnFloatIds = ['railPrevBtn','railNextBtn','railMasterBtn','railLoopBtn','railRateBtn','railEngineBtn','railArchiveBtn','railDelBtn'];
+  const SNAP_DIST = 14;
+  const SNAP_GAP = 6;
+
+  function applySingleBtnFloat(id) {
     if (IS_PHONE) return;
-    const grid = $('navActionGrid'), btn = $('navFloatPanelBtn');
-    if (pref.panelFloat) {
-      document.body.appendChild(grid); grid.classList.add('is-floating'); btn.textContent = '📍 固定按钮面板';
-      const p = pref.panelFloatPos || { left: window.innerWidth - 240, top: 80 };
-      grid.style.left = `${Math.max(8, Math.min(window.innerWidth - 220, p.left))}px`;
-      grid.style.top = `${Math.max(8, Math.min(window.innerHeight - 100, p.top))}px`;
+    const el = $(id), grid = $('navActionGrid');
+    if (!el || !grid) return;
+    const st = pref.btnFloats[id];
+    if (st && st.floating) {
+      document.body.appendChild(el);
+      el.classList.add('is-btn-floating');
+      el.style.left = `${Math.max(6, Math.min(window.innerWidth - 48, Number(st.left) || 120))}px`;
+      el.style.top = `${Math.max(6, Math.min(window.innerHeight - 48, Number(st.top) || 120))}px`;
     } else {
-      const brand = document.querySelector('.nav-stats-grid');
-      if (brand && brand.parentNode) brand.parentNode.insertBefore(grid, brand.nextSibling);
-      grid.classList.remove('is-floating'); grid.style.left = ''; grid.style.top = ''; btn.textContent = '📌 浮动按钮面板';
+      el.classList.remove('is-btn-floating', 'snapped', 'dragging-now');
+      el.style.left = ''; el.style.top = '';
+      if (el.parentNode !== grid) grid.appendChild(el);
     }
   }
-  $('navFloatPanelBtn').onclick = () => { pref.panelFloat = !pref.panelFloat; savePref(); applyPanelFloatState(); };
+  function applyAllBtnFloats() { btnFloatIds.forEach(applySingleBtnFloat); }
+
   if (!IS_PHONE) {
-    const grid = $('navActionGrid'); let pDrag = false, px = 0, py = 0, pl = 0, pt = 0;
-    grid.addEventListener('mousedown', e => { if (!pref.panelFloat || e.target?.closest?.('button')) return; pDrag = true; const r = grid.getBoundingClientRect(); px = e.clientX; py = e.clientY; pl = r.left; pt = r.top; });
-    document.addEventListener('mousemove', e => { if (!pDrag) return; grid.style.left = `${Math.max(4, Math.min(window.innerWidth - 216, pl + (e.clientX - px)))}px`; grid.style.top = `${Math.max(4, Math.min(window.innerHeight - 96, pt + (e.clientY - py)))}px`; });
-    document.addEventListener('mouseup', () => { if (!pDrag) return; pDrag = false; const r = grid.getBoundingClientRect(); pref.panelFloatPos = { left: r.left, top: r.top }; savePref(); });
+    btnFloatIds.forEach((id, i) => {
+      const el = $(id); if (!el) return;
+      el.addEventListener('contextmenu', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (pref.btnFloats[id]?.floating) {
+          delete pref.btnFloats[id];
+          showToast('📍 已放回左侧栏');
+        } else {
+          const r = el.getBoundingClientRect();
+          pref.btnFloats[id] = { floating: true, left: Math.max(255, r.left + 260), top: r.top + (i % 2) * 8 };
+          showToast('📌 已单独分离浮动（拖动靠近其他按钮可磁吸对齐，右键放回）');
+        }
+        savePref(); applySingleBtnFloat(id);
+      });
+
+      let dragging = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+      el.addEventListener('mousedown', e => {
+        if (e.button !== 0 || !pref.btnFloats[id]?.floating) return;
+        e.stopPropagation(); dragging = true; moved = false;
+        const r = el.getBoundingClientRect();
+        sx = e.clientX; sy = e.clientY; sl = r.left; st = r.top;
+        el.classList.add('dragging-now');
+      });
+      document.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        if (!moved) return;
+
+        let nl = Math.max(6, Math.min(window.innerWidth - 48, sl + dx));
+        let nt = Math.max(6, Math.min(window.innerHeight - 48, st + dy));
+        const W = 42, H = 42;
+        let didSnap = false;
+
+        // 边界磁吸对齐检测（与其它已浮动的按钮边缘/间距自动吸附）
+        for (const oid of btnFloatIds) {
+          if (oid === id || !pref.btnFloats[oid]?.floating) continue;
+          const ol = Number(pref.btnFloats[oid].left) || 0;
+          const ot = Number(pref.btnFloats[oid].top) || 0;
+          // 水平左对齐 / 右贴左 / 左贴右
+          if (Math.abs(nl - ol) < SNAP_DIST) { nl = ol; didSnap = true; }
+          else if (Math.abs((nl + W + SNAP_GAP) - ol) < SNAP_DIST) { nl = ol - W - SNAP_GAP; didSnap = true; }
+          else if (Math.abs(nl - (ol + W + SNAP_GAP)) < SNAP_DIST) { nl = ol + W + SNAP_GAP; didSnap = true; }
+          // 垂直顶对齐 / 下贴顶 / 顶贴下
+          if (Math.abs(nt - ot) < SNAP_DIST) { nt = ot; didSnap = true; }
+          else if (Math.abs((nt + H + SNAP_GAP) - ot) < SNAP_DIST) { nt = ot - H - SNAP_GAP; didSnap = true; }
+          else if (Math.abs(nt - (ot + H + SNAP_GAP)) < SNAP_DIST) { nt = ot + H + SNAP_GAP; didSnap = true; }
+        }
+
+        el.classList.toggle('snapped', didSnap);
+        el.style.left = `${nl}px`; el.style.top = `${nt}px`;
+        pref.btnFloats[id].left = nl; pref.btnFloats[id].top = nt;
+      });
+      document.addEventListener('mouseup', () => {
+        if (!dragging) return; dragging = false;
+        el.classList.remove('dragging-now');
+        if (moved) {
+          savePref();
+          el.dataset.justDragged = '1';
+          setTimeout(() => { delete el.dataset.justDragged; el.classList.remove('snapped'); }, 180);
+        }
+      });
+      el.addEventListener('click', e => {
+        if (el.dataset.justDragged) { e.stopImmediatePropagation(); e.preventDefault(); }
+      }, true);
+    });
+    if ($('navFloatPanelBtn')) {
+      $('navFloatPanelBtn').onclick = () => {
+        pref.btnFloats = {}; savePref(); applyAllBtnFloats();
+        showToast('📍 已收回全部浮动功能键');
+      };
+    }
+    applyAllBtnFloats();
   }
 
   // 单个苹果风小白点（3 秒闲置自动半透明）
@@ -876,7 +961,6 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   const SUFFIXES = [{s:'ization',m:'化'},{s:'ation',m:'动作'},{s:'ment',m:'结果'},{s:'ness',m:'性质'},{s:'able',m:'可…'},{s:'less',m:'无…'},{s:'ful',m:'充满'},{s:'tion',m:'状态'},{s:'ing',m:'进行'},{s:'ly',m:'地'},{s:'ed',m:'过去'}];
   const WEAK_WORDS = new Set(['a','an','the','is','are','am','was','were','to','of','in','on','at','for','with','by','as','or','and','but','it','its','that','this','be','do','does','did']);
 
-  // OPT-83: 中文声调/重音提示（ˊ 重读 / ˇ 句尾或转折核心 / ˙ 虚词轻读）
   function getToneMark(word, idx, total) {
     const lk = String(word || '').toLowerCase().replace(/[^a-z']/g, '');
     if (!lk) return { ch: '', cls: '' };
@@ -884,7 +968,6 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     if (idx === total - 1 || /[?!]$/.test(word)) return { ch: 'ˇ', cls: 'rise' };
     return { ch: 'ˊ', cls: 'stress' };
   }
-
   function getWordSplitHint(w) {
     const c = String(w || '').toLowerCase().replace(/[^a-z]/g, ''); if (c.length < 5) return '';
     for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) return `${x.p}(${x.m})+${c.slice(x.p.length)}`;
@@ -911,7 +994,6 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       return { word: cur, tone, ph: '', tip: '', split, type:'normal', slur: false };
     });
   }
-
   function renderWordColHTML(c, color) {
     const slurHtml = c.slur
       ? `<div class="w-slur-wrap"><svg class="w-slur-svg" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M 18 1 Q 56 15 96 1" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></svg></div>`
@@ -1087,7 +1169,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     $('engineBtn').textContent = `🎙 ${engTxt}`; $('rateBtn').textContent = `⚡ ${speechRate}x`; $('tkRateBtn').textContent = `⚡ ${speechRate}x`;
     $('repeatBtn').textContent = `🔁 ${pref.repeatCount}遍`; $('tkLoopModeBtn').textContent = pref.tkAutoNext ? '连播: 开' : '连播: 关';
     $('railLoopBtn').classList.toggle('active', pref.tkAutoNext);
-    $('railRateBtn').title = `切换语速（当前 ${speechRate}x）`; $('railEngineBtn').title = `切换语音（当前 ${engTxt}）`;
+    $('railRateBtn').title = `切换语速（当前 ${speechRate}x） · 右键分离浮动`; $('railEngineBtn').title = `切换语音（当前 ${engTxt}） · 右键分离浮动`;
   }
 
   function setViewMode(mode, autoPlay) {
@@ -1096,7 +1178,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     if (mode === 'tiktok') {
       stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_PHONE);
       if (IS_PHONE) $('tkGuideText').textContent = '上滑下句 · 下滑上句 · 右滑归档 · 左滑删 · 双指放大纯净/缩小还原';
-      else { applyNextFloatState(); applyPanelFloatState(); renderAssistDot(); }
+      else { applyNextFloatState(); applyAllBtnFloats(); renderAssistDot(); }
       renderTiktokCard(true); if (autoPlay) tkStartPlayCurrent();
     } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); }
   }
@@ -1122,18 +1204,25 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     tkCurKey = active[0].key; return active[0];
   }
   function animateCardSlide(direction) {
-    if (IS_PHONE) return;
-    const wrap = $('tkScaleWrap'), enterY = direction === 'next' ? 38 : (direction === 'prev' ? -38 : 0);
-    wrap.style.transition = 'none'; wrap.style.transform = `scale(var(--card-scale)) translateY(${enterY}px)`; wrap.style.opacity = '0.28';
+    const wrap = $('tkScaleWrap');
+    let enterX = 0, enterY = 0;
+    if (direction === 'next') enterY = 38;
+    else if (direction === 'prev') enterY = -38;
+    else if (direction === 'left') enterX = 90;
+    else if (direction === 'right') enterX = -90;
+    wrap.style.transition = 'none';
+    wrap.style.transform = `scale(${IS_PHONE ? 1 : 'var(--card-scale)'}) translate3d(${enterX}px, ${enterY}px, 0)`;
+    wrap.style.opacity = '0.2';
     void wrap.offsetHeight;
-    wrap.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .24s ease';
-    wrap.style.transform = `scale(var(--card-scale)) translateY(0px)`; wrap.style.opacity = '1';
+    wrap.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .22s ease';
+    wrap.style.transform = `scale(${IS_PHONE ? 1 : 'var(--card-scale)'}) translate3d(0, 0, 0)`;
+    wrap.style.opacity = '1';
   }
-  function tkLoadNext(autoPlay = true) {
+  function tkLoadNext(autoPlay = true, animDir = 'next') {
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(true); return; }
     const idx = Math.max(0, active.findIndex(x => x.key === tkCurKey));
     tkCurKey = active[(idx + 1) % active.length].key; tkCurRound = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none';
-    renderTiktokCard(true); animateCardSlide('next'); if (autoPlay) tkStartPlayCurrent();
+    renderTiktokCard(true); animateCardSlide(animDir); if (autoPlay) tkStartPlayCurrent();
   }
   function tkLoadPrev() {
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) return;
@@ -1193,47 +1282,66 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     $('tkWords').replaceChildren(frag);
   }
 
-  // === OPT-81: 手机端还原双指放大进入纯净模式、双指缩小还原 ===
+  // === OPT-81 & OPT-85: 手机端双指缩放纯净模式 + 丝滑左右跟手滑动动画 ===
   if (IS_TOUCH) {
-    const stage = $('tkStage'); let sx = 0, sy = 0, moved = false, longT = null;
-    let pinchStartDist = 0, pinchHandled = false;
+    const stage = $('tkStage'), wrap = $('tkScaleWrap');
+    let sx = 0, sy = 0, moved = false, longT = null, axis = null;
+    let pinchStartDist = 0, pinchHandled = false, swipeBusy = false;
     const touchDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
+    let hintL = stage.querySelector('.tk-swipe-hint.left'), hintR = stage.querySelector('.tk-swipe-hint.right');
+    if (IS_PHONE && !hintL) {
+      hintL = document.createElement('div'); hintL.className = 'tk-swipe-hint left'; hintL.textContent = '📦 右滑归档';
+      hintR = document.createElement('div'); hintR.className = 'tk-swipe-hint right'; hintR.textContent = '🗑 左滑删除';
+      stage.append(hintL, hintR);
+    }
+
     stage.addEventListener('touchstart', e => {
-      if (e.touches.length === 2) {
-        clearTimeout(longT);
-        pinchStartDist = touchDist(e.touches);
-        pinchHandled = false;
-        return;
-      }
+      if (swipeBusy) return;
+      if (e.touches.length === 2) { clearTimeout(longT); pinchStartDist = touchDist(e.touches); pinchHandled = false; return; }
       if (e.touches.length !== 1 || e.target?.closest?.('button, input, .modal-box')) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; axis = null; wrap.style.transition = 'none';
       if (IS_PHONE) { clearTimeout(longT); longT = setTimeout(() => { if (!moved) { pref.rateIdx = RATE_STEPS.indexOf(1.5); speechRate = 1.5; syncControlLabels(); showToast('⚡ 临时 1.5x'); } }, 360); }
     }, { passive: true });
     stage.addEventListener('touchmove', e => {
+      if (swipeBusy) return;
       if (e.touches.length === 2 && pinchStartDist > 0 && !pinchHandled) {
         const diff = touchDist(e.touches) - pinchStartDist;
-        if (diff > 30 && !isPureMode) {
-          pinchHandled = true; isPureMode = true; $('tkOverlay').classList.add('pure'); showToast('🧘 纯净模式');
-        } else if (diff < -30 && isPureMode) {
-          pinchHandled = true; isPureMode = false; $('tkOverlay').classList.remove('pure'); showToast('已还原界面');
-        }
+        if (diff > 30 && !isPureMode) { pinchHandled = true; isPureMode = true; $('tkOverlay').classList.add('pure'); showToast('🧘 纯净模式'); }
+        else if (diff < -30 && isPureMode) { pinchHandled = true; isPureMode = false; $('tkOverlay').classList.remove('pure'); showToast('已还原界面'); }
         return;
       }
       if (e.touches.length !== 1) return;
-      if (Math.abs(e.touches[0].clientX - sx) > 8 || Math.abs(e.touches[0].clientY - sy) > 8) { moved = true; clearTimeout(longT); }
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) { moved = true; clearTimeout(longT); axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+      if (!moved || !IS_PHONE) return;
+      if (axis === 'x') {
+        wrap.style.transform = `translate3d(${dx}px, 0, 0) rotate(${dx * 0.035}deg)`;
+        wrap.style.opacity = String(Math.max(0.28, 1 - Math.abs(dx) / 260));
+        if (hintL) hintL.style.opacity = dx > 16 ? String(Math.min(1, dx / 70)) : '0';
+        if (hintR) hintR.style.opacity = dx < -16 ? String(Math.min(1, -dx / 70)) : '0';
+      } else {
+        wrap.style.transform = `translate3d(0, ${dy * 0.65}px, 0)`;
+        wrap.style.opacity = String(Math.max(0.35, 1 - Math.abs(dy) / 240));
+      }
     }, { passive: true });
     stage.addEventListener('touchend', e => {
-      clearTimeout(longT);
-      if (e.touches.length < 2) pinchStartDist = 0;
-      if (pinchHandled) { pinchHandled = false; return; }
+      clearTimeout(longT); if (hintL) hintL.style.opacity = '0'; if (hintR) hintR.style.opacity = '0';
+      if (e.touches.length < 2) pinchStartDist = 0; if (pinchHandled) { pinchHandled = false; return; }
       if (IS_PHONE && speechRate === 1.5 && !moved) { pref.rateIdx = 0; speechRate = 1.0; syncControlLabels(); }
-      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 48) { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); }
-      else if (IS_PHONE && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 65) {
-        const cur = getCurrentTkItem(); if (!cur) return;
-        if (dx > 0) archiveItem(cur.key); else hardDeleteItem(cur.key);
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
+      if (axis === 'y' && Math.abs(dy) > 48) {
+        swipeBusy = true; wrap.style.transition = 'transform .18s ease-out, opacity .16s ease';
+        wrap.style.transform = `translate3d(0, ${dy < 0 ? '-120px' : '120px'}, 0)`; wrap.style.opacity = '0';
+        setTimeout(() => { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); swipeBusy = false; }, 160); return;
       }
+      if (IS_PHONE && axis === 'x' && Math.abs(dx) > 65 && cur) {
+        swipeBusy = true; const goRight = dx > 0;
+        wrap.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+        wrap.style.transform = `translate3d(${goRight ? '115%' : '-115%'}, 0, 0) rotate(${goRight ? 8 : -8}deg)`; wrap.style.opacity = '0';
+        setTimeout(() => { if (goRight) archiveItem(cur.key, 'right'); else hardDeleteItem(cur.key, 'left'); swipeBusy = false; }, 200); return;
+      }
+      if (IS_PHONE) { wrap.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease'; wrap.style.transform = 'translate3d(0, 0, 0) rotate(0deg)'; wrap.style.opacity = '1'; }
     }, { passive: true });
   }
 
@@ -1276,7 +1384,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     })();
 
     document.addEventListener('mouseup', e => {
-      if (e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-big-nav-btn, .assist-dot, .dot-menu, .nav-action-grid')) return;
+      if (e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-big-nav-btn, .assist-dot, .dot-menu')) return;
       const anchorKey = pref.viewMode === 'tiktok' ? (getCurrentTkItem()?.key || '') : (e.target?.closest?.('.item-card')?.dataset?.key || '');
       setTimeout(() => {
         const pure = (window.getSelection()?.toString() || '').trim().replace(/[;；\s]+$/g, '').trim();
@@ -1292,61 +1400,42 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       }, 60);
     });
 
-    // OPT-82: 网页端和平板网页端鼠标中键点击空白区域 = 彻底删除
     (() => {
       const stage = $('tkStage'), wrap = $('tkScaleWrap');
       let down = false, rightDown = false, sx = 0, sy = 0, moved = false, suppressCtxMenu = false;
-
       stage.addEventListener('contextmenu', e => {
-        if (e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
-        e.preventDefault();
-        if (suppressCtxMenu) { suppressCtxMenu = false; return; }
-        tkLoadPrev();
+        if (e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu')) return;
+        e.preventDefault(); if (suppressCtxMenu) { suppressCtxMenu = false; return; } tkLoadPrev();
       });
       stage.addEventListener('auxclick', e => {
-        if (e.button !== 1 || e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
-        e.preventDefault();
-        const cur = getCurrentTkItem();
-        if (cur) hardDeleteItem(cur.key); // OPT-82: 中键点击空白处 = 彻底删除
+        if (e.button !== 1 || e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu')) return;
+        e.preventDefault(); const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key);
       });
       stage.addEventListener('mousedown', e => {
-        if (e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
+        if (e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu')) return;
         if (e.button === 1) { e.preventDefault(); return; }
         if (e.button === 2) { rightDown = true; sx = e.clientX; sy = e.clientY; suppressCtxMenu = false; return; }
-        if (e.button === 0) {
-          e.preventDefault(); down = true; sx = e.clientX; sy = e.clientY; moved = false;
-          stage.classList.add('no-select');
-        }
+        if (e.button === 0) { e.preventDefault(); down = true; sx = e.clientX; sy = e.clientY; moved = false; stage.classList.add('no-select'); }
       });
       stage.addEventListener('mousemove', e => {
         if (rightDown) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) suppressCtxMenu = true; return; }
-        if (!down) return;
-        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy;
         if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
           moved = true; wrap.classList.add('dragging');
-          const dist = Math.hypot(dx, dy);
           wrap.style.transform = `scale(var(--card-scale)) translate(${dx * 0.42}px, ${dy * 0.42}px)`;
-          wrap.style.opacity = String(Math.max(0.45, 1 - dist / 280));
+          wrap.style.opacity = String(Math.max(0.45, 1 - Math.hypot(dx, dy) / 280));
         }
       });
       document.addEventListener('mouseup', e => {
         if (rightDown) {
-          rightDown = false;
-          const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem();
-          if (dx > 75 && Math.abs(dx) > Math.abs(dy) && cur) { suppressCtxMenu = true; hardDeleteItem(cur.key); }
-          return;
+          rightDown = false; const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem();
+          if (dx > 75 && Math.abs(dx) > Math.abs(dy) && cur) { suppressCtxMenu = true; hardDeleteItem(cur.key); } return;
         }
-        if (!down) return; down = false;
-        stage.classList.remove('no-select'); wrap.classList.remove('dragging');
+        if (!down) return; down = false; stage.classList.remove('no-select'); wrap.classList.remove('dragging');
         const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem();
-        if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) {
-          if (dy < 0) tkLoadNext(true); else tkLoadPrev();
-        } else if (moved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) {
-          if (dx > 0) tkMarkMaster(true); else hardDeleteItem(cur.key);
-        } else {
-          wrap.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease';
-          wrap.style.transform = 'scale(var(--card-scale)) translate(0, 0)'; wrap.style.opacity = '1';
-        }
+        if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); }
+        else if (moved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) { if (dx > 0) tkMarkMaster(true); else hardDeleteItem(cur.key); }
+        else { wrap.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease'; wrap.style.transform = 'scale(var(--card-scale)) translate(0, 0)'; wrap.style.opacity = '1'; }
       });
     })();
 
@@ -1358,11 +1447,12 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     }, { passive: false });
   }
 
+  // OPT-86: 网页端左键点击卡片内部 = 播放/暂停；点击卡片外空白处 = 下一句
   $('tkStage').addEventListener('click', e => {
     if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 6) return;
     if ((window.getSelection()?.toString() || '').trim()) return;
-    if (e.target?.closest?.('button, .tk-ctx, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
-    if (IS_PHONE) tkTogglePause();
+    if (e.target?.closest?.('button, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu')) return;
+    if (IS_PHONE || e.target?.closest?.('#tkCard')) tkTogglePause();
     else tkLoadNext(true);
   });
 
@@ -1400,15 +1490,15 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     if (withPop && it.mastered) { const pop = $('tkHeartPop'); pop.classList.add('show'); setTimeout(() => pop.classList.remove('show'), 460); }
     showToast(it.mastered ? '❤️ 已标记掌握（留在当前句）' : '已取消掌握'); renderTiktokCard(true);
   }
-  function archiveItem(key) {
+  function archiveItem(key, animDir = 'next') {
     if (!stats[key]) return; stopPlay(true); pushHistory('归档');
     stats[key].archived = !stats[key].archived; if (stats[key].archived) stats[key].mastered = true; stats[key].last = Date.now();
-    saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { showToast('📦 已归档'); tkLoadNext(true); }
+    saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { showToast('📦 已归档'); tkLoadNext(true, animDir); }
   }
-  function hardDeleteItem(key) {
+  function hardDeleteItem(key, animDir = 'next') {
     if (!stats[key]) return; stopPlay(true); pushHistory('彻底删除');
     delete stats[key]; deletedMap[key] = Date.now();
-    saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { showToast('🗑 已彻底删除'); tkLoadNext(true); }
+    saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { showToast('🗑 已彻底删除'); tkLoadNext(true, animDir); }
   }
 
   function render(preserveScroll) {
@@ -1451,13 +1541,19 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     updateAllStatsUI();
   }
 
-  function openChangelog() {
+  // OPT-90: 版本号弹窗 + 手动强制更新按钮
+  async function openChangelog() {
     $('changelogList').innerHTML = OPT_CATALOG.map(g =>
       `<div class="opt-group-title">${g.group}</div>` +
       g.items.map(it => `<div class="opt-row"><span class="opt-id">${it.id}</span><span>${it.desc}</span><span class="opt-ver">${it.ver}</span></div>`).join('')
     ).join('');
+    $('verCheckText').textContent = `当前版本：${APP_VERSION}（已开启自动静默更新）`;
     $('changelogModal').style.display = 'flex';
   }
+  $('verForceUpdateBtn').onclick = () => {
+    showToast('🚀 正在清缓存并强制更新到最新版...');
+    setTimeout(() => location.replace(`${location.origin}${location.pathname}?v=${Date.now()}`), 300);
+  };
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openChangelog; });
   $('changelogCloseBtn').onclick = () => { $('changelogModal').style.display = 'none'; };
 
@@ -1491,9 +1587,9 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); };
   $('navResetScaleBtn').onclick = () => {
     pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; pref.nextFloat = false; pref.nextFloatPos = null;
-    pref.panelFloat = false; pref.panelFloatPos = null; pref.dot = { ...defaultDot };
-    applyCardGeom(); applyNextFloatState(); applyPanelFloatState(); renderAssistDot();
-    showToast('🔍 已重置卡片、浮窗与小白点位置');
+    pref.btnFloats = {}; pref.dot = { ...defaultDot };
+    applyCardGeom(); applyNextFloatState(); applyAllBtnFloats(); renderAssistDot();
+    showToast('🔍 已重置卡片、浮窗、功能键与小白点位置');
   };
   $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true);
   $('railMasterBtn').onclick = () => tkMarkMaster(true);
@@ -1529,7 +1625,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   $('filterBtn').onclick = () => { filterIdx = (filterIdx + 1) % FILTER_STEPS.length; filterMode = FILTER_STEPS[filterIdx]; page = 0; render(false); };
   $('prevPageBtn').onclick = () => { page--; render(false); }; $('nextPageBtn').onclick = () => { page++; render(false); };
 
-  applyTheme(); syncControlLabels(); updateUndoBtns(); renderAssistDot(); applyPanelFloatState(); setViewMode(pref.viewMode, false); pullSupabase(false);
+  applyTheme(); syncControlLabels(); updateUndoBtns(); renderAssistDot(); applyAllBtnFloats(); setViewMode(pref.viewMode, false); pullSupabase(false);
 })();
 </script>
 </body>

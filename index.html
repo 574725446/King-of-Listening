@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V16.6">
+<meta name="apple-mobile-web-app-title" content="听力为王 V16.7">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
-<title>听力为王 V16.6</title>
+<title>听力为王 V16.7</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -148,7 +148,7 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .tk-web-topbar{display:none;width:100%;max-width:var(--card-w);align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tk-web-topbar-left,.tk-web-topbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-/* V16.6: 单一柔和径向光晕底层（彻底消除竖条渐变与“绿冒红”问题） */
+/* 单一柔和径向光晕底层 */
 .swipe-underlay{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;display:flex;align-items:center;justify-content:center;transition:opacity .15s ease}
 .swipe-underlay.mode-arch{background:radial-gradient(circle at 22% 50%, rgba(22,163,74,.28) 0%, rgba(22,163,74,.08) 42%, transparent 72%)}
 .swipe-underlay.mode-del{background:radial-gradient(circle at 78% 50%, rgba(220,38,38,.28) 0%, rgba(220,38,38,.08) 42%, transparent 72%)}
@@ -196,7 +196,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .rh-e-l{left:-4px;top:18px;bottom:18px;width:8px;cursor:ew-resize}
 .rh-e-r{right:-4px;top:18px;bottom:18px;width:8px;cursor:ew-resize}
 
-/* ==================== V16.6 手机端专属：微信风格低饱和纯图标录音大键 ==================== */
+/* 手机端专属：微信风格低饱和纯图标录音大键 */
 .rec-dock{position:relative;display:none;flex-direction:column;align-items:center;gap:8px;padding:12px 16px 14px;background:var(--surface);border-top:1px solid var(--border);z-index:12;flex-shrink:0}
 .rec-gesture-hints{position:absolute;left:16px;right:16px;bottom:102px;display:none;justify-content:space-between;pointer-events:none;z-index:20}
 .rec-gesture-hints.show{display:flex}
@@ -205,7 +205,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .rec-hint-pill.stt.active{opacity:1;background:rgba(22,163,74,.95);transform:scale(1.06)}
 
 .rec-action-row{width:100%;max-width:460px;display:flex;align-items:stretch;gap:10px}
-/* 借鉴微信按住说话：柔和低饱和、无刺眼高亮、无多余文字，仅保留居中的大麦克风图标 */
 .rec-hold-btn{
   position:relative;overflow:hidden;flex:1;
   height:78px;border:1px solid var(--border);border-radius:20px;
@@ -233,7 +232,6 @@ body.dark .rec-hold-btn.recording{background:#30394a;border-color:#4b5870;color:
 .rec-wave span:nth-child(4){animation-delay:.36s}
 @keyframes waveBounce{0%,100%{height:7px;opacity:.55}50%{height:26px;opacity:1}}
 
-/* 大号独立「🔊 听回放」按钮（与录音键等高，低饱和柔和质感） */
 .rec-replay-big{
   display:none;flex-shrink:0;width:88px;height:78px;border:1px solid var(--border);border-radius:20px;
   background:#e9edf2;color:#15803d;
@@ -254,6 +252,8 @@ body.dark .rec-replay-big{background:#1e293b;border-color:#323c4c;color:#4ade80}
 .score-badge.bad{background:var(--danger)}
 .score-best{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(217,119,6,.16);color:#d97706}
 .score-best.newrec{background:#f59e0b;color:#fff}
+.score-combo{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(37,99,235,.16);color:#2563eb;display:none}
+.score-combo.show{display:inline-flex}
 .score-sub{font-size:11.5px;color:var(--muted);font-weight:700}
 .score-legend{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);font-weight:700;flex-wrap:wrap}
 .score-stt-line{font-size:12.5px;font-weight:700;color:var(--text);background:var(--surface);padding:6px 10px;border-radius:9px;border-left:3px solid var(--accent);display:none}
@@ -317,7 +317,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
   .tk-words,.tk-words .word-col,.tk-ctx{user-select:none!important;-webkit-user-select:none!important;pointer-events:none!important}
   .rec-dock{display:flex!important}
-  /* 手机端隐藏底部「单击暂停…」提示文字 */
   .tk-bottom{display:none!important}
   .word-gap{display:none!important}
   .tk-web-nav,.tk-web-topbar,.tk-card-nav-row,.rh,.card-side{display:none!important}
@@ -359,7 +358,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V16.6</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V16.7</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -411,7 +410,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V16.6</span>
+      <span class="ver-pill" id="verBtnTk">V16.7</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -427,7 +426,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V16.6</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V16.7</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -479,7 +478,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         </div>
       </div>
 
-      <!-- V16.6: 单一柔和径向光晕底层，彻底消除竖条渐变与“绿冒红” -->
       <div id="swipeUnderlay" class="swipe-underlay">
         <span id="swipeArchIcon" class="swipe-underlay-icon left">📦</span>
         <span id="swipeDelIcon" class="swipe-underlay-icon right">🗑</span>
@@ -510,6 +508,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
               <span id="scoreBadge" class="score-badge good">90 分</span>
               <span id="scoreBest" class="score-best">🏆 最高 90</span>
+              <span id="scoreCombo" class="score-combo">📈 渐入佳境 Combo</span>
             </div>
             <span id="scoreSub" class="score-sub">准确 92 · 流利 88 · 完整 100</span>
           </div>
@@ -546,7 +545,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     </div>
   </div>
 
-  <!-- V16.6 手机端专属：微信风格低饱和纯图标录音大键 + 大号独立听回放 -->
+  <!-- 手机端专属：微信风格低饱和纯图标录音大键 + 大号独立听回放 -->
   <div class="rec-dock">
     <div id="recGestureHints" class="rec-gesture-hints">
       <span id="hintCancelPill" class="rec-hint-pill cancel">✖ 左上取消</span>
@@ -586,7 +585,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V16.6 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V16.7 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -627,18 +626,25 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V16.6';
+  const APP_VERSION = 'V16.7';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V16.6', date: '2026-12-24', url: './index.html',
+      ver: 'V16.7', date: '2026-12-24', url: './index.html',
+      changes: [
+        '同一段录音连说多遍划词句子：自动提取全部片段并计算「平均分 + 每遍明细」',
+        '后一遍分数高于前一遍时触发「📈 渐入佳境 Combo」高亮徽章与轻震动',
+        '评分结果增加微触感分级震动反馈（≥85双击 / 60~84单次 / ＜60低频短震）'
+      ]
+    },
+    {
+      ver: 'V16.6', date: '2026-12-24', url: './?rollback=V16.6',
       changes: [
         '点击版本号后自动检测线上最新版本，发现新版自动刷新更新',
         '每句新增「🏆 历史最高分」记录（云端同步），破纪录高亮提示',
         '隐藏手机端底部「单击暂停…」文字；录音键改为微信风低饱和 78px 纯图标大键',
-        '智能连贯片段匹配评分：多读前后原句不判错，仅按划词连贯部分打分',
         '优化上下滑动 GPU 硬件加速消除顿挫；左右滑改为柔和径向光晕，不再绿冒红'
       ]
     },
@@ -651,19 +657,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     },
     {
       ver: 'V16.4', date: '2026-12-24', url: './?rollback=V16.4',
-      changes: [
-        '左右滑动反悔撤销；抖音同款半透明纯白暂停图标；纯净模式放大英文字号'
-      ]
+      changes: ['左右滑动反悔撤销；抖音同款半透明纯白暂停图标；纯净模式放大英文字号']
     },
     {
       ver: 'V16.3', date: '2026-12-24', url: './?rollback=V16.3',
-      changes: [
-        '评分结果增加清晰图例 + 点击单词查看得分与错因 + 0.3s 尾音延时收音'
-      ]
-    },
-    {
-      ver: 'V16.2', date: '2026-12-24', url: './?rollback=V16.2',
-      changes: ['手机端单击屏幕改为暂停/继续；增加微软 STT 域名预连接与热备提速']
+      changes: ['评分结果增加清晰图例 + 点击单词查看得分与错因 + 0.3s 尾音延时收音']
     }
   ];
 
@@ -731,25 +729,26 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   const fmtOnline = s => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h > 0 ? `${h}h${m}m` : `${m}m`; };
   const countWords = s => (String(s || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
 
-  // V16.6: 智能提取划词连贯片段（如果用户读了更长的原句，只要包含划词内容，只按划词部分评分）
-  function extractTargetWindow(spokenWords, targetPhrase) {
+  // V16.7: 滑动窗口多段提取（支持同一段录音连续说多遍划词句子，计算平均分 + 逐遍明细 + Combo）
+  function extractAllTargetWindows(spokenWords, targetPhrase) {
     const tTokens = String(targetPhrase || '').toLowerCase().match(/[a-z']+/g) || [];
-    if (!tTokens.length || !Array.isArray(spokenWords) || !spokenWords.length) return spokenWords || [];
+    if (!tTokens.length || !Array.isArray(spokenWords) || !spokenWords.length) return [];
     const sTokens = spokenWords.map(w => String(w.Word || '').toLowerCase().replace(/[^a-z']/g, ''));
-    // 1. 精确寻找最长连续子串
-    let bestStart = -1, bestLen = 0;
-    for (let i = 0; i < sTokens.length; i++) {
+    const windows = [];
+    let i = 0;
+    while (i < sTokens.length) {
       let match = 0;
       while (i + match < sTokens.length && match < tTokens.length && sTokens[i + match] === tTokens[match]) {
         match++;
       }
-      if (match > bestLen) { bestLen = match; bestStart = i; }
+      if (match >= Math.max(1, Math.floor(tTokens.length * 0.6))) {
+        windows.push(spokenWords.slice(i, i + tTokens.length));
+        i += tTokens.length;
+      } else {
+        i++;
+      }
     }
-    if (bestLen >= Math.max(1, Math.floor(tTokens.length * 0.6))) {
-      return spokenWords.slice(bestStart, bestStart + tTokens.length);
-    }
-    // 2. 退化：如果未找到精确连续匹配，返回全部已识别单词
-    return spokenWords;
+    return windows;
   }
 
   let warmCtx = null, warmStream = null, recProc = null, recChunks = [], isRecording = false, stopDelayTimer = null, lastReplayUrl = '';
@@ -899,32 +898,64 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const nbest = data?.NBest?.[0];
       if (!nbest) throw new Error('未识别到清晰语音');
 
-      // 如果用户读的句子中前后带了原句内容，只提取划词连贯部分评分
       const rawWords = nbest.Words || [];
-      const matchedWords = extractTargetWindow(rawWords, refText);
-      const calcAcc = matchedWords.length
-        ? Math.round(matchedWords.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / matchedWords.length)
-        : Math.round(nbest.AccuracyScore || 0);
+      const windows = extractAllTargetWindows(rawWords, refText);
+      const isMulti = windows.length > 1;
 
-      const total = matchedWords.length !== rawWords.length ? calcAcc : Math.round(nbest.PronScore || calcAcc);
-      const acc = calcAcc;
+      const calcWinScore = arr => arr.length
+        ? Math.round(arr.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / arr.length)
+        : 0;
+
+      let winScores = windows.map(calcWinScore);
+      let avgScore = 0, peakScore = 0, displayWords = rawWords;
+      let isCombo = false;
+
+      if (windows.length >= 1) {
+        avgScore = Math.round(winScores.reduce((a, b) => a + b, 0) / winScores.length);
+        peakScore = Math.max(...winScores);
+        // 展示得分最好那一遍的单词级纠错
+        const bestIdx = winScores.indexOf(peakScore);
+        displayWords = windows[bestIdx];
+        if (isMulti && winScores[winScores.length - 1] > winScores[0]) isCombo = true;
+      } else {
+        avgScore = Math.round(nbest.PronScore || nbest.AccuracyScore || 0);
+        peakScore = avgScore;
+      }
+
+      const acc = windows.length ? avgScore : Math.round(nbest.AccuracyScore || 0);
       const flu = Math.round(nbest.FluencyScore || acc);
       const comp = Math.round(nbest.CompletenessScore || 100);
       const displayText = nbest.Display || '';
 
-      const curScore = showSttText ? acc : total;
       const prevBest = Number(stats[cur.key]?.bestScore || 0);
-      const isNewBest = curScore > prevBest;
-      const bestVal = Math.max(prevBest, curScore);
+      const isNewBest = peakScore > prevBest;
+      const bestVal = Math.max(prevBest, peakScore);
+
+      // 微触感分级震动反馈
+      if (isNewBest || avgScore >= 85) haptic([28, 35, 28]);
+      else if (avgScore >= 60) haptic(25);
+      else haptic(65);
 
       const badge = $('scoreBadge');
-      badge.textContent = showSttText ? `正确率 ${acc}%` : `${total} 分`;
-      badge.className = 'score-badge ' + (curScore >= 85 ? 'good' : (curScore >= 60 ? 'warn' : 'bad'));
+      if (isMulti) {
+        badge.textContent = `连读${windows.length}遍 · 均${avgScore}分`;
+      } else {
+        badge.textContent = showSttText ? `正确率 ${acc}%` : `${avgScore} 分`;
+      }
+      badge.className = 'score-badge ' + (avgScore >= 85 ? 'good' : (avgScore >= 60 ? 'warn' : 'bad'));
 
       const bestEl = $('scoreBest');
       bestEl.textContent = isNewBest ? `🔥 新纪录 ${bestVal}` : `🏆 最高 ${bestVal}`;
       bestEl.className = 'score-best' + (isNewBest ? ' newrec' : '');
-      $('scoreSub').textContent = `准确 ${acc} · 流利 ${flu} · 完整 ${comp}`;
+
+      const comboEl = $('scoreCombo');
+      comboEl.classList.toggle('show', isCombo);
+
+      if (isMulti) {
+        $('scoreSub').textContent = winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ');
+      } else {
+        $('scoreSub').textContent = `准确 ${acc} · 流利 ${flu} · 完整 ${comp}`;
+      }
 
       const sttLine = $('scoreSttLine');
       if (showSttText && displayText) { sttLine.textContent = `📝 转写：${displayText}`; sttLine.classList.add('show'); }
@@ -933,7 +964,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const wordsEl = $('scoreWords'), tipBox = $('scoreTipBox');
       tipBox.classList.remove('show'); wordsEl.innerHTML = '';
 
-      matchedWords.forEach(w => {
+      displayWords.forEach(w => {
         const s = Math.round(w.AccuracyScore || 0), err = w.ErrorType || 'None';
         const span = document.createElement('span');
         let cls = 'sw-ok', reason = '发音标准';
@@ -949,8 +980,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       if (stats[cur.key]) {
         stats[cur.key].bestScore = bestVal;
         let w = getWeight(stats[cur.key]);
-        if (curScore >= 85) w = Math.max(15, Math.round(w - 20));
-        else if (curScore < 60) { w = Math.min(300, Math.round(w + 35)); stats[cur.key].mastered = false; }
+        if (avgScore >= 85) w = Math.max(15, Math.round(w - 20));
+        else if (avgScore < 60) { w = Math.min(300, Math.round(w + 35)); stats[cur.key].mastered = false; }
         stats[cur.key].weight = w; stats[cur.key].last = Date.now();
         saveAllLocal(); pushSupabase(true);
       }
@@ -1359,7 +1390,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     return active[tkPos];
   }
 
-  // V16.6: GPU 加速丝滑切句动画（消除上下顿挫）
   function animateCardSmooth(direction) {
     const card = $('tkCard');
     const enterY = direction === 'next' ? 56 : (direction === 'prev' ? -56 : 0);
@@ -1506,7 +1536,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
-  // 手机端全套手势（GPU translate3d + 单一径向光晕 + 反拉撤销）
+  // 手机端全套手势
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard');
@@ -1748,7 +1778,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     updateAllStatsUI();
   }
 
-  // V16.6: 点击版本号后自动检查更新，若发现新版则自动刷新更新
   async function openVersionModalAndAutoUpdate() {
     $('verCheckText').textContent = `当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`;
     $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `

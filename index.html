@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V16.0">
-<title>听力为王 V16.0</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V16.1">
+<title>听力为王 V16.1</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -146,14 +146,14 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .tk-web-topbar{display:none;width:100%;max-width:var(--card-w);align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tk-web-topbar-left,.tk-web-topbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-/* V16.0 底层抽屉揭开式背景：仅有图标，无文字提示，平时被卡片完全遮挡 */
-.swipe-underlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:1;opacity:0;transition:opacity .15s}
-.swipe-underlay-side{height:100%;width:45%;display:flex;align-items:center;padding:0 28px;font-size:38px}
-.swipe-underlay-left{background:linear-gradient(90deg,rgba(22,163,74,.28),transparent);justify-content:flex-start}
-.swipe-underlay-right{background:linear-gradient(270deg,rgba(220,38,38,.28),transparent);justify-content:flex-end}
-.swipe-underlay-icon{transform:scale(.6);opacity:.2;transition:transform .08s linear,opacity .08s linear}
+/* V16.1: 底层绿色/红色渐变揭开式背景（仅有图标，无文字提示，平时被卡片完全遮挡） */
+.swipe-underlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:1;opacity:0;transition:opacity .12s linear}
+.swipe-underlay-side{height:100%;width:52%;display:flex;align-items:center;padding:0 32px;font-size:40px}
+.swipe-underlay-left{background:linear-gradient(90deg,rgba(22,163,74,.38),rgba(22,163,74,.08) 55%,transparent);justify-content:flex-start}
+.swipe-underlay-right{background:linear-gradient(270deg,rgba(220,38,38,.38),rgba(220,38,38,.08) 55%,transparent);justify-content:flex-end}
+.swipe-underlay-icon{transform:scale(.55);opacity:.15;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35));transition:transform .06s linear,opacity .06s linear}
 
-.tk-card{position:relative;z-index:3;width:var(--card-w);max-width:96%;min-height:var(--card-min-h);background:var(--surface);border-radius:24px;padding:28px 26px;box-shadow:0 16px 44px rgba(15,23,42,.08);border:2px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:16px;transform-origin:center center;transform:scale(var(--card-scale));transition:border-color .15s,box-shadow .15s,transform .32s cubic-bezier(.22,1,.36,1),opacity .26s ease;will-change:transform,opacity}
+.tk-card{position:relative;z-index:3;width:var(--card-w);max-width:96%;min-height:var(--card-min-h);background:var(--surface);border-radius:24px;padding:28px 26px;box-shadow:0 16px 44px rgba(15,23,42,.08);border:2px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:16px;transform-origin:center center;transform:scale(var(--card-scale));transition:border-color .15s,box-shadow .15s,transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;will-change:transform,opacity}
 .tk-card.dragging{transition:none!important}
 .tk-card.speaking{border-color:var(--accent)}
 .tk-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -243,11 +243,12 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 @media (max-width:860px){
   .tk-stage{padding:0!important;background:var(--surface-2)!important}
   body.dark .tk-stage{background:#060911!important}
-  /* 手机端卡片采用页面主底色不透明，用来完整遮挡底层的归档/删除图标，滑动时才揭开 */
+  /* 扇子支点在屏幕底部中央，左右滑动带自然弧形旋转 */
   .tk-card{
     width:100%!important;max-width:100%!important;min-height:100%!important;height:100%!important;
     border:none!important;border-radius:0!important;box-shadow:none!important;
     background:var(--bg)!important;
+    transform-origin:50% 130%!important;
     padding:18px 18px!important;justify-content:center!important;
   }
   .rec-dock{display:flex!important}
@@ -292,7 +293,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击查看最近 5 个版本与手动检查更新">V16.0</span>
+        <span class="ver-pill" id="verBtnList" title="点击查看最近 5 个版本与手动检查更新">V16.1</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -344,7 +345,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V16.0</span>
+      <span class="ver-pill" id="verBtnTk">V16.1</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -360,7 +361,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击查看最近 5 个版本与手动检查更新">V16.0</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击查看最近 5 个版本与手动检查更新">V16.1</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -412,7 +413,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
         </div>
       </div>
 
-      <!-- V16.0: 底层抽屉式归档/删除图标层（仅图标，无文字，平时被卡片遮挡） -->
+      <!-- V16.1: 底层绿色/红色渐变揭开式纯图标层 -->
       <div id="swipeUnderlay" class="swipe-underlay">
         <div class="swipe-underlay-side swipe-underlay-left">
           <span id="swipeArchIcon" class="swipe-underlay-icon">📦</span>
@@ -476,7 +477,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide">上滑下句 · 下滑上句 · 按住1.5x · 按住下滑选倍速 · 双击已掌握</span>
+    <span class="tk-guide">扇形左右滑 · 景深上下切 · 按住1.5x · 按住下滑选倍速 · 双击已掌握</span>
   </div>
   <div class="master-bar-wrap" id="tkMasterBarWrap" title="已掌握进度">
     <div class="tk-master-bar">
@@ -497,7 +498,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V16.0 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V16.1 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">已取消自动更新，仅在点击右侧按钮时手动检查</span>
       <button id="manualCheckUpdateBtn" class="btn primary">🔄 手动检查更新</button>
@@ -539,17 +540,23 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V16.0';
+  const APP_VERSION = 'V16.1';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V16.0', date: '2026-12-24', url: './index.html',
+      ver: 'V16.1', date: '2026-12-24', url: './index.html',
       changes: [
-        '手机端手势升级：上滑下一句、下滑上一句、按住不动1.5倍速、按住不动向下滑选择倍速',
-        '左右滑动升级为「底层抽屉揭开式」动画：归档/删除纯图标置于页面底层，随滑动距离逐步显露，去掉文字提示',
-        '优化上下滑动过渡动画，更加丝滑自然',
+        '手机端左右滑动恢复「扇子/扑克牌」弧形旋转动效（以底部中央为支点）',
+        '保留并对称优化底层绿色（归档）/红色（删除）渐变光晕与纯图标显露',
+        '上下滑动升级为「景深缩放层叠」过渡（默认方案 A），灵动丝滑'
+      ]
+    },
+    {
+      ver: 'V16.0', date: '2026-12-24', url: './?rollback=V16.0',
+      changes: [
+        '手机端手势升级：上滑下一句、下滑上一句、按住不动1.5倍速、按住不动下滑选倍速',
         'App 同步升级至 16.0，保留微软发音评估录音功能'
       ]
     },
@@ -557,7 +564,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       ver: 'V15.3', date: '2026-12-24', url: './?rollback=V15.3',
       changes: [
         '手机端新增「按住说话 · 微软 Azure 专业发音评估」',
-        '支持单词级纠错标色（绿=准 / 橙=欠佳 / 红=漏读或错读）+ 录音回放',
         '评分自动关联刷句权重：≥85分自动降权，＜60分自动加权并取消已掌握'
       ]
     },
@@ -573,13 +579,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       changes: [
         '取消自动更新改为手动检查；保留最近 5 个版本一键回退',
         '手机端恢复无边框全屏沉浸、定时功能、纯净模式、单白点进度条'
-      ]
-    },
-    {
-      ver: 'V15.0', date: '2026-12-24', url: './?rollback=V15.0',
-      changes: [
-        'App 与网页端最下方新增「已掌握 / 总句」进度条',
-        'App 纯净模式隐藏多余喇叭图标、朗读遍数与总遍数'
       ]
     }
   ];
@@ -1150,48 +1149,58 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     return active[tkPos];
   }
 
-  // 更自然的上下/左右切换过渡动画
-  function animateCardSlide(direction) {
+  // V16.1 方案 A：景深缩放层叠过渡动画（上下切换更高级丝滑）
+  function animateCardDepth(direction) {
     const card = $('tkCard');
-    const enterY = direction === 'next' ? 68 : (direction === 'prev' ? -68 : 0);
-    const enterX = direction === 'fromRight' ? 80 : (direction === 'fromLeft' ? -80 : 0);
-    card.style.transition = 'none';
-    card.style.transform = `scale(var(--card-scale)) translate(${enterX}px, ${enterY}px)`;
-    card.style.opacity = '0';
+    if (direction === 'next') {
+      card.style.transition = 'none';
+      card.style.transform = `scale(${IS_MOBILE ? 1.06 : 'calc(var(--card-scale) * 1.06)'}) translateY(36px)`;
+      card.style.opacity = '0';
+    } else if (direction === 'prev') {
+      card.style.transition = 'none';
+      card.style.transform = `scale(${IS_MOBILE ? 0.92 : 'calc(var(--card-scale) * 0.92)'}) translateY(-32px)`;
+      card.style.opacity = '0';
+    } else {
+      card.style.transition = 'none';
+      card.style.transform = `scale(${IS_MOBILE ? 0.94 : 'calc(var(--card-scale) * 0.94)'}) rotate(0deg)`;
+      card.style.opacity = '0';
+    }
     void card.offsetHeight;
-    card.style.transition = 'transform .34s cubic-bezier(.22,1,.36,1), opacity .28s ease';
-    card.style.transform = `scale(var(--card-scale)) translate(0px, 0px)`;
+    card.style.transition = 'transform .36s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+    card.style.transform = `scale(var(--card-scale)) translate(0px, 0px) rotate(0deg)`;
     card.style.opacity = '1';
   }
 
   function resetUnderlay() {
     const ul = $('swipeUnderlay'), ai = $('swipeArchIcon'), di = $('swipeDelIcon');
     if (ul) ul.style.opacity = '0';
-    if (ai) { ai.style.opacity = '0.2'; ai.style.transform = 'scale(0.6)'; }
-    if (di) { di.style.opacity = '0.2'; di.style.transform = 'scale(0.6)'; }
+    if (ai) { ai.style.opacity = '0.15'; ai.style.transform = 'scale(0.55)'; }
+    if (di) { di.style.opacity = '0.15'; di.style.transform = 'scale(0.55)'; }
   }
 
-  function animateDrawerOutAndRun(dir, cb) {
+  // V16.1: 扇子式弧形飞出动画（围绕底部中央支点旋转飞出）
+  function animateFanOutAndRun(dir, cb) {
     const card = $('tkCard');
-    const outX = dir === 'left' ? -window.innerWidth : window.innerWidth;
-    card.style.transition = 'transform .26s cubic-bezier(.4,0,1,1), opacity .22s ease';
-    card.style.transform = `scale(var(--card-scale)) translate(${outX}px, 0px)`;
+    const outRot = dir === 'right' ? 38 : -38;
+    const outX = dir === 'right' ? window.innerWidth * 0.55 : -window.innerWidth * 0.55;
+    card.style.transition = 'transform .28s cubic-bezier(.4,0,1,1), opacity .24s ease';
+    card.style.transform = `scale(var(--card-scale)) translate(${outX}px, 16px) rotate(${outRot}deg)`;
     card.style.opacity = '0';
-    setTimeout(() => { resetUnderlay(); cb(); animateCardSlide(dir === 'left' ? 'fromRight' : 'fromLeft'); }, 240);
+    setTimeout(() => { resetUnderlay(); cb(); animateCardDepth('pop'); }, 250);
   }
 
   function tkLoadNext(autoPlay = true) {
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(); return; }
     tkPos = (tkPos + 1) % active.length; tkCurRound = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none';
     $('scoreCard').classList.remove('show');
-    renderTiktokCard(); animateCardSlide('next');
+    renderTiktokCard(); animateCardDepth('next');
     if (autoPlay) tkStartPlayCurrent();
   }
   function tkLoadPrev() {
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) return;
     tkPos = (tkPos - 1 + active.length) % active.length; tkCurRound = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none';
     $('scoreCard').classList.remove('show');
-    renderTiktokCard(); animateCardSlide('prev');
+    renderTiktokCard(); animateCardDepth('prev');
     tkStartPlayCurrent();
   }
 
@@ -1294,12 +1303,10 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
-  // === V16.0 手机端全套手势 ===
-  // 1. 上滑下一句  2. 下滑上一句
-  // 3. 点住不动 1.5 倍速（松开恢复）
-  // 4. 点住不动并向下滑动 → 弹出选择倍速面板
-  // 5. 左右滑动揭开底层纯图标（归档 / 删除，无文字提示）
-  // 6. 双击屏幕标记已掌握
+  // === V16.1 手机端全套手势 ===
+  // 左右滑动：扇子式弧形旋转（支点在底部中央）+ 底层绿色/红色渐变揭开纯图标
+  // 上下滑动：景深缩放阻尼过渡
+  // 点住不动：1.5x 倍速 | 点住不动向下滑：弹出倍速选择面板 | 双击：已掌握
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard');
@@ -1333,30 +1340,31 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
         if (!longActive) clearTimeout(longT);
       }
       if (!moved) return;
-
-      // 如果正在长按 1.5x 状态且向下滑，准备弹出倍速面板（卡片不跟着滑走）
       if (longActive && dy > 20) return;
 
       if (Math.abs(dx) >= Math.abs(dy)) {
-        // 抽屉揭开式：底层图标随滑动距离逐步显露放大（纯图标无文字）
-        card.style.transform = `translate(${dx}px, 0px)`;
+        // 扇子式弧形旋转：dx 越大旋转角度越大，底层绿色/红色渐变与图标逐步揭开
+        const deg = Math.max(-28, Math.min(28, dx * 0.12));
+        const shiftX = dx * 0.32;
+        card.style.transform = `translateX(${shiftX}px) rotate(${deg}deg)`;
         card.style.opacity = '1';
         const progress = Math.min(1, Math.abs(dx) / 110);
         ul.style.opacity = String(progress > 0.04 ? 1 : 0);
         if (dx > 0) {
           ai.style.opacity = String(Math.min(1, progress * 1.15));
-          ai.style.transform = `scale(${0.65 + progress * 0.55})`;
+          ai.style.transform = `scale(${0.6 + progress * 0.65})`;
           di.style.opacity = '0';
         } else {
           di.style.opacity = String(Math.min(1, progress * 1.15));
-          di.style.transform = `scale(${0.65 + progress * 0.55})`;
+          di.style.transform = `scale(${0.6 + progress * 0.65})`;
           ai.style.opacity = '0';
         }
       } else {
-        // 上下滑动跟手阻尼
+        // 上下滑动：景深轻微缩放 + 渐隐跟手
         resetUnderlay();
-        card.style.transform = `translate(0px, ${dy * 0.55}px)`;
-        card.style.opacity = String(Math.max(0.55, 1 - Math.abs(dy) / 360));
+        const scale = Math.max(0.92, 1 - Math.abs(dy) / 1200);
+        card.style.transform = `scale(${scale}) translateY(${dy * 0.42}px)`;
+        card.style.opacity = String(Math.max(0.5, 1 - Math.abs(dy) / 360));
       }
     }, { passive: true });
 
@@ -1366,43 +1374,36 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       const t = e.changedTouches[0];
       const dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
 
-      // 点住不松手向下滑 → 弹出倍速选择面板
       if (longActive) {
         longActive = false;
-        card.style.transform = 'translate(0,0)'; card.style.opacity = '1';
+        card.style.transform = 'scale(1) translate(0,0) rotate(0deg)'; card.style.opacity = '1';
         resetUnderlay();
-        if (dy > 42) {
-          speechRate = RATE_STEPS[savedRateIdx] || 1.0;
-          syncControlLabels();
-          openRateSheet();
-        } else {
-          speechRate = RATE_STEPS[savedRateIdx] || 1.0;
-          syncControlLabels();
-        }
+        speechRate = RATE_STEPS[savedRateIdx] || 1.0;
+        syncControlLabels();
+        if (dy > 42) openRateSheet();
         return;
       }
 
-      // 双击屏幕 → 标记已掌握
       if (!moved) {
         resetUnderlay();
         const now = Date.now();
         if (now - lastTapTs < 280) { lastTapTs = 0; if (cur) tkMarkMaster(true); return; }
         lastTapTs = now;
-        card.style.transform = 'translate(0,0)'; card.style.opacity = '1';
+        card.style.transform = 'scale(1) translate(0,0) rotate(0deg)'; card.style.opacity = '1';
         return;
       }
 
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) {
-        if (dx > 0) animateDrawerOutAndRun('right', () => archiveItem(cur.key, true));
-        else animateDrawerOutAndRun('left', () => hardDeleteItem(cur.key, true));
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 78 && cur) {
+        if (dx > 0) animateFanOutAndRun('right', () => archiveItem(cur.key, true));
+        else animateFanOutAndRun('left', () => hardDeleteItem(cur.key, true));
       } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 54) {
         resetUnderlay();
-        if (dy < 0) tkLoadNext(true);   // 上滑 → 下一句
-        else tkLoadPrev();              // 下滑 → 上一句
+        if (dy < 0) tkLoadNext(true);
+        else tkLoadPrev();
       } else {
         resetUnderlay();
-        card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
-        card.style.transform = 'translate(0,0)'; card.style.opacity = '1';
+        card.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1), opacity .22s ease';
+        card.style.transform = 'scale(1) translate(0,0) rotate(0deg)'; card.style.opacity = '1';
       }
     }, { passive: true });
   })();
@@ -1498,13 +1499,13 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档');
     stats[key].archived = !stats[key].archived; if (stats[key].archived) stats[key].mastered = true; stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    if (pref.viewMode === 'tiktok') { showToast('📦 已归档'); $('scoreCard').classList.remove('show'); renderTiktokCard(); if (!skipAnim) animateCardSlide('next'); tkStartPlayCurrent(); }
+    if (pref.viewMode === 'tiktok') { showToast('📦 已归档'); $('scoreCard').classList.remove('show'); renderTiktokCard(); if (!skipAnim) animateCardDepth('next'); tkStartPlayCurrent(); }
   }
   function hardDeleteItem(key, skipAnim) {
     if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除');
     delete stats[key]; deletedMap[key] = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
-    if (pref.viewMode === 'tiktok') { showToast('🗑 已彻底删除'); $('scoreCard').classList.remove('show'); renderTiktokCard(); if (!skipAnim) animateCardSlide('next'); tkStartPlayCurrent(); }
+    if (pref.viewMode === 'tiktok') { showToast('🗑 已彻底删除'); $('scoreCard').classList.remove('show'); renderTiktokCard(); if (!skipAnim) animateCardDepth('next'); tkStartPlayCurrent(); }
   }
 
   function render(preserveScroll) {

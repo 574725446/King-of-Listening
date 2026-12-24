@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V17.8">
+<meta name="apple-mobile-web-app-title" content="听力为王 V17.9">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
-<title>听力为王 V17.8</title>
+<title>听力为王 V17.9</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -147,7 +147,6 @@ body.dark .tk-best-btn.has-best{color:#fbbf24}
 
 .tk-stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;overflow:hidden;touch-action:none;transition:background .25s ease}
 
-/* V17.8: 纯透明镂空呼吸边框（绝不遮挡中间句子） */
 .tk-stage::before{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:26;opacity:0;
   background:none;
@@ -343,7 +342,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.8</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.9</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -395,7 +394,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V17.8</span>
+      <span class="ver-pill" id="verBtnTk">V17.9</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
@@ -415,7 +414,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.8</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.9</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -561,12 +560,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V17.8 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V17.9 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
     <div class="top-ten-box">
-      <div class="top-ten-title">🌟 V17.8 App 端十大最大特点</div>
+      <div class="top-ten-title">🌟 V17.9 App 端十大最大特点</div>
       <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -618,20 +617,48 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   </div>
 </div>
 
+<!-- V17.9 手机端专属：独立前置白屏错误兜底（主脚本语法/运行时异常也能接管） -->
+<script>
+(() => {
+  const isMob = window.matchMedia && window.matchMedia('(max-width:860px), (hover:none) and (pointer:coarse)').matches;
+  if (!isMob) return;
+  const showFatal = (msg) => {
+    if (document.getElementById('fatalBox')) return;
+    const d = document.createElement('div');
+    d.id = 'fatalBox';
+    d.style.cssText = 'position:fixed;inset:16px;z-index:99999;background:#0f172a;color:#f8fafc;padding:18px;border-radius:14px;font:13px/1.55 ui-monospace,Menlo,sans-serif;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.45)';
+    d.innerHTML = `<div style="font-size:15px;font-weight:900;margin-bottom:8px;color:#fb7185">⚠️ 页面加载异常（V17.9 兜底保护）</div><div style="word-break:break-all;opacity:.9">${String(msg || '未知错误')}</div><div style="display:flex;gap:10px;margin-top:14px"><button id="fatalReloadBtn" style="padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700">清缓存并重载</button><button id="fatalCloseBtn" style="padding:8px 14px;border:1px solid #475569;border-radius:8px;background:transparent;color:#cbd5e1;font-weight:700">关闭</button></div>`;
+    (document.body || document.documentElement).appendChild(d);
+    d.querySelector('#fatalReloadBtn').onclick = async () => {
+      try {
+        if ('caches' in window) {
+          const ks = await caches.keys();
+          await Promise.all(ks.map(k => caches.delete(k)));
+        }
+      } catch {}
+      location.replace(location.pathname + '?_r=' + Date.now());
+    };
+    d.querySelector('#fatalCloseBtn').onclick = () => d.remove();
+  };
+  window.addEventListener('error', e => showFatal(e.message || e.filename || '脚本执行异常'));
+  window.addEventListener('unhandledrejection', e => showFatal(e.reason?.message || e.reason || '异步加载异常'));
+})();
+</script>
+
 <script>
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V17.8';
+  const APP_VERSION = 'V17.9';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
 
-  const TOP_TEN_V178 = [
+  const TOP_TEN_V179 = [
+    '修复 V17.8 语法报错导致的白屏，内置手机端前置白屏错误兜底',
     '录音呼吸边框纯透明镂空，彻底不再遮挡句子',
     '点击「🏆 听最高」直接播放，不触发录音边框动画',
     '松手即停 + recReleased 锁 + 窗口兜底，杜绝松手后仍录音',
-    '版本回退带清缓存刷新并提示真实版本切换要求',
     '功能介绍弹窗移至黑白模式旁，不占用刷句主屏',
     '顶部提示胶囊暗色克制、停留延长至 4.2s',
     '切句统一断流：划到下一句/上一句立刻停止所有原音与回放',
@@ -642,12 +669,15 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V17.8', date: '2026-12-25', url: './index.html?v=17.8',
+      ver: 'V17.9', date: '2026-12-25', url: './index.html?v=17.9',
       changes: [
-        '修复录音呼吸边框遮挡句子（改为纯透明镂空）',
-        '「🏆 听最高」播放不再显示录音边框动画',
-        '强化松手即停兜底；优化版本回退跳转与清缓存提示'
+        '修复 V17.8 可选链赋值语法错误导致的白屏',
+        '手机端新增独立前置白屏错误兜底与「清缓存并重载」按钮'
       ]
+    },
+    {
+      ver: 'V17.8', date: '2026-12-25', url: './?rollback=V17.8',
+      changes: ['纯透明镂空录音边框；听最高无边框动画；强化松手即停兜底']
     },
     {
       ver: 'V17.7', date: '2026-12-25', url: './?rollback=V17.7',
@@ -660,10 +690,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     {
       ver: 'V17.5', date: '2026-12-24', url: './?rollback=V17.5',
       changes: ['自动更新弹窗；双向浏览栈；回放计入总朗读；>95 分减 2 遍']
-    },
-    {
-      ver: 'V17.4', date: '2026-12-24', url: './?rollback=V17.4',
-      changes: ['真实浏览历史栈；秒级最高分比较；恢复长按左上取消/右上转文字']
     }
   ];
 
@@ -893,7 +919,13 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     recReleased = true;
     clearTimeout(stopDelayTimer); clearTimeout(recMaxTimer);
     recSessionId++; recArming = false; isRecording = false; recKey = '';
-    try { recProc?.onaudioprocess = null; recProc?.disconnect(); recProc = null; } catch {}
+    try {
+      if (recProc) {
+        recProc.onaudioprocess = null;
+        recProc.disconnect();
+        recProc = null;
+      }
+    } catch {}
   }
 
   function cancelRecording(reasonText) {
@@ -1102,7 +1134,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   function renderVersionModalContent(statusHtml) {
     $('verCheckText').innerHTML = statusHtml;
-    $('topTenFeatures').innerHTML = TOP_TEN_V178.map(t => `<li>${t}</li>`).join('');
+    $('topTenFeatures').innerHTML = TOP_TEN_V179.map(t => `<li>${t}</li>`).join('');
     $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">当前</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 回退</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('');
     $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => {
       btn.onclick = async () => {

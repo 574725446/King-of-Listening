@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V14.4">
-<title>听力为王 V14.4</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V14.6">
+<title>听力为王 V14.6</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -74,15 +74,15 @@ body.dark .context-box{background:rgba(37,99,235,.15)}
 .context-en{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .context-zh{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* 单词行 + 悬浮「+」插词手柄 */
+/* OPT-69: 首尾默认隐藏 + 号（悬停才出现，完整保留插词功能） */
 .word-row,.tk-words{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 0}
 .tk-words{justify-content:center;padding:10px 0}
 .word-gap{display:inline-flex;align-items:center;justify-content:center;width:12px;min-height:42px;cursor:pointer;position:relative;flex-shrink:0;border-radius:6px;transition:width .14s,background .14s}
 .word-gap:hover{width:26px;background:rgba(37,99,235,.14)}
 .word-gap::after{content:'+';opacity:0;font-size:16px;font-weight:900;color:var(--accent);line-height:1;transition:opacity .12s}
 .word-gap:hover::after{opacity:1}
-.word-gap.edge{width:18px}
-.word-gap.edge::after{opacity:.35}
+.word-gap.edge{width:16px}
+.word-gap.edge::after{opacity:0}
 .word-gap.edge:hover::after{opacity:1}
 .inline-insert-input{height:30px;width:110px;padding:2px 8px;margin:4px 4px;border:2px solid var(--accent);border-radius:7px;font:700 13px/1.2 sans-serif;color:var(--text);background:var(--surface);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
 
@@ -106,7 +106,7 @@ body.dark .w-r4{color:#a78bfa}
 
 .tk-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border);z-index:10;flex-wrap:wrap}
 .tk-top-left,.tk-top-right{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.tk-pool-badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tk-pool-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;cursor:help}
 body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 
 .tk-body{flex:1;display:flex;min-height:0;position:relative;overflow:hidden}
@@ -137,10 +137,8 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .nav-hotkey-box kbd{display:inline-block;padding:0 4px;border-radius:4px;background:var(--surface);border:1px solid var(--border);font-family:ui-monospace,monospace;font-size:9.5px;color:var(--text);font-weight:700}
 
 .tk-stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;overflow:auto;touch-action:none}
-/* OPT-60: 空白区域拖拽时全局禁止误选卡片文字 */
 .tk-stage.no-select,.tk-stage.no-select *{user-select:none!important;-webkit-user-select:none!important}
 
-/* OPT-62: 同步缩放容器，确保「上一句/下一句」按钮与卡片严格左右对齐并随卡片缩放 */
 .tk-scale-wrap{display:flex;flex-direction:column;align-items:stretch;width:var(--card-w);max-width:96%;gap:16px;transform-origin:center center;transform:scale(var(--card-scale));transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform,opacity}
 .tk-scale-wrap.dragging{transition:none!important}
 
@@ -167,7 +165,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-group-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
 .tk-group-chip.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* OPT-62: 与卡片严格左右对齐（width:100% 在 tk-scale-wrap 内） */
 .tk-card-nav-row{width:100%;display:flex;align-items:stretch;justify-content:space-between;gap:14px;z-index:8;flex-shrink:0}
 .tk-big-nav-btn{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:13px 18px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);cursor:pointer;user-select:none;box-shadow:0 6px 18px rgba(15,23,42,.08);transition:border-color .15s,background .15s,transform .12s}
 .tk-big-nav-btn:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
@@ -175,8 +172,15 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-big-nav-btn.prev{text-align:left}
 .tk-big-nav-btn.next{text-align:right}
 .tk-big-nav-btn.hold-prev{border-color:var(--warn)!important;background:rgba(217,119,6,.16)!important}
-.tk-big-nav-lbl{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.tk-big-nav-lbl{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tk-big-nav-btn.next .tk-big-nav-lbl{flex-direction:row-reverse}
 .tk-big-nav-txt{font-size:15.5px;font-weight:800;color:var(--text);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* OPT-68: 「下一句」浮窗模式（自由拖拽 + 单独调整大小） */
+.pin-float-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;cursor:pointer}
+.pin-float-btn:hover{border-color:var(--accent);color:var(--accent)}
+.tk-big-nav-btn.is-floating{position:fixed!important;z-index:900!important;box-shadow:0 14px 36px rgba(0,0,0,.35)!important;border-color:var(--accent)!important;cursor:grab!important;resize:both!important;overflow:auto!important;min-width:190px!important;min-height:68px!important;transform:none!important}
+.tk-big-nav-btn.is-floating:active{cursor:grabbing!important}
 
 /* 四个角等比缩放 + 四条边调整宽高 */
 .rh{position:absolute;z-index:25;user-select:none}
@@ -213,7 +217,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   .tk-card{padding:18px 14px;border-radius:18px}
   .tk-big-nav-btn{padding:11px 13px}
   .tk-big-nav-txt{font-size:13.5px}
-  .rh,.card-side{display:none!important}
+  .rh,.card-side,.pin-float-btn{display:none!important}
 }
 
 .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;padding:8px 14px;border-radius:10px;display:none;align-items:center;gap:10px;z-index:10002;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:90vw}
@@ -248,7 +252,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击检测更新并查看全部历史优化编号">V14.4</span>
+        <span class="ver-pill" id="verBtnList" title="点击检测更新并查看全部历史优化编号">V14.6</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -294,8 +298,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V14.4</span>
-      <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
+      <span class="ver-pill" id="verBtnTk" title="点击检测更新并查看全部历史优化编号">V14.6</span>
+      <span id="tkPoolBadge" class="tk-pool-badge" title="攻坚：未掌握的重点高频强化句子；已掌握：已熟悉并降权冷却的句子">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
       <button id="tkUndoBtn" class="btn warn" disabled>↩</button>
@@ -309,7 +313,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击检测更新并查看全部历史优化编号">V14.4</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击检测更新并查看全部历史优化编号">V14.6</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" id="statBoxUnm" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -336,23 +340,21 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       <button class="nav-item" id="navSyncBtn">🔄 同步云端</button>
       <button class="nav-item" id="navThemeBtn">🌓 切换深浅</button>
       <button class="nav-item" id="navPureBtn">🧘 纯净模式 (P / 。)</button>
-      <button class="nav-item" id="navResetScaleBtn">🔍 重置卡片大小与缩放</button>
+      <button class="nav-item" id="navResetScaleBtn">🔍 重置卡片与浮窗位置</button>
       <div class="nav-spacer"></div>
       <div class="nav-hotkey-box">
         <div><kbd>空白区右键</kbd>：下一句 · <kbd>中键</kbd>：上一句</div>
-        <div><kbd>按住下一句左滑/长按0.5s</kbd>：上一句</div>
+        <div><kbd>下一句📌</kbd>：自由浮窗拖拽并调大小</div>
         <div><kbd>/</kbd>：撤销 · <kbd>。</kbd>/<kbd>.</kbd>：纯净模式</div>
         <div><kbd>→</kbd>：掌握（不跳句） · <kbd>←</kbd>/<kbd>⌫</kbd>：删</div>
       </div>
     </aside>
 
     <div id="tkStage" class="tk-stage">
-      <!-- 同步缩放包装器（OPT-62） -->
       <div id="tkScaleWrap" class="tk-scale-wrap">
         <div class="tk-web-topbar">
           <div class="tk-web-topbar-left">
-            <span id="tkWebPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
-            <span id="tkWebCountSummary" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
+            <span id="tkWebPoolBadge" class="tk-pool-badge" title="🔥 攻坚：未掌握、正在高频强化的句子；🎯 已掌握：已熟悉并降权冷却的句子">🔥 攻坚</span>
           </div>
           <div class="tk-web-topbar-right">
             <span id="tkWebReadsPill" class="stat-pill">🔊 总 0 次</span>
@@ -385,14 +387,16 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
         <div id="tkGroupBar" class="tk-group-bar"></div>
 
-        <!-- OPT-62 & OPT-63: 与卡片严格左右对齐并随缩放；下一句支持左滑或长按0.5s切到上一句 -->
-        <div class="tk-card-nav-row">
+        <div class="tk-card-nav-row" id="tkNavRow">
           <div id="tkPrevPeek" class="tk-big-nav-btn prev" title="点击切换到上一句">
-            <span class="tk-big-nav-lbl">← 上一句</span>
+            <span class="tk-big-nav-lbl"><span>← 上一句</span></span>
             <span id="tkPrevPeekTxt" class="tk-big-nav-txt"></span>
           </div>
           <div id="tkNextPeek" class="tk-big-nav-btn next" title="点击下一句 · 向左滑或长按0.5s显示上一句">
-            <span class="tk-big-nav-lbl">下一句 →（左滑/长按上句）</span>
+            <span class="tk-big-nav-lbl">
+              <span>下一句 →</span>
+              <button type="button" id="nextPinFloatBtn" class="pin-float-btn" title="切换为自由拖拽/调整大小的浮窗">📌 浮窗</button>
+            </span>
             <span id="tkNextPeekTxt" class="tk-big-nav-txt"></span>
           </div>
         </div>
@@ -404,7 +408,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide">空白区：右键下句 / 中键上句 · 按住下一句左滑或长按0.5s上句 · → 掌握（不跳句不串音）</span>
+    <span class="tk-guide">下一句支持📌浮窗拖拽调大小 · 首尾+号默认隐藏悬停显示 · 相关句（如go/went about to）自动成组</span>
   </div>
 </div>
 
@@ -420,7 +424,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V14.4 · 全部历史优化编号清单</h3>
+    <h3 class="modal-title">📜 听力为王 V14.6 · 全部历史优化编号清单</h3>
     <div id="verCheckBox" class="ver-check-box">
       <span id="verCheckText">正在检测线上最新版本...</span>
       <button id="verForceUpdateBtn" class="btn primary" style="display:none">🚀 立即更新到最新版</button>
@@ -462,35 +466,42 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V14.4';
+  const APP_VERSION = 'V14.6';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const OPT_CATALOG = [
-    { group: '一、V14.4 最新修复（仅网页端）', items: [
-      { id: 'OPT-59', ver: 'V14.4', desc: '点击「已掌握」不再自动跳到下一句，并用 activeKey 锚定当前句彻底杜绝画面与音频串音' },
-      { id: 'OPT-60', ver: 'V14.4', desc: '空白区域滑动时禁止文字选中（no-select），绝不再误选中卡片里的单词或翻译' },
-      { id: 'OPT-61', ver: 'V14.4', desc: '空白区域鼠标快捷操作：点击右键 = 下一句，点击中键 = 上一句' },
-      { id: 'OPT-62', ver: 'V14.4', desc: '「上一句 / 下一句」按钮与卡片严格左右对齐，并随卡片缩放/调宽同步变化' },
-      { id: 'OPT-63', ver: 'V14.4', desc: '「下一句」按钮新增特效：按住向左滑或长按 0.5s 切换到上一句' }
+    { group: '一、V14.6 最新升级（仅网页端）', items: [
+      { id: 'OPT-68', ver: 'V14.6', desc: '「下一句」新增 📌 浮窗按钮，支持自由拖动到任意位置、右下角单独调整大小并记忆位置' },
+      { id: 'OPT-69', ver: 'V14.6', desc: '第一个词前和最后一个词后默认隐藏 + 号（鼠标悬停依然弹出并保留插词功能）' },
+      { id: 'OPT-70', ver: 'V14.6', desc: '句子排序智能词干聚类（如 go about to 与 went about to 自动成组显示，组内按词数升序）' }
     ]},
-    { group: '二、V14.3 历史修复（仅网页端）', items: [
+    { group: '二、V14.4 ~ V14.5 历史修复', items: [
+      { id: 'OPT-64', ver: 'V14.5', desc: '手机 App 端点击版本号与网页端一样，支持自动检测更新与查看全部编号清单' },
+      { id: 'OPT-65', ver: 'V14.5', desc: '去掉顶栏重复的「未掌握/已掌握/总/已删」数字条，界面更清爽' },
+      { id: 'OPT-66', ver: 'V14.5', desc: '鼠标悬停「🔥 攻坚 / 🎯 已掌握」徽章显示详细中文解释' },
+      { id: 'OPT-67', ver: 'V14.5', desc: '彻底根治原句向右划词时误选中前面所有词汇的问题' },
+      { id: 'OPT-59', ver: 'V14.4', desc: '点击「已掌握」不自动跳句，并用 activeKey 锚定当前句杜绝串音' },
+      { id: 'OPT-60', ver: 'V14.4', desc: '空白区域滑动时禁止文字选中（no-select）' },
+      { id: 'OPT-61', ver: 'V14.4', desc: '空白区域：点击右键 = 下一句，点击中键 = 上一句' },
+      { id: 'OPT-62', ver: 'V14.4', desc: '「上一句 / 下一句」按钮与卡片严格左右对齐，并随卡片同步缩放' },
+      { id: 'OPT-63', ver: 'V14.4', desc: '「下一句」按钮支持按住向左滑或长按 0.5s 切换到上一句' }
+    ]},
+    { group: '三、V14.0 ~ V14.3 历史升级', items: [
       { id: 'OPT-57', ver: 'V14.3', desc: '彻底根治空白区域滑动松开误暂停（校验位移 >6px）' },
-      { id: 'OPT-58', ver: 'V14.3', desc: '左右箭头功能互换：→ 标记已掌握，← 彻底删除' }
-    ]},
-    { group: '三、V14.0 ~ V14.2 历史升级', items: [
+      { id: 'OPT-58', ver: 'V14.3', desc: '左右箭头功能互换：→ 标记已掌握，← 彻底删除' },
       { id: 'OPT-55', ver: 'V14.2', desc: '点击弹窗外部空白区域自动关闭' },
       { id: 'OPT-56', ver: 'V14.2', desc: '恢复卡片下方超大「上一句 / 下一句」按钮' },
       { id: 'OPT-52', ver: 'V14.1', desc: '新增快捷键：/ 实现撤销，。或 . 实现纯净模式' },
       { id: 'OPT-53', ver: 'V14.1', desc: '点击左侧统计方块弹出对应列表浮窗' },
       { id: 'OPT-54', ver: 'V14.1', desc: '左侧动作按钮改为纯图标' },
-      { id: 'OPT-47', ver: 'V14.0', desc: '左键滑动仅在卡片外空白区域有效，卡片内放心划词' },
+      { id: 'OPT-47', ver: 'V14.0', desc: '左键滑动仅在卡片外空白区域有效' },
       { id: 'OPT-48', ver: 'V14.0', desc: '中键点击某单词将该词及前置词在最前方复制两遍' },
       { id: 'OPT-49', ver: 'V14.0', desc: '划词后自动展示同组句子栏（按词数排序）' }
     ]},
     { group: '四、V10.0 ~ V13.9 基础与三端同步', items: [
       { id: 'OPT-43', ver: 'V13.9', desc: '单词前后「+」插词仅将该词重复 3 遍插入' },
-      { id: 'OPT-38', ver: 'V13.8', desc: '保留全部历次变动记录（OPT-01 ~ OPT-63）' },
+      { id: 'OPT-38', ver: 'V13.8', desc: '保留全部历次变动记录（OPT-01 ~ OPT-70）' },
       { id: 'OPT-39', ver: 'V13.8', desc: '卡片四角等比缩放 + 四边自由调宽高' },
       { id: 'OPT-40', ver: 'V13.8', desc: '所有句子全部自动后台静默缓存微软读音' },
       { id: 'OPT-42', ver: 'V13.8', desc: '统计改为「未掌握 / 已掌握 / 总句 / 已删除」' },
@@ -529,7 +540,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   let pref = Object.assign({
     viewMode: 'tiktok', tkAutoNext: false, repeatCount: 10, rateIdx: 0,
     voiceEngine: azureCfg.key ? 'azure' : 'youdao', theme: 'light', pageSize: 10,
-    cardScale: 1, cardW: 780, cardH: 240
+    cardScale: 1, cardW: 780, cardH: 240,
+    nextFloat: false, nextFloatPos: null // OPT-68
   }, loadLS(PREF_KEY, {}));
   const savePref = () => saveLS(PREF_KEY, pref);
 
@@ -550,13 +562,17 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   let isPlaying = false, activeKey = '', playSessionId = 0, playTimer = null, watchdogTimer = null;
 
   let pointerDownX = 0, pointerDownY = 0;
-  document.addEventListener('pointerdown', e => { pointerDownX = e.clientX; pointerDownY = e.clientY; }, true);
+  let isSelectingInCard = false;
+  document.addEventListener('pointerdown', e => {
+    pointerDownX = e.clientX; pointerDownY = e.clientY;
+    if (e.target?.closest?.('#tkCard')) isSelectingInCard = true;
+  }, true);
+  document.addEventListener('pointerup', () => { setTimeout(() => { isSelectingInCard = false; }, 180); }, true);
 
   const historyStack = [], azureAudioCache = new Map(), inFlightAzure = new Map(), zhPending = new Set();
   const player = new Audio(); player.preload = 'auto';
 
-  let tkCurKey = ''; // OPT-59: 用 key 严格锚定当前句，不再因排序变动跳句或串音
-  let tkCurRound = 0, tkPaused = false;
+  let tkCurKey = '', tkCurRound = 0, tkPaused = false, lastRenderedCtxEn = '';
   let isPureMode = false, wheelLock = false;
 
   const $ = id => document.getElementById(id);
@@ -581,11 +597,87 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     const raw = String(item?.text || '').replace(/\s*\(\d+\)\s*$/, '').trim().split(/\s+/).filter(Boolean);
     return item?.prefixDup ? raw : extractSingleSentenceTokens(raw);
   };
-  const shortPeek = item => {
-    if (!item) return '';
-    const s = getSpokenSingle(item);
-    return s.length > 48 ? s.slice(0, 48) + '…' : s;
+  const shortPeek = item => { if (!item) return ''; const s = getSpokenSingle(item); return s.length > 48 ? s.slice(0, 48) + '…' : s; };
+
+  // === OPT-70: 词干归一 + 高度相关句自动聚类（如 go about to 与 went about to） ===
+  const IRREGULAR_STEM = {
+    went:'go', gone:'go', going:'go', goes:'go',
+    am:'be', is:'be', are:'be', was:'be', were:'be', been:'be', being:'be',
+    did:'do', done:'do', does:'do', doing:'do',
+    had:'have', has:'have', having:'have',
+    got:'get', gotten:'get', getting:'get', gets:'get',
+    saw:'see', seen:'see', sees:'see', seeing:'see',
+    made:'make', makes:'make', making:'make',
+    took:'take', taken:'take', takes:'take', taking:'take',
+    came:'come', comes:'come', coming:'come',
+    said:'say', says:'say', saying:'say',
+    told:'tell', tells:'tell', telling:'tell',
+    knew:'know', known:'know', knows:'know',
+    thought:'think', thinks:'think', thinking:'think',
+    found:'find', finds:'find', gave:'give', given:'give',
+    left:'leave', felt:'feel', kept:'keep', meant:'mean',
+    heard:'hear', put:'put', ran:'run', brought:'bring'
   };
+  function stemWord(w) {
+    const c = String(w || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (!c) return '';
+    if (IRREGULAR_STEM[c]) return IRREGULAR_STEM[c];
+    if (c.length > 5 && c.endsWith('ing')) return c.slice(0, -3);
+    if (c.length > 4 && c.endsWith('ed')) return c.slice(0, -2);
+    if (c.length > 4 && c.endsWith('es')) return c.slice(0, -2);
+    if (c.length > 3 && c.endsWith('s') && !c.endsWith('ss')) return c.slice(0, -1);
+    return c;
+  }
+  function getStemSet(item) {
+    const words = getSpokenSingle(item).toLowerCase().match(/[a-z']+/g) || [];
+    return new Set(words.map(stemWord).filter(Boolean));
+  }
+  function computeStemSimilarity(setA, setB) {
+    if (!setA.size || !setB.size) return 0;
+    let inter = 0;
+    setA.forEach(x => { if (setB.has(x)) inter++; });
+    return inter / Math.min(setA.size, setB.size);
+  }
+
+  function getSortedAll() {
+    const raw = Object.entries(stats).filter(([k, it]) => it && it.text && !deletedMap[k]).map(([key, it]) => ({ key, ...it }));
+    const active = raw.filter(x => !x.archived);
+    const archived = raw.filter(x => x.archived);
+
+    // 按手动 groupId 或高相似度（词干重合度 >= 0.66，如 go about to / went about to）自动聚类
+    const stems = new Map(active.map(it => [it.key, getStemSet(it)]));
+    const clusters = [];
+    const visited = new Set();
+
+    active.sort((a, b) => (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0) || (Number(b.addedAt || b.last) || 0) - (Number(a.addedAt || a.last) || 0));
+
+    for (const item of active) {
+      if (visited.has(item.key)) continue;
+      visited.add(item.key);
+      const group = [item];
+      const sA = stems.get(item.key);
+      for (const other of active) {
+        if (visited.has(other.key) || other.mastered !== item.mastered) continue;
+        const sameManual = item.groupId && other.groupId && item.groupId === other.groupId;
+        const highSim = (sA.size >= 2 && stems.get(other.key).size >= 2) && computeStemSimilarity(sA, stems.get(other.key)) >= 0.66;
+        if (sameManual || highSim) {
+          visited.add(other.key);
+          group.push(other);
+        }
+      }
+      group.sort((a, b) => countWords(getSpokenSingle(a)) - countWords(getSpokenSingle(b)) || (Number(a.addedAt || 0) - Number(b.addedAt || 0)));
+      clusters.push(...group);
+    }
+    return [...clusters, ...archived];
+  }
+
+  function getVisibleList() {
+    const all = getSortedAll();
+    if (filterMode === 'archived') return all.filter(w => w.archived);
+    if (filterMode === 'unmastered') return all.filter(w => !w.archived && !w.mastered);
+    if (filterMode === 'mastered') return all.filter(w => !w.archived && w.mastered);
+    return all.filter(w => !w.archived);
+  }
 
   async function ensureZhTranslation(enText, onReady) {
     const clean = String(enText || '').replace(/\s+/g, ' ').trim();
@@ -640,7 +732,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     $('navStatMas').textContent = String(masCnt);
     $('navStatTotal').textContent = String(totalCnt);
     $('navStatDel').textContent = String(delCnt);
-    $('tkWebCountSummary').textContent = `未掌握 ${unmCnt} / 已掌握 ${masCnt} / 总 ${totalCnt} / 已删 ${delCnt}`;
     $('tkWebReadsPill').textContent = `🔊 总 ${totReads} 次`;
     $('tkWebOnlinePill').textContent = `⏱ ${onStr}`;
   }
@@ -668,12 +759,10 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     $('statListTitle').textContent = `${title}（${list.length}）`;
     const body = $('statListBody');
     body.innerHTML = '';
-    if (!list.length) {
-      body.innerHTML = '<div class="muted" style="text-align:center;padding:18px">暂无句子</div>';
-    } else {
+    if (!list.length) body.innerHTML = '<div class="muted" style="text-align:center;padding:18px">暂无句子</div>';
+    else {
       list.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'stat-popup-row';
+        const row = document.createElement('div'); row.className = 'stat-popup-row';
         row.innerHTML = `<div class="stat-popup-main"><div class="stat-popup-en">${getSpokenSingle(item)}</div><div class="stat-popup-meta">🔊 ${item.count || 0} 次 · ${item.archived ? '已归档' : (item.mastered ? '已掌握' : '未掌握')}</div></div>`;
         row.onclick = () => {
           $('statListModal').style.display = 'none';
@@ -743,36 +832,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     return { color: pref.theme === 'dark' ? '#e2e8f0' : '#0f172a', bg: 'rgba(100,116,139,.16)', border: '#475569', pct: 100 };
   }
   function getWeight(item) { return (typeof item.weight === 'number' && !Number.isNaN(item.weight)) ? item.weight : (item.mastered ? 35 : 100); }
-
-  function getSortedAll() {
-    const raw = Object.entries(stats).filter(([k, it]) => it && it.text && !deletedMap[k]).map(([key, it]) => ({ key, ...it }));
-    const groupAnchorTs = {};
-    raw.forEach(it => {
-      if (it.groupId) {
-        const ts = Number(it.addedAt || it.last) || 0;
-        if (!groupAnchorTs[it.groupId] || ts > groupAnchorTs[it.groupId]) groupAnchorTs[it.groupId] = ts;
-      }
-    });
-    return raw.sort((a, b) => {
-      const archDiff = (a.archived ? 1 : 0) - (b.archived ? 1 : 0); if (archDiff) return archDiff;
-      const masDiff = (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0); if (masDiff) return masDiff;
-      if (a.groupId && b.groupId && a.groupId === b.groupId) {
-        const wcA = countWords(getSpokenSingle(a)), wcB = countWords(getSpokenSingle(b));
-        if (wcA !== wcB) return wcA - wcB;
-        return (Number(a.addedAt || 0)) - (Number(b.addedAt || 0));
-      }
-      const tsA = a.groupId ? groupAnchorTs[a.groupId] : (Number(a.addedAt || a.last) || 0);
-      const tsB = b.groupId ? groupAnchorTs[b.groupId] : (Number(b.addedAt || b.last) || 0);
-      return tsB - tsA;
-    });
-  }
-  function getVisibleList() {
-    const all = getSortedAll();
-    if (filterMode === 'archived') return all.filter(w => w.archived);
-    if (filterMode === 'unmastered') return all.filter(w => !w.archived && !w.mastered);
-    if (filterMode === 'mastered') return all.filter(w => !w.archived && w.mastered);
-    return all.filter(w => !w.archived);
-  }
 
   let pushTimer = null;
   function pushSupabase(immediate) {
@@ -860,7 +919,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     if (!historyStack.length) return;
     stopPlay(true); const prev = historyStack.pop(); stats = prev.stats; deletedMap = prev.del;
     saveAllLocal(); pushSupabase(true); updateUndoBtns(); render(true);
-    if (pref.viewMode === 'tiktok') renderTiktokCard();
+    if (pref.viewMode === 'tiktok') renderTiktokCard(true);
     showToast(`已撤销「${prev.label}」`);
   }
 
@@ -869,31 +928,25 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
   function duplicatePrefixUpToWord(key, wordIdx) {
     if (!stats[key]) return;
-    const toks = getDisplayTokens(stats[key]).slice();
-    if (!toks.length) return;
+    const toks = getDisplayTokens(stats[key]).slice(); if (!toks.length) return;
     const idx = (typeof wordIdx === 'number' && wordIdx >= 0 && wordIdx < toks.length) ? wordIdx : toks.length - 1;
     const prefix = toks.slice(0, idx + 1);
     pushHistory(`前置复制「${prefix.join(' ')}」×2`);
     stats[key].text = [...prefix, ...prefix, ...toks].join(' ');
-    stats[key].prefixDup = true;
-    stats[key].last = Date.now();
+    stats[key].prefixDup = true; stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true);
-    if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true);
+    if (pref.viewMode === 'tiktok') renderTiktokCard(true); else render(true);
     showToast(`✨ 已在最前方复制两遍：${prefix.join(' ')}`);
   }
 
   function insertWordAt(key, index, word) {
-    const clean = String(word || '').trim();
-    if (!clean || !stats[key]) return;
+    const clean = String(word || '').trim(); if (!clean || !stats[key]) return;
     pushHistory(`插入词「${clean}」×3`);
     const toks = getDisplayTokens(stats[key]).slice();
-    const pos = Math.max(0, Math.min(index, toks.length));
-    toks.splice(pos, 0, clean, clean, clean);
-    stats[key].text = toks.join(' ');
-    stats[key].prefixDup = true;
-    stats[key].last = Date.now();
+    toks.splice(Math.max(0, Math.min(index, toks.length)), 0, clean, clean, clean);
+    stats[key].text = toks.join(' '); stats[key].prefixDup = true; stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true);
-    if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true);
+    if (pref.viewMode === 'tiktok') renderTiktokCard(true); else render(true);
     showToast(`➕ 已插入「${clean} ${clean} ${clean}」`);
   }
 
@@ -907,7 +960,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       gap.replaceWith(input); input.focus();
       const finish = commit => {
         if (commit && input.value.trim()) insertWordAt(key, idx, input.value.trim());
-        else { if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true); }
+        else { if (pref.viewMode === 'tiktok') renderTiktokCard(true); else render(true); }
       };
       input.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } };
       input.onblur = () => finish(true);
@@ -969,11 +1022,37 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     const ov = $('tkOverlay'), wrap = $('listModeWrap');
     if (mode === 'tiktok') {
       stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_MOBILE);
-      renderTiktokCard(); if (autoPlay) tkStartPlayCurrent();
+      applyNextFloatState();
+      renderTiktokCard(true); if (autoPlay) tkStartPlayCurrent();
     } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); }
   }
 
-  // OPT-59: 永远以 tkCurKey 锚定当前句，不会因为标记掌握后排序变化而跳句或串音
+  // === OPT-68: 「下一句」浮窗模式切换、自由拖拽、大小持久化 ===
+  function applyNextFloatState() {
+    const nextBtn = $('tkNextPeek'), pinBtn = $('nextPinFloatBtn');
+    if (IS_MOBILE) return;
+    if (pref.nextFloat) {
+      document.body.appendChild(nextBtn);
+      nextBtn.classList.add('is-floating');
+      pinBtn.textContent = '📍 固定';
+      const p = pref.nextFloatPos || { left: window.innerWidth - 310, top: window.innerHeight - 130, width: 260, height: 84 };
+      nextBtn.style.left = `${Math.max(8, Math.min(window.innerWidth - 120, p.left))}px`;
+      nextBtn.style.top = `${Math.max(8, Math.min(window.innerHeight - 60, p.top))}px`;
+      nextBtn.style.width = `${Math.max(190, p.width)}px`;
+      nextBtn.style.height = `${Math.max(68, p.height)}px`;
+    } else {
+      $('tkNavRow').appendChild(nextBtn);
+      nextBtn.classList.remove('is-floating');
+      pinBtn.textContent = '📌 浮窗';
+      nextBtn.style.left = ''; nextBtn.style.top = ''; nextBtn.style.width = ''; nextBtn.style.height = '';
+    }
+  }
+  $('nextPinFloatBtn').onclick = e => {
+    e.stopPropagation();
+    pref.nextFloat = !pref.nextFloat;
+    savePref(); applyNextFloatState();
+  };
+
   function getCurrentTkItem() {
     const active = getSortedAll().filter(x => !x.archived);
     if (!active.length) return null;
@@ -992,16 +1071,16 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     wrap.style.opacity = '0.28';
     void wrap.offsetHeight;
     wrap.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .24s ease';
-    wrap.style.transform = 'scale(var(--card-scale)) translateY(0px)';
+    wrap.style.transform = `scale(var(--card-scale)) translateY(0px)`;
     wrap.style.opacity = '1';
   }
 
   function tkLoadNext(autoPlay = true) {
-    const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(); return; }
+    const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(true); return; }
     const idx = Math.max(0, active.findIndex(x => x.key === tkCurKey));
     tkCurKey = active[(idx + 1) % active.length].key;
     tkCurRound = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none';
-    renderTiktokCard(); animateCardSlide('next');
+    renderTiktokCard(true); animateCardSlide('next');
     if (autoPlay) tkStartPlayCurrent();
   }
   function tkLoadPrev() {
@@ -1009,59 +1088,69 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     const idx = Math.max(0, active.findIndex(x => x.key === tkCurKey));
     tkCurKey = active[(idx - 1 + active.length) % active.length].key;
     tkCurRound = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none';
-    renderTiktokCard(); animateCardSlide('prev');
+    renderTiktokCard(true); animateCardSlide('prev');
     tkStartPlayCurrent();
   }
 
-  function renderTiktokCard() {
+  function renderTiktokCard(force = false) {
     const active = getSortedAll().filter(x => !x.archived);
     const wObj = getCurrentTkItem();
     if (!wObj) {
       $('tkCtxEn').textContent = '暂无在读句子'; $('tkCtxZh').textContent = ''; $('tkWords').innerHTML = '';
       $('tkPrevPeekTxt').textContent = '暂无'; $('tkNextPeekTxt').textContent = '暂无';
       $('tkGroupBar').classList.remove('show');
+      lastRenderedCtxEn = '';
       return;
     }
+
+    const cnt = Number(wObj.count || 0), heat = getHeat(cnt);
+    $('tkHeatDot').style.left = `${heat.pct}%`;
+    $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
+    $('tkCountPill').textContent = `🔊 ${cnt} / 500`;
+    $('tkCountPill').style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
+    $('tkRoundPill').textContent = tkPaused ? '⏸ 已暂停' : `第 ${Math.max(1, tkCurRound)} 遍`;
+
+    const poolText = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚';
+    const poolTip = wObj.mastered ? '已掌握：已熟悉，降权冷却，偶尔抽查巩固' : '攻坚：未掌握，重点高频强化练习';
+    $('tkPoolBadge').textContent = poolText; $('tkPoolBadge').title = poolTip;
+    $('tkWebPoolBadge').textContent = poolText; $('tkWebPoolBadge').title = poolTip;
+    $('railMasterBtn').classList.toggle('active', Boolean(wObj.mastered));
+
+    if (!force && isSelectingInCard) return;
+
     const idx = Math.max(0, active.findIndex(x => x.key === wObj.key));
     const prevIt = active.length > 1 ? active[(idx - 1 + active.length) % active.length] : null;
     const nextIt = active.length > 1 ? active[(idx + 1) % active.length] : null;
     $('tkPrevPeekTxt').textContent = prevIt ? shortPeek(prevIt) : '暂无';
     $('tkNextPeekTxt').textContent = nextIt ? shortPeek(nextIt) : '暂无';
 
+    // 展示自动聚类的同组相关句子（含词干相似，如 go about to / went about to）
+    const curStem = getStemSet(wObj);
+    const members = active.filter(x => {
+      if (x.key === wObj.key) return true;
+      if (wObj.groupId && x.groupId === wObj.groupId) return true;
+      return curStem.size >= 2 && computeStemSimilarity(curStem, getStemSet(x)) >= 0.66;
+    });
     const gBar = $('tkGroupBar');
-    if (wObj.groupId) {
-      const members = active.filter(x => x.groupId === wObj.groupId);
-      if (members.length > 1) {
-        gBar.classList.add('show');
-        gBar.innerHTML = `<span style="font-weight:800;color:var(--accent)">🧩 同组（按词数）：</span>`;
-        members.forEach(m => {
-          const chip = document.createElement('span');
-          chip.className = 'tk-group-chip' + (m.key === wObj.key ? ' cur' : '');
-          chip.textContent = getSpokenSingle(m);
-          chip.onclick = e => {
-            e.stopPropagation();
-            tkCurKey = m.key; tkCurRound = 0; renderTiktokCard(); tkStartPlayCurrent();
-          };
-          gBar.appendChild(chip);
-        });
-      } else gBar.classList.remove('show');
+    if (members.length > 1) {
+      gBar.classList.add('show');
+      gBar.innerHTML = `<span style="font-weight:800;color:var(--accent)">🧩 相关句（按词数）：</span>`;
+      members.forEach(m => {
+        const chip = document.createElement('span');
+        chip.className = 'tk-group-chip' + (m.key === wObj.key ? ' cur' : '');
+        chip.textContent = getSpokenSingle(m);
+        chip.onclick = e => { e.stopPropagation(); tkCurKey = m.key; tkCurRound = 0; renderTiktokCard(true); tkStartPlayCurrent(); };
+        gBar.appendChild(chip);
+      });
     } else gBar.classList.remove('show');
 
-    const cnt = Number(wObj.count || 0), heat = getHeat(cnt);
-    $('tkHeatDot').style.left = `${heat.pct}%`;
-    $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
-    $('tkPoolBadge').textContent = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚';
-    $('tkWebPoolBadge').textContent = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚';
-    $('tkCountPill').textContent = `🔊 ${cnt} / 500`;
-    $('tkCountPill').style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
-    $('tkRoundPill').textContent = tkPaused ? '⏸ 已暂停' : `第 ${Math.max(1, tkCurRound)} 遍`;
-
     const ctxEn = (wObj.contexts && wObj.contexts[0]) || wObj.originalText || getSpokenSingle(wObj);
-    $('tkCtxEn').textContent = ctxEn;
-    $('tkCtxZh').textContent = zhCache[normalize(ctxEn)] || '翻译中...';
-    ensureZhTranslation(ctxEn, zh => { if ($('tkCtxEn').textContent === ctxEn) $('tkCtxZh').textContent = zh; });
-
-    $('railMasterBtn').classList.toggle('active', Boolean(wObj.mastered));
+    if (lastRenderedCtxEn !== ctxEn) {
+      lastRenderedCtxEn = ctxEn;
+      $('tkCtxEn').textContent = ctxEn;
+      $('tkCtxZh').textContent = zhCache[normalize(ctxEn)] || '翻译中...';
+      ensureZhTranslation(ctxEn, zh => { if (lastRenderedCtxEn === ctxEn) $('tkCtxZh').textContent = zh; });
+    }
 
     const toks = getDisplayTokens(wObj);
     const cols = analyzeWordColumns(toks);
@@ -1081,53 +1170,77 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
   $('tkPrevPeek').onclick = e => { e.stopPropagation(); tkLoadPrev(); };
 
-  // === OPT-63: 「下一句」按钮支持按住向左滑动 或 长按 0.5s 切换到上一句 ===
+  // 「下一句」按钮：浮窗模式下支持自由拖动和单独调整大小；固定模式下支持左滑/长按0.5s显示上一句
   (() => {
     const nextBtn = $('tkNextPeek');
-    let down = false, sx = 0, handled = false, holdTimer = null;
+    let down = false, draggingFloat = false, sx = 0, sy = 0, startL = 0, startT = 0, handled = false, holdTimer = null;
+
     nextBtn.addEventListener('mousedown', e => {
-      if (e.button !== 0) return;
-      down = true; sx = e.clientX; handled = false;
-      clearTimeout(holdTimer);
+      if (e.button !== 0 || e.target?.closest?.('#nextPinFloatBtn')) return;
+      if (pref.nextFloat) {
+        const rect = nextBtn.getBoundingClientRect();
+        // 右下角 18px 区域留给浏览器原生 resize 调整大小
+        if (e.clientX > rect.right - 18 && e.clientY > rect.bottom - 18) return;
+        draggingFloat = true; sx = e.clientX; sy = e.clientY; startL = rect.left; startT = rect.top; handled = false;
+        return;
+      }
+      down = true; sx = e.clientX; handled = false; clearTimeout(holdTimer);
       holdTimer = setTimeout(() => {
         if (down && !handled) {
-          handled = true;
-          nextBtn.classList.add('hold-prev');
-          tkLoadPrev();
+          handled = true; nextBtn.classList.add('hold-prev'); tkLoadPrev();
           setTimeout(() => nextBtn.classList.remove('hold-prev'), 280);
         }
       }, 500);
     });
     document.addEventListener('mousemove', e => {
+      if (draggingFloat) {
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) handled = true;
+        if (handled) {
+          nextBtn.style.left = `${Math.max(0, startL + dx)}px`;
+          nextBtn.style.top = `${Math.max(0, startT + dy)}px`;
+        }
+        return;
+      }
       if (!down || handled) return;
       if (e.clientX - sx < -35) {
-        handled = true; clearTimeout(holdTimer);
-        nextBtn.classList.add('hold-prev');
-        tkLoadPrev();
+        handled = true; clearTimeout(holdTimer); nextBtn.classList.add('hold-prev'); tkLoadPrev();
         setTimeout(() => nextBtn.classList.remove('hold-prev'), 280);
       }
     });
     document.addEventListener('mouseup', () => {
-      if (!down) return;
-      down = false; clearTimeout(holdTimer);
+      if (draggingFloat) {
+        draggingFloat = false;
+        const rect = nextBtn.getBoundingClientRect();
+        pref.nextFloatPos = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+        savePref();
+      }
+      if (down) { down = false; clearTimeout(holdTimer); }
     });
     nextBtn.addEventListener('click', e => {
+      if (e.target?.closest?.('#nextPinFloatBtn')) return;
       e.stopPropagation();
       if (handled) { handled = false; return; }
       tkLoadNext(true);
     });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (pref.nextFloat) {
+          const rect = nextBtn.getBoundingClientRect();
+          pref.nextFloatPos = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+          savePref();
+        }
+      }).observe(nextBtn);
+    }
   })();
 
-  // 四个角等比缩放 + 四条边调整宽高
   (() => {
     const card = $('tkCard');
     let mode = null, sx = 0, sy = 0, ss = 1, sw = 780, sh = 240;
     card.querySelectorAll('.rh').forEach(el => {
       el.addEventListener('mousedown', e => {
-        if (IS_MOBILE) return;
-        e.preventDefault(); e.stopPropagation();
-        mode = el.dataset.rh; sx = e.clientX; sy = e.clientY;
-        ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240;
+        if (IS_MOBILE) return; e.preventDefault(); e.stopPropagation();
+        mode = el.dataset.rh; sx = e.clientX; sy = e.clientY; ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240;
       });
     });
     document.addEventListener('mousemove', e => {
@@ -1146,7 +1259,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
-  // 页面内划词自动成组并按词数升序展示
   document.addEventListener('mouseup', e => {
     if (IS_MOBILE || e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-big-nav-btn')) return;
     const anchorKey = pref.viewMode === 'tiktok' ? (getCurrentTkItem()?.key || '') : (e.target?.closest?.('.item-card')?.dataset?.key || '');
@@ -1161,32 +1273,28 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: stats[key]?.addedAt || now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [pure] };
       delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure);
       if (pref.viewMode === 'list') render(true);
-      else { tkCurKey = key; renderTiktokCard(); tkStartPlayCurrent(); }
+      else { tkCurKey = key; renderTiktokCard(true); tkStartPlayCurrent(); }
       cacheAllAzureAudio();
       showToast(`✨ 已划词成组：${pure}`);
     }, 60);
   });
 
-  // === OPT-60 & OPT-61: 空白区域滑动禁止误选文字 + 右键下一句 / 中键上一句 ===
   (() => {
     const stage = $('tkStage'), wrap = $('tkScaleWrap');
     let down = false, sx = 0, sy = 0, moved = false;
     stage.addEventListener('contextmenu', e => {
       if (e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar')) return;
-      e.preventDefault();
-      tkLoadNext(true);
+      e.preventDefault(); tkLoadNext(true);
     });
     stage.addEventListener('auxclick', e => {
       if (e.button !== 1 || e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar')) return;
-      e.preventDefault();
-      tkLoadPrev();
+      e.preventDefault(); tkLoadPrev();
     });
     stage.addEventListener('mousedown', e => {
       if (IS_MOBILE) return;
       if (e.button === 1 && !e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar')) { e.preventDefault(); return; }
       if (e.button !== 0 || e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar')) return;
-      e.preventDefault(); // OPT-60: 阻止拖拽时选中卡片内任何文字
-      down = true; sx = e.clientX; sy = e.clientY; moved = false;
+      e.preventDefault(); down = true; sx = e.clientX; sy = e.clientY; moved = false;
       stage.classList.add('no-select');
     });
     stage.addEventListener('mousemove', e => {
@@ -1201,8 +1309,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     });
     document.addEventListener('mouseup', e => {
       if (!down) return; down = false;
-      stage.classList.remove('no-select');
-      wrap.classList.remove('dragging');
+      stage.classList.remove('no-select'); wrap.classList.remove('dragging');
       const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem();
       if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) {
         if (dy < 0) tkLoadNext(true); else tkLoadPrev();
@@ -1223,7 +1330,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     function loopStep() {
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
       const nowItem = stats[cur.key]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; }
-      tkCurRound++; renderTiktokCard();
+      tkCurRound++; renderTiktokCard(false);
       speakOnce(getSpokenSingle({ key: cur.key, ...nowItem }), sid, ok => {
         if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
         if (ok && stats[cur.key] && Number(stats[cur.key].count || 0) < MAX_READ_COUNT) {
@@ -1240,9 +1347,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     }
     loopStep();
   }
-  function tkTogglePause() { if (!tkPaused) { tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); } else tkStartPlayCurrent(); }
+  function tkTogglePause() { if (!tkPaused) { tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(false); } else tkStartPlayCurrent(); }
 
-  // OPT-59: 标记已掌握时保持停留在当前句，绝不跳句或串音
   function tkMarkMaster(withPop) {
     const cur = getCurrentTkItem(); if (!cur || !stats[cur.key]) return;
     pushHistory('标记已掌握');
@@ -1250,11 +1356,11 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     it.mastered = !it.mastered;
     it.weight = it.mastered ? Math.max(12, Math.round(getWeight(it) * 0.35)) : 120;
     it.last = Date.now();
-    tkCurKey = cur.key; // 严格锁定当前句
+    tkCurKey = cur.key;
     saveAllLocal(); pushSupabase(true);
     if (withPop && it.mastered) { const pop = $('tkHeartPop'); pop.classList.add('show'); setTimeout(() => pop.classList.remove('show'), 460); }
     showToast(it.mastered ? '❤️ 已标记掌握（留在当前句）' : '已取消掌握');
-    renderTiktokCard();
+    renderTiktokCard(true);
   }
   function archiveItem(key) {
     if (!stats[key]) return; stopPlay(true); pushHistory('归档');
@@ -1372,7 +1478,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   $('navSyncBtn').onclick = () => pullSupabase(true);
   $('navThemeBtn').onclick = toggleTheme;
   $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); };
-  $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; applyCardGeom(); showToast('🔍 已重置卡片大小与缩放'); };
+  $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; pref.nextFloat = false; pref.nextFloatPos = null; applyCardGeom(); applyNextFloatState(); showToast('🔍 已重置卡片与浮窗位置'); };
   $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true);
   $('railMasterBtn').onclick = () => tkMarkMaster(true);
   $('railLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); };

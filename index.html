@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V17.5">
+<meta name="apple-mobile-web-app-title" content="听力为王 V17.6">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
-<title>听力为王 V17.5</title>
+<title>听力为王 V17.6</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -161,15 +161,15 @@ body.dark .tk-best-btn.has-best{color:#fbbf24}
 .swipe-underlay-icon.right{right:28px}
 
 .rec-hud{
-  position:absolute;top:16px;left:50%;transform:translateX(-50%);
-  display:none;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
-  background:rgba(15,23,42,.72);color:#fff;backdrop-filter:blur(10px);
-  font-size:12.5px;font-weight:700;z-index:22;pointer-events:none;
-  border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.24);
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  display:none;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(15,23,42,.56);color:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+  font-size:12px;font-weight:700;z-index:22;pointer-events:none;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 18px rgba(0,0,0,.18);
   white-space:nowrap;
 }
 .rec-hud.show{display:flex}
-.rec-hud .dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:hudBlink 1s infinite}
+.rec-hud .dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:hudBlink 1s infinite}
 .rec-hud.cancel .dot{background:#94a3b8;animation:none}
 .rec-hud.stt .dot{background:#22c55e;animation:none}
 @keyframes hudBlink{0%,100%{opacity:1}50%{opacity:.25}}
@@ -337,7 +337,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.5</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.6</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -389,7 +389,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V17.5</span>
+      <span class="ver-pill" id="verBtnTk">V17.6</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
@@ -408,7 +408,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.5</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.6</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -461,7 +461,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       </div>
 
       <div id="swipeUnderlay" class="swipe-underlay">
-        <span id="swipeArchIcon" class="swipe-underlay-icon left">📦</span>
+        <span id="swipeArchIcon" class="swipe-underlay-icon left">❤️</span>
         <span id="swipeDelIcon" class="swipe-underlay-icon right">🗑</span>
       </div>
 
@@ -554,12 +554,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V17.5 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V17.6 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
     <div class="top-ten-box">
-      <div class="top-ten-title">🌟 V17.5 App 端十大最大特点</div>
+      <div class="top-ten-title">🌟 V17.6 App 端十大最大特点</div>
       <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -599,36 +599,40 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V17.5';
+  const APP_VERSION = 'V17.6';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
 
-  const TOP_TEN_V175 = [
-    '自动更新后弹出更新说明弹窗，点击空白处关闭',
-    '双向浏览轨迹（tkHistory + tkForwardStack），上滑下滑稳稳找回',
-    '听自己录音也计入朗读次数，与总朗读次数一起多端同步',
-    '恢复并同步「🔊 总 N」总朗读次数徽章',
-    '正向激励「✨ 读音准确 · 调整全中」重点高亮；>95 分自动减 2 遍',
-    'App 端成组排序：同组相近句子聚在一起按词数升序展示',
-    '录音出分后停留在当前句做 2+1 交叉循环，不莫名跳走',
-    '长按 220ms 极速起录，左上取消、右上/右滑转文字评分',
-    'IndexedDB 持久化最高分录音，顶栏「🏆 听最高」一键回放',
-    '120Hz 高通滤波 + 软限幅归一化优化人声降噪'
+  const TOP_TEN_V176 = [
+    '松手即停 + 录音手势互斥：长按期间锁定滑动，回到原位置附近继续录音',
+    '切句统一断流：划到下一句/上一句立刻停止所有原音与回放，重播当前句',
+    '超 10 秒取消胶囊自动消失，不再残留',
+    '最高分实时强同步：顶栏🏆与评分卡同步，新最高分覆盖替换旧录音',
+    '最高分录音永久留存：除非彻底删除，否则归档与切句均保留',
+    '取消归档语义：右滑与双击一致，直接表示已掌握',
+    '双向浏览轨迹（tkHistory + tkForwardStack），稳定找回前后句',
+    '听自己录音计入朗读次数，与总朗读次数多端同步',
+    '「✨ 读音准确 · 调整全中」高亮 + >95 分自动减 2 遍',
+    'App 成组排序 + 低调间歇式浮窗提醒'
   ];
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V17.5', date: '2026-12-24', url: './index.html',
+      ver: 'V17.6', date: '2026-12-24', url: './index.html',
       changes: [
-        '自动更新后弹出说明弹窗（点空白处关闭）；双向浏览栈修复上滑找不到前句',
-        '听自己录音计入朗读次数并同步总朗读次数；「读音准确 · 调整全中」高亮 + >95 分减 2 遍',
-        'App 端成组排序；录音出分后不跳走，统一回收回放音频'
+        '修复松手后仍录音、录音期间手势冲突与回到原位置续录',
+        '划句立即停止所有播放；超 10s 取消胶囊自动消失',
+        '顶栏最高分实时同步、录音覆盖留存；右滑改为已掌握（取消归档）'
       ]
     },
     {
+      ver: 'V17.5', date: '2026-12-24', url: './?rollback=V17.5',
+      changes: ['自动更新弹窗；双向浏览栈；回放计入总朗读；读音准确高亮；>95 分减 2 遍']
+    },
+    {
       ver: 'V17.4', date: '2026-12-24', url: './?rollback=V17.4',
-      changes: ['真实浏览历史栈；秒级最高分比较与覆盖；恢复长按左上取消/右上转文字']
+      changes: ['真实浏览历史栈；秒级最高分比较；恢复长按左上取消/右上转文字']
     },
     {
       ver: 'V17.3', date: '2026-12-24', url: './?rollback=V17.3',
@@ -637,10 +641,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     {
       ver: 'V17.2', date: '2026-12-24', url: './?rollback=V17.2',
       changes: ['评分模块支持滑动；超 10s/跨句自动取消；120Hz 高通降噪；IDB 最高分录音']
-    },
-    {
-      ver: 'V17.0', date: '2026-12-24', url: './?rollback=V17.0',
-      changes: ['1.5s 反滑撤销；高分显性降权（-35 / -50）']
     }
   ];
 
@@ -706,6 +706,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   const historyStack = [], azureAudioCache = new Map(), inFlightAzure = new Map(), zhPending = new Set();
   const player = new Audio(); player.preload = 'auto';
   let bestPlayer = null;
+  let loopReplayPlayer = null;
 
   let tkPos = 0, tkCurRound = 0, tkTargetRepeats = 0, tkPaused = false;
   let isPureMode = false, wheelLock = false;
@@ -769,6 +770,18 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     } catch {}
   }
 
+  async function idbDeleteBestRec(key) {
+    try {
+      const db = await openRecDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(REC_STORE_NAME, 'readwrite');
+        tx.objectStore(REC_STORE_NAME).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  }
+
   async function loadAllBestRecMeta() {
     try {
       const db = await openRecDb();
@@ -779,7 +792,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         req.onerror = () => reject(req.error);
       });
       rows.forEach(r => {
-        if (!r || !r.key) return;
+        if (!r || !r.key || deletedMap[r.key]) return;
         const sc = Number(r.score || 0);
         bestAudioScores.set(r.key, Math.max(Number(bestAudioScores.get(r.key) || 0), sc));
         bestAudioMeta.set(r.key, { score: sc, updatedAt: Number(r.updatedAt || 0) });
@@ -818,7 +831,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const prevScore = getFastBestScore(key);
     const existing = await idbGetBestRec(key);
     const hasExisting = Boolean(existing && existing.blob);
-    const isNewBest = numScore > prevScore || !hasExisting;
+    const isNewBest = numScore >= prevScore || !hasExisting;
     if (isNewBest) {
       const oldUrl = bestAudioUrls.get(key);
       if (oldUrl) try { URL.revokeObjectURL(oldUrl); } catch {}
@@ -827,7 +840,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       bestAudioScores.set(key, numScore);
       const now = Date.now();
       bestAudioMeta.set(key, { score: numScore, updatedAt: now });
-      if (stats[key]) stats[key].bestScore = numScore;
+      if (stats[key]) stats[key].bestScore = Math.max(Number(stats[key].bestScore || 0), numScore);
       await idbPutBestRec({ key, score: numScore, blob, updatedAt: now });
       updateBestBtnState();
     }
@@ -840,6 +853,22 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       bestPlayer = null;
     }
     $('tkBestBtn').classList.remove('playing');
+  }
+
+  function stopLoopReplayPlayer() {
+    if (loopReplayPlayer) {
+      try { loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {}
+      loopReplayPlayer = null;
+    }
+  }
+
+  function stopAllMedia() {
+    playSessionId++;
+    clearTimeout(playTimer);
+    clearTimeout(watchdogTimer);
+    stopAudio();
+    stopBestPlayer();
+    stopLoopReplayPlayer();
   }
 
   function updateBestBtnState() {
@@ -879,15 +908,16 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     return windows;
   }
 
-  let warmCtx = null, warmStream = null, recProc = null, recChunks = [], isRecording = false;
+  let warmCtx = null, warmStream = null, recProc = null, recChunks = [];
+  let isRecording = false, recArming = false, recSessionId = 0;
   let recKey = '', recMaxTimer = null, stopDelayTimer = null, lastReplayUrl = '';
   let recMode = 'score', hudAutoTimer = null, tipRotateTimer = null;
 
   const ROTATE_TIPS = [
-    '提示：长按录音，左上取消，右上/右滑转文字',
-    '提示：1.5 秒内反向滑动可撤销归档或删除',
-    '提示：双击屏幕可快速标记已掌握',
-    '提示：有最高分录音时可点顶部「🏆 听最高」'
+    '长按录音 · 左上取消 · 右上/右滑转文字',
+    '1.5s 内反向滑动可撤销操作',
+    '双击或右滑可标记已掌握',
+    '有最高分录音时可点顶部「🏆 听最高」'
   ];
   let rotateTipIdx = 0;
 
@@ -898,13 +928,15 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     hud.classList.remove('show', 'cancel', 'stt');
     if (state === 'rec') {
       stage.classList.add('rec-active'); hud.classList.add('show');
-      txt.textContent = customText || '录音中 · 左上取消 · 右上/右滑转文字';
+      txt.textContent = customText || '录音中 · 回到原位续录 · 松手评分';
     } else if (state === 'cancel') {
       stage.classList.add('rec-cancel'); hud.classList.add('show', 'cancel');
-      txt.textContent = customText || '松开取消录音';
+      txt.textContent = customText || '已取消录音';
+      hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs || 1500);
     } else if (state === 'stt') {
       stage.classList.add('rec-stt'); hud.classList.add('show', 'stt');
       txt.textContent = customText || '松开转文字并评分';
+      if (autoHideMs) hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs);
     } else if (state === 'scoring') {
       hud.classList.add('show'); txt.textContent = customText || '极速评分中…';
     } else if (customText) {
@@ -917,11 +949,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     clearInterval(tipRotateTimer);
     if (!IS_MOBILE) return;
     tipRotateTimer = setInterval(() => {
-      if (pref.viewMode !== 'tiktok' || isRecording || $('recHud').classList.contains('show')) return;
+      if (pref.viewMode !== 'tiktok' || isRecording || recArming || $('recHud').classList.contains('show')) return;
       const tip = ROTATE_TIPS[rotateTipIdx % ROTATE_TIPS.length];
       rotateTipIdx++;
-      setRecHud('off', tip, 2200);
-    }, 45000);
+      setRecHud('off', tip, 1800);
+    }, 60000);
   }
 
   function prewarmSttConnection() {
@@ -1011,49 +1043,68 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   function cancelRecording(reasonText) {
     clearTimeout(stopDelayTimer); clearTimeout(recMaxTimer);
-    if (!isRecording && !recProc) return;
-    isRecording = false; recKey = '';
+    recSessionId++;
+    recArming = false;
+    isRecording = false;
+    recKey = '';
     try { recProc?.disconnect(); recProc = null; } catch {}
-    recChunks = []; setRecHud('cancel', reasonText || '已取消录音', 1100);
+    recChunks = [];
+    setRecHud('cancel', reasonText || '已取消录音', 1500);
   }
 
   async function startRec() {
     clearTimeout(stopDelayTimer); clearTimeout(recMaxTimer);
-    if (isRecording) return;
+    if (isRecording || recArming) return;
     if (!azureCfg.key || !azureCfg.region) { setRecHud('off', '请先配置微软语音', 1500); return; }
     const cur = getCurrentTkItem(); if (!cur) return;
-    stopBestPlayer(); recMode = 'score'; recKey = cur.key;
-    tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio();
-    $('tkPauseBadge').style.display = 'none'; renderTiktokCard();
+    const sid = ++recSessionId;
+    recArming = true;
+    stopAllMedia();
+    recMode = 'score';
+    recKey = cur.key;
+    tkPaused = true;
+    $('tkPauseBadge').style.display = 'none';
+    renderTiktokCard();
+    setRecHud('rec', '准备录音…');
     try {
       await ensureWarmAudio();
+      if (sid !== recSessionId || !recArming) return;
       const src = warmCtx.createMediaStreamSource(warmStream);
       recProc = warmCtx.createScriptProcessor(2048, 1, 1);
       recChunks = [];
       recProc.onaudioprocess = e => {
-        if (!isRecording) return;
+        if (!isRecording || sid !== recSessionId) return;
         const nowItem = getCurrentTkItem();
         if (!nowItem || nowItem.key !== recKey) { cancelRecording('跨句已自动取消'); return; }
         recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
       };
       src.connect(recProc); recProc.connect(warmCtx.destination);
       isRecording = true; haptic(30); setRecHud('rec');
-      recMaxTimer = setTimeout(() => { if (isRecording) cancelRecording('超10秒已自动取消'); }, MAX_REC_MS);
-    } catch { setRecHud('off', '麦克风不可用', 1500); }
+      recMaxTimer = setTimeout(() => {
+        if (isRecording && sid === recSessionId) cancelRecording('超10秒已自动取消');
+      }, MAX_REC_MS);
+    } catch {
+      recArming = false; isRecording = false;
+      setRecHud('off', '麦克风不可用', 1500);
+    }
   }
 
   function requestStopRec() {
     clearTimeout(recMaxTimer); clearTimeout(stopDelayTimer);
-    if (!isRecording) return;
+    const sid = recSessionId;
+    recArming = false;
+    if (!isRecording) { setRecHud('off'); return; }
     if (recMode === 'cancel') { cancelRecording('已取消录音'); return; }
     const mode = recMode;
     setRecHud('scoring', mode === 'stt' ? '转文字并评分中…' : '极速评分中…');
-    stopDelayTimer = setTimeout(() => { stopRecAndScore(mode === 'stt'); }, 120);
+    stopDelayTimer = setTimeout(() => {
+      if (sid === recSessionId) stopRecAndScore(mode === 'stt');
+    }, 60);
   }
 
   function tkStartInterleaved2Plus1(curKey, customLimit) {
     const cur = stats[curKey]; if (!cur) return;
-    playSessionId++; clearTimeout(playTimer); stopAudio();
+    stopAllMedia();
     const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = curKey;
     tkTargetRepeats = customLimit || pref.repeatCount || 10;
     $('tkPauseBadge').style.display = 'none';
@@ -1074,27 +1125,30 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
             if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
             if (pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true);
             else step();
-          }, 280);
+          }, 260);
         });
       } else {
         $('tkRoundPill').textContent = '🏆 最高分回放';
+        stopLoopReplayPlayer();
         const rp = new Audio(replayUrl);
+        loopReplayPlayer = rp;
         const onFinishReplay = () => {
+          if (loopReplayPlayer === rp) loopReplayPlayer = null;
           if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
           incrementReadCount(curKey);
           subStep = 0;
-          playTimer = setTimeout(step, 320);
+          playTimer = setTimeout(step, 300);
         };
         rp.onended = onFinishReplay;
-        rp.onerror = () => { subStep = 0; playTimer = setTimeout(step, 180); };
-        rp.play().catch(() => { subStep = 0; playTimer = setTimeout(step, 180); });
+        rp.onerror = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); };
+        rp.play().catch(() => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); });
       }
     }
     step();
   }
 
   async function stopRecAndScore(showSttText) {
-    if (!isRecording) return;
+    if (!isRecording) { setRecHud('off'); return; }
     isRecording = false;
     const lockedKey = recKey; recKey = '';
     const sampleRate = warmCtx?.sampleRate || 44100;
@@ -1103,6 +1157,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     if (!cur || cur.key !== lockedKey || !recChunks.length) { setRecHud('off'); return; }
 
     const wavBlob = encodeWav16k(recChunks, sampleRate);
+    recChunks = [];
     if (lastReplayUrl && !Array.from(bestAudioUrls.values()).includes(lastReplayUrl)) {
       try { URL.revokeObjectURL(lastReplayUrl); } catch {}
     }
@@ -1153,7 +1208,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const allPerfect = displayWords.length > 0 && displayWords.every(w => (w.ErrorType || 'None') === 'None' && (w.AccuracyScore || 0) >= 80);
       const isAccurateHit = avgScore >= 85 || allPerfect;
 
-      // 读音分数 > 95 时，减少 2 遍（例如 10 遍减为 8 遍）
       if (avgScore > 95) {
         const reducedLimit = Math.max(1, (pref.repeatCount || 10) - 2);
         tkTargetRepeats = reducedLimit;
@@ -1211,6 +1265,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           wordsEl.appendChild(span);
         });
         $('scoreCard').classList.add('show');
+        updateBestBtnState();
       }
     } catch { setRecHud('off', '评分失败', 1400); }
     finally { setRecHud('off'); }
@@ -1221,9 +1276,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const cur = getCurrentTkItem();
     const url = (cur && (await getBestReplayUrl(cur.key))) || lastReplayUrl;
     if (url) {
+      stopAllMedia();
       haptic(20);
       const ap = new Audio(url);
-      ap.onended = () => { if (cur) incrementReadCount(cur.key); };
+      loopReplayPlayer = ap;
+      ap.onended = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; if (cur) incrementReadCount(cur.key); };
+      const rp = ap;
       ap.play().catch(() => {});
     }
   };
@@ -1231,10 +1289,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   $('tkBestBtn').onclick = async e => {
     e.stopPropagation();
     const cur = getCurrentTkItem(); if (!cur) return;
-    if (bestPlayer) { stopBestPlayer(); return; }
+    if (bestPlayer) { stopBestPlayer(); setRecHud('off'); return; }
     const url = await getBestReplayUrl(cur.key);
     if (!url) { setRecHud('off', '本句暂无最高分录音', 1400); return; }
-    tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio();
+    stopAllMedia();
+    tkPaused = true;
     $('tkPauseBadge').style.display = 'none'; renderTiktokCard();
     haptic(20);
     const ap = new Audio(url); bestPlayer = ap;
@@ -1598,7 +1657,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     fetchAzureAudioUrl(clean).then(url => { if (done || sid !== playSessionId) return; player.src = url; player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate)); player.onended = () => fin(true); player.onerror = playYoudao; player.play().catch(playYoudao); }).catch(playYoudao);
   }
   function stopPlay(skipRender) {
-    playSessionId++; isPlaying = false; activeKey = ''; clearTimeout(playTimer); clearTimeout(watchdogTimer); stopAudio();
+    stopAllMedia(); isPlaying = false; activeKey = '';
     $('playBtn').style.display = 'inline-block'; $('pauseBtn').style.display = 'none'; $('stopBtn').style.display = 'none';
     if (!skipRender) render(true);
   }
@@ -1661,10 +1720,9 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     setTimeout(() => { resetUnderlay(); cb(); animateCardSmooth('pop'); }, 240);
   }
 
-  // 双向浏览轨迹：上滑优先走 tkForwardStack，其次列表下一句；下滑优先走 tkHistory
   function tkLoadNext(autoPlay = true) {
-    if (isRecording) cancelRecording('跨句已自动取消');
-    stopBestPlayer();
+    if (isRecording || recArming) cancelRecording('跨句已自动取消');
+    stopAllMedia();
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(); return; }
     const cur = getCurrentTkItem();
     if (cur && (tkHistory.length === 0 || tkHistory[tkHistory.length - 1] !== cur.key)) {
@@ -1686,8 +1744,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
 
   function tkLoadPrev() {
-    if (isRecording) cancelRecording('跨句已自动取消');
-    stopBestPlayer();
+    if (isRecording || recArming) cancelRecording('跨句已自动取消');
+    stopAllMedia();
     const active = getSortedAll().filter(x => !x.archived); if (!active.length) return;
     const cur = getCurrentTkItem();
     while (tkHistory.length > 0) {
@@ -1737,7 +1795,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
     const cnt = Number(wObj.count || 0), heat = getHeat(cnt);
     $('tkHeatDot').style.left = `${heat.pct}%`; $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
-    $('tkPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚';
+    $('tkPoolBadge').textContent = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚';
     $('tkWebPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚';
     $('tkCountPill').textContent = `🔊 ${cnt} / 500`;
     $('tkCountPill').style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
@@ -1788,11 +1846,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
+  // V17.6 手机端手势：长按锁定、回到原位续录、右滑=已掌握、1.5s 反滑撤销
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard');
     const ul = $('swipeUnderlay'), ai = $('swipeArchIcon'), di = $('swipeDelIcon');
-    let sx = 0, sy = 0, maxRight = 0, maxLeft = 0, moved = false, longRecActive = false, longT = null;
+    let sx = 0, sy = 0, maxRight = 0, maxLeft = 0, moved = false, longGestureLocked = false, longT = null;
 
     stage.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -1801,22 +1860,27 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       if (e.touches.length === 2) { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); return; }
       if (e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-      maxRight = 0; maxLeft = 0; moved = false; longRecActive = false;
+      maxRight = 0; maxLeft = 0; moved = false; longGestureLocked = false;
       card.classList.add('dragging');
       clearTimeout(longT);
-      longT = setTimeout(() => { if (!moved) { longRecActive = true; startRec(); } }, 220);
+      longT = setTimeout(() => {
+        if (!moved) { longGestureLocked = true; startRec(); }
+      }, 220);
     }, { passive: true });
 
     stage.addEventListener('touchmove', e => {
       if (e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
-      if (Math.abs(dx) > 7 || Math.abs(dy) > 7) { moved = true; if (!longRecActive) clearTimeout(longT); }
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { moved = true; if (!longGestureLocked) clearTimeout(longT); }
 
-      if (isRecording && longRecActive) {
-        if (dx < -45 && dy < -24) { if (recMode !== 'cancel') { recMode = 'cancel'; haptic(22); setRecHud('cancel', '松开取消录音'); } }
-        else if (dx > 50) { if (recMode !== 'stt') { recMode = 'stt'; haptic(22); setRecHud('stt', '松开转文字并评分'); } }
-        else if (dy > 38) { cancelRecording('向下滑动已取消录音'); longRecActive = false; }
-        else { if (recMode !== 'score') { recMode = 'score'; setRecHud('rec'); } }
+      if (longGestureLocked || isRecording || recArming) {
+        if (dx < -48 && dy < -26) {
+          if (recMode !== 'cancel') { recMode = 'cancel'; haptic(22); setRecHud('cancel', '松开取消录音'); }
+        } else if (dx > 55) {
+          if (recMode !== 'stt') { recMode = 'stt'; haptic(22); setRecHud('stt', '松开转文字并评分'); }
+        } else if (Math.abs(dx) <= 24 && dy <= 20) {
+          if (recMode !== 'score') { recMode = 'score'; setRecHud('rec', '录音中 · 回到原位续录 · 松手评分'); }
+        }
         return;
       }
 
@@ -1839,7 +1903,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       clearTimeout(longT); card.classList.remove('dragging');
       const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
 
-      if (longRecActive) { longRecActive = false; if (isRecording) requestStopRec(); return; }
+      if (longGestureLocked || isRecording || recArming) {
+        longGestureLocked = false;
+        requestStopRec();
+        return;
+      }
 
       if (!moved) {
         resetUnderlay(); card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
@@ -1856,14 +1924,23 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 65) {
         const swipeDir = dx > 0 ? 'right' : 'left', now = Date.now();
         if (lastSwipeAction && now - lastSwipeAction.ts < 1500 && lastSwipeAction.dir !== swipeDir && historyStack.length > 0) {
-          const prevLabel = lastSwipeAction.dir === 'right' ? '已撤销归档' : '已撤销删除';
+          const prevLabel = lastSwipeAction.dir === 'right' ? '已撤销掌握' : '已撤销删除';
           lastSwipeAction = null; resetUnderlay(); haptic([20, 30, 20]); undoLast(); setRecHud('stt', prevLabel, 1200); animateCardSmooth('pop'); return;
         }
-        if (cur) { lastSwipeAction = { dir: swipeDir, ts: now }; if (swipeDir === 'right') animateFanOutAndRun('right', () => archiveItem(cur.key, true)); else animateFanOutAndRun('left', () => hardDeleteItem(cur.key, true)); }
+        if (cur) {
+          lastSwipeAction = { dir: swipeDir, ts: now };
+          if (swipeDir === 'right') {
+            resetUnderlay();
+            card.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+            card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
+            tkMarkMaster(true);
+          } else animateFanOutAndRun('left', () => hardDeleteItem(cur.key, true));
+        }
       } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 48) {
         resetUnderlay(); if (dy < 0) tkLoadNext(true); else tkLoadPrev();
       } else {
-        resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease'; card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
+        resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+        card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
       }
     }, { passive: true });
   })();
@@ -1912,7 +1989,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   function tkStartPlayCurrent() {
     const cur = getCurrentTkItem(); if (!cur) return;
-    stopBestPlayer(); playSessionId++; clearTimeout(playTimer); stopAudio();
+    stopAllMedia();
     const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = cur.key;
     tkTargetRepeats = pref.repeatCount || 10;
     $('tkPauseBadge').style.display = 'none';
@@ -1928,7 +2005,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     }
     loopStep();
   }
-  function tkTogglePause() { if (!tkPaused) { stopBestPlayer(); tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); } else tkStartPlayCurrent(); }
+  function tkTogglePause() { if (!tkPaused) { stopAllMedia(); tkPaused = true; $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); } else tkStartPlayCurrent(); }
   function tkMarkMaster(withPop) {
     const cur = getCurrentTkItem(); if (!cur || !stats[cur.key]) return;
     haptic([35, 45]); pushHistory('标记已掌握');
@@ -1938,16 +2015,18 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     renderTiktokCard();
   }
   function archiveItem(key, skipAnim) {
-    if (isRecording && recKey === key) cancelRecording('跨句已自动取消');
-    stopBestPlayer(); if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档');
+    if ((isRecording || recArming) && recKey === key) cancelRecording('跨句已自动取消');
+    stopAllMedia(); if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档');
     stats[key].archived = !stats[key].archived; if (stats[key].archived) stats[key].mastered = true; stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
     if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); }
   }
   function hardDeleteItem(key, skipAnim) {
-    if (isRecording && recKey === key) cancelRecording('跨句已自动取消');
-    stopBestPlayer(); if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除');
+    if ((isRecording || recArming) && recKey === key) cancelRecording('跨句已自动取消');
+    stopAllMedia(); if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除');
     delete stats[key]; deletedMap[key] = Date.now();
+    bestAudioUrls.delete(key); bestAudioScores.delete(key); bestAudioMeta.delete(key);
+    idbDeleteBestRec(key);
     saveAllLocal(); pushSupabase(true); render(true);
     if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); }
   }
@@ -1985,7 +2064,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   function renderVersionModalContent(statusHtml) {
     $('verCheckText').innerHTML = statusHtml;
-    $('topTenFeatures').innerHTML = TOP_TEN_V175.map(t => `<li>${t}</li>`).join('');
+    $('topTenFeatures').innerHTML = TOP_TEN_V176.map(t => `<li>${t}</li>`).join('');
     $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `
       <div class="ver-card">
         <div class="ver-card-head">
@@ -2006,10 +2085,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const html = await res.text();
       const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/);
       const remoteVer = m ? m[1] : APP_VERSION;
-      if (remoteVer !== APP_VERSION) {
-        renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`);
-        setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900);
-      } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`);
+      if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); }
+      else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`);
     } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); }
   }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
@@ -2088,9 +2165,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   applyTheme(); syncControlLabels(); updateUndoBtns(); setViewMode(pref.viewMode, false); prewarmSttConnection(); loadAllBestRecMeta(); pullSupabase(false);
 
   if (IS_MOBILE && (hasUpdatedParam || (lastSeenVer && lastSeenVer !== APP_VERSION))) {
-    setTimeout(() => {
-      renderVersionModalContent(`🎉 已自动更新至 <b>${APP_VERSION}</b>，点击空白处可关闭`);
-    }, 350);
+    setTimeout(() => { renderVersionModalContent(`🎉 已自动更新至 <b>${APP_VERSION}</b>，点击空白处可关闭`); }, 350);
   }
 })();
 </script>

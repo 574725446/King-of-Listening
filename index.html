@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V14.9">
-<title>听力为王 V14.9</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V15.0">
+<title>听力为王 V15.0</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -74,8 +74,8 @@ body.dark .context-box{background:rgba(37,99,235,.15)}
 .context-en{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .context-zh{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* 单词行 */
-.word-row,.tk-words{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 0}
+/* 单词行 + OPT-83 中文声调重音 + OPT-84 音乐连读弧线 */
+.word-row,.tk-words{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 0}
 .tk-words{justify-content:center;padding:10px 0}
 .word-gap{display:inline-flex;align-items:center;justify-content:center;width:12px;min-height:42px;cursor:pointer;position:relative;flex-shrink:0;border-radius:6px;transition:width .14s,background .14s}
 .word-gap:hover{width:26px;background:rgba(37,99,235,.14)}
@@ -86,9 +86,16 @@ body.dark .context-box{background:rgba(37,99,235,.15)}
 .word-gap.edge:hover::after{opacity:1}
 .inline-insert-input{height:30px;width:110px;padding:2px 8px;margin:4px 4px;border:2px solid var(--accent);border-radius:7px;font:700 13px/1.2 sans-serif;color:var(--text);background:var(--surface);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
 
-.word-col{display:inline-flex;flex-direction:column;align-items:center;padding:1px 3px;border-radius:6px;cursor:pointer;user-select:text}
+.word-col{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:1px 4px;border-radius:6px;cursor:pointer;user-select:text}
 .word-col:hover{background:rgba(37,99,235,.08)}
+.w-tone{font-size:15px;font-weight:900;line-height:1;height:16px;margin-bottom:2px;user-select:none}
+.w-tone.stress{color:#f59e0b}
+.w-tone.rise{color:#22c55e}
+.w-tone.fall{color:#ef4444}
+.w-tone.light{color:var(--muted);opacity:.55;font-size:13px}
 .w-r1{font-size:clamp(17px,2.1vw,22px);font-weight:800;line-height:1.18}
+.w-slur-wrap{width:100%;height:12px;display:flex;justify-content:flex-end;pointer-events:none;margin-top:-2px;margin-bottom:1px;overflow:visible}
+.w-slur-svg{width:calc(100% + 18px);height:12px;overflow:visible;margin-right:-16px}
 .w-tip-inline{display:inline-flex;align-items:center;gap:3px;margin-top:2px;white-space:nowrap}
 .w-r2{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;padding:0 3px;border-radius:3px}
 .w-r2.link{color:var(--good);background:rgba(22,163,74,.14)}
@@ -123,7 +130,6 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .nav-stat-box.mas .val{color:var(--good)}
 .nav-stat-box.del .val{color:var(--danger)}
 
-/* OPT-80: 功能按钮面板支持「固定 / 浮动」模式切换 */
 .nav-action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 0;border-bottom:1px solid var(--border)}
 .nav-action-grid.is-floating{position:fixed!important;z-index:910!important;width:208px;padding:8px!important;background:var(--surface)!important;border:1.5px solid var(--accent)!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.32)!important;cursor:grab!important}
 .nav-action-grid.is-floating:active{cursor:grabbing!important}
@@ -161,6 +167,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-words .w-r2{font-size:12px}
 .tk-words .w-r3{font-size:11px}
 .tk-words .w-r4{font-size:11px}
+.tk-words .w-tone{font-size:18px;height:20px}
 
 .tk-group-bar{width:100%;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--muted)}
 .tk-group-bar.show{display:flex}
@@ -184,7 +191,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-big-nav-btn.is-floating{position:fixed!important;z-index:900!important;box-shadow:0 14px 36px rgba(0,0,0,.35)!important;border-color:var(--accent)!important;cursor:grab!important;resize:both!important;overflow:auto!important;min-width:190px!important;min-height:68px!important;transform:none!important}
 .tk-big-nav-btn.is-floating:active{cursor:grabbing!important}
 
-/* OPT-79: 单个苹果风小白点（闲置自动降透明度） */
+/* 单个苹果风小白点 */
 .assist-dot{position:fixed;z-index:950;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.92);border:2px solid rgba(148,163,184,0.7);box-shadow:0 6px 20px rgba(0,0,0,0.3);display:none;align-items:center;justify-content:center;font-size:19px;cursor:grab;user-select:none;backdrop-filter:blur(10px);opacity:0.95;transition:opacity .45s ease,transform .12s,box-shadow .15s}
 body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-color:rgba(255,255,255,0.8)}
 .assist-dot.idle{opacity:0.32}
@@ -198,7 +205,6 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 .dot-menu-item:hover{background:var(--accent-soft);color:var(--accent)}
 .dot-menu-item.active{background:var(--accent);color:#fff}
 
-/* 四个角等比缩放 + 四条边调整宽高 */
 .rh{position:absolute;z-index:25;user-select:none}
 .rh-c{width:18px;height:18px;border-radius:5px}
 .rh-c:hover{background:rgba(37,99,235,.28)}
@@ -222,14 +228,13 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 .tk-overlay.pure .tk-top,.tk-overlay.pure .tk-web-nav,.tk-overlay.pure .tk-web-topbar,.tk-overlay.pure .tk-group-bar,.tk-overlay.pure .tk-card-nav-row,.tk-overlay.pure .tk-bottom{display:none!important}
 .tk-overlay.pure .tk-card{border-color:transparent!important;box-shadow:none!important;background:transparent!important}
 
-/* 桌面/平板宽屏 */
 @media (min-width:861px){
   .tk-overlay.web-tiktok .tk-top{display:none}
   .tk-overlay.web-tiktok .tk-web-nav{display:flex}
   .tk-overlay.web-tiktok .tk-web-topbar{display:flex}
 }
 
-/* OPT-77: 手机端彻底去掉卡片边框/阴影，做成 TikTok 手机版同款纯净全屏 */
+/* 手机端 TikTok 无边框纯净全屏 */
 @media (max-width:860px){
   .tk-stage{padding:16px 14px}
   .tk-scale-wrap{width:100%!important;transform:none!important;gap:0!important}
@@ -272,7 +277,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击查看全部历史优化编号">V14.9</span>
+        <span class="ver-pill" id="verBtnList">V15.0</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -315,11 +320,11 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <div class="tk-heat-bar"><div id="tkHeatDot" class="tk-heat-dot" style="left:0%"></div></div>
   </div>
 
-  <!-- 手机 App 专属简洁顶栏（恢复纯净模式 + 定时关闭按钮） -->
+  <!-- 手机 App 专属简洁顶栏 -->
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V14.9</span>
+      <span class="ver-pill" id="verBtnTk">V15.0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -336,7 +341,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb">V14.9</span>
+        <span class="ver-pill" id="verBtnWeb">V15.0</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" id="statBoxUnm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -353,7 +358,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
         <button class="nav-act-btn" id="railRateBtn" title="切换语速">⚡</button>
         <button class="nav-act-btn" id="railEngineBtn" title="切换语音引擎">🎙</button>
         <button class="nav-act-btn" id="railArchiveBtn" title="归档留存">📦</button>
-        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (← / Backspace / 右键右滑)">🗑</button>
+        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (← / Backspace / 空白区中键)">🗑</button>
       </div>
 
       <button class="nav-item" id="navFloatPanelBtn">📌 浮动按钮面板</button>
@@ -369,7 +374,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       <div class="nav-spacer"></div>
       <div class="nav-hotkey-box">
         <div><kbd>空白区左键</kbd>：下一句 · <kbd>右键</kbd>：上一句</div>
-        <div><kbd>空白区中键</kbd>：暂停 · <kbd>右键右滑</kbd>：删除</div>
+        <div><kbd>空白区中键</kbd>：彻底删除 · <kbd>右键右滑</kbd>：删</div>
         <div><kbd>小白点</kbd>：左键执行 / 右键设置功能</div>
       </div>
     </aside>
@@ -432,11 +437,10 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide" id="tkGuideText">空白区：左键下一句 / 右键上一句（右滑删）/ 中键暂停 · 闲置小白点自动半透明</span>
+    <span class="tk-guide" id="tkGuideText">空白区：左键下一句 / 右键上一句 / 中键彻底删除 · 上方声调标重音，下方弧线标连读</span>
   </div>
 </div>
 
-<!-- OPT-79: 仅保留 1 个苹果风小白点 -->
 <div id="assistDot0" class="assist-dot" data-idx="0"></div>
 <div id="dotMenu" class="dot-menu"></div>
 
@@ -452,7 +456,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V14.9 · 全部历史优化编号清单</h3>
+    <h3 class="modal-title">📜 听力为王 V15.0 · 全部历史优化编号清单</h3>
     <div id="verCheckBox" class="ver-check-box">
       <span id="verCheckText">已开启静默自动更新（发现新版自动刷新）</span>
     </div>
@@ -493,25 +497,28 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V14.9';
+  const APP_VERSION = 'V15.0';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const OPT_CATALOG = [
-    { group: '一、V14.9 最新升级', items: [
-      { id: 'OPT-76', ver: 'V14.9', desc: '手机和网页各自启动时静默自动检测更新，发现新版自动刷新（无需统一，无需点击）' },
-      { id: 'OPT-77', ver: 'V14.9', desc: '手机端恢复「纯净模式」与「定时关闭」按钮，且去掉卡片边框阴影，呈 TikTok 手机版纯净全屏' },
-      { id: 'OPT-78', ver: 'V14.9', desc: '网页端空白处鼠标左键与右键功能互换：左键 = 下一句，右键 = 上一句（右键右滑仍为删除）' },
-      { id: 'OPT-79', ver: 'V14.9', desc: '网页端小白点精简为 1 个，3 秒不用自动降为半透明（类似苹果小白点）' },
-      { id: 'OPT-80', ver: 'V14.9', desc: '网页端功能按钮面板支持「固定 / 浮动」自由切换与拖拽（默认固定）' }
+    { group: '一、V15.0 最新升级', items: [
+      { id: 'OPT-81', ver: 'V15.0', desc: '手机端还原双指放大进入纯净模式、双指缩小退出还原手势' },
+      { id: 'OPT-82', ver: 'V15.0', desc: '网页端和平板网页端鼠标中键点击空白区域直接彻底删除当前句' },
+      { id: 'OPT-83', ver: 'V15.0', desc: '句子正上方新增中文声调/重音符号提示（ˊ 重读 / ˇ 句尾核心重读 / ˙ 虚词轻读）' },
+      { id: 'OPT-84', ver: 'V15.0', desc: '句子正下方连读处新增音乐连读弧线符号（SVG 弧线桥接）' }
     ]},
-    { group: '二、V14.6 ~ V14.8 历史升级', items: [
+    { group: '二、V14.6 ~ V14.9 历史升级', items: [
+      { id: 'OPT-76', ver: 'V14.9', desc: '手机和网页各自静默自动检测更新，发现新版自动刷新' },
+      { id: 'OPT-77', ver: 'V14.9', desc: '手机端恢复「纯净模式」与「定时关闭」按钮，呈 TikTok 手机版纯净全屏' },
+      { id: 'OPT-78', ver: 'V14.9', desc: '网页端空白处左键 = 下一句，右键 = 上一句（右键右滑仍为删除）' },
+      { id: 'OPT-79', ver: 'V14.9', desc: '网页端小白点精简为 1 个，3 秒不用自动降为半透明' },
+      { id: 'OPT-80', ver: 'V14.9', desc: '网页端功能按钮面板支持「固定 / 浮动」自由切换与拖拽' },
       { id: 'OPT-73', ver: 'V14.8', desc: '彻底隔离手机 App 端与网页端界面及交互' },
       { id: 'OPT-75', ver: 'V14.8', desc: '平板网页端开放触摸手势，支持上下滑动切句' },
-      { id: 'OPT-71', ver: 'V14.7', desc: '空白区域鼠标右键按住不放向右滑动彻底删除当前句' },
       { id: 'OPT-68', ver: 'V14.6', desc: '「下一句」支持 📌 浮窗自由拖动并单独调整大小' },
-      { id: 'OPT-69', ver: 'V14.6', desc: '首尾 + 号默认隐藏（鼠标悬停依然弹出并保留插词功能）' },
-      { id: 'OPT-70', ver: 'V14.6', desc: '句子排序智能词干聚类（如 go about to 与 went about to 自动成组）' }
+      { id: 'OPT-69', ver: 'V14.6', desc: '首尾 + 号默认隐藏（鼠标悬停弹出并保留插词功能）' },
+      { id: 'OPT-70', ver: 'V14.6', desc: '句子排序智能词干聚类（如 go/went about to 自动成组）' }
     ]},
     { group: '三、V10.0 ~ V14.5 基础与三端同步', items: [
       { id: 'OPT-67', ver: 'V14.5', desc: '彻底根治原句向右划词时误选中前面所有词汇的问题' },
@@ -525,15 +532,13 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     ]}
   ];
 
-  // OPT-76: 启动时静默检测并自动更新（无需用户手动点击）
+  // 启动静默检测并自动更新
   setTimeout(async () => {
     try {
       const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' });
       const html = await res.text();
       const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/);
-      if (m && m[1] && m[1] !== APP_VERSION) {
-        location.replace(`${location.origin}${location.pathname}?v=${Date.now()}`);
-      }
+      if (m && m[1] && m[1] !== APP_VERSION) location.replace(`${location.origin}${location.pathname}?v=${Date.now()}`);
     } catch {}
   }, 1500);
 
@@ -712,72 +717,48 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     return all.filter(w => !w.archived);
   }
 
-  // OPT-80: 功能按钮面板「固定 / 浮动」切换与拖拽
+  // 功能按钮面板「固定 / 浮动」切换与拖拽
   function applyPanelFloatState() {
     if (IS_PHONE) return;
     const grid = $('navActionGrid'), btn = $('navFloatPanelBtn');
     if (pref.panelFloat) {
-      document.body.appendChild(grid);
-      grid.classList.add('is-floating');
-      btn.textContent = '📍 固定按钮面板';
+      document.body.appendChild(grid); grid.classList.add('is-floating'); btn.textContent = '📍 固定按钮面板';
       const p = pref.panelFloatPos || { left: window.innerWidth - 240, top: 80 };
       grid.style.left = `${Math.max(8, Math.min(window.innerWidth - 220, p.left))}px`;
       grid.style.top = `${Math.max(8, Math.min(window.innerHeight - 100, p.top))}px`;
     } else {
       const brand = document.querySelector('.nav-stats-grid');
       if (brand && brand.parentNode) brand.parentNode.insertBefore(grid, brand.nextSibling);
-      grid.classList.remove('is-floating');
-      grid.style.left = ''; grid.style.top = '';
-      btn.textContent = '📌 浮动按钮面板';
+      grid.classList.remove('is-floating'); grid.style.left = ''; grid.style.top = ''; btn.textContent = '📌 浮动按钮面板';
     }
   }
   $('navFloatPanelBtn').onclick = () => { pref.panelFloat = !pref.panelFloat; savePref(); applyPanelFloatState(); };
   if (!IS_PHONE) {
-    const grid = $('navActionGrid');
-    let pDrag = false, px = 0, py = 0, pl = 0, pt = 0;
-    grid.addEventListener('mousedown', e => {
-      if (!pref.panelFloat || e.target?.closest?.('button')) return;
-      pDrag = true; const r = grid.getBoundingClientRect();
-      px = e.clientX; py = e.clientY; pl = r.left; pt = r.top;
-    });
-    document.addEventListener('mousemove', e => {
-      if (!pDrag) return;
-      grid.style.left = `${Math.max(4, Math.min(window.innerWidth - 216, pl + (e.clientX - px)))}px`;
-      grid.style.top = `${Math.max(4, Math.min(window.innerHeight - 96, pt + (e.clientY - py)))}px`;
-    });
-    document.addEventListener('mouseup', () => {
-      if (!pDrag) return; pDrag = false;
-      const r = grid.getBoundingClientRect();
-      pref.panelFloatPos = { left: r.left, top: r.top }; savePref();
-    });
+    const grid = $('navActionGrid'); let pDrag = false, px = 0, py = 0, pl = 0, pt = 0;
+    grid.addEventListener('mousedown', e => { if (!pref.panelFloat || e.target?.closest?.('button')) return; pDrag = true; const r = grid.getBoundingClientRect(); px = e.clientX; py = e.clientY; pl = r.left; pt = r.top; });
+    document.addEventListener('mousemove', e => { if (!pDrag) return; grid.style.left = `${Math.max(4, Math.min(window.innerWidth - 216, pl + (e.clientX - px)))}px`; grid.style.top = `${Math.max(4, Math.min(window.innerHeight - 96, pt + (e.clientY - py)))}px`; });
+    document.addEventListener('mouseup', () => { if (!pDrag) return; pDrag = false; const r = grid.getBoundingClientRect(); pref.panelFloatPos = { left: r.left, top: r.top }; savePref(); });
   }
 
-  // OPT-79: 单个苹果风小白点（3 秒闲置自动半透明）
+  // 单个苹果风小白点（3 秒闲置自动半透明）
   function executeDotAction(actId) {
-    if (actId === 'next') tkLoadNext(true);
-    else if (actId === 'prev') tkLoadPrev();
-    else if (actId === 'toggle') tkTogglePause();
-    else if (actId === 'master') tkMarkMaster(true);
-    else if (actId === 'delete') { const c = getCurrentTkItem(); if (c) hardDeleteItem(c.key); }
+    if (actId === 'next') tkLoadNext(true); else if (actId === 'prev') tkLoadPrev(); else if (actId === 'toggle') tkTogglePause();
+    else if (actId === 'master') tkMarkMaster(true); else if (actId === 'delete') { const c = getCurrentTkItem(); if (c) hardDeleteItem(c.key); }
     else if (actId === 'archive') { const c = getCurrentTkItem(); if (c) archiveItem(c.key); }
     else if (actId === 'rate') { pref.rateIdx = (pref.rateIdx + 1) % RATE_STEPS.length; speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); showToast(`⚡ 语速 ${speechRate}x`); }
     else if (actId === 'loop') { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); showToast(pref.tkAutoNext ? '🔁 已开启自动连播' : '🔂 单曲循环'); }
-    else if (actId === 'undo') undoLast();
-    else if (actId === 'pure') { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }
+    else if (actId === 'undo') undoLast(); else if (actId === 'pure') { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }
   }
   let dotIdleTimer = null;
   function wakeAssistDot() {
     const el = $('assistDot0'); if (!el || IS_PHONE) return;
-    el.classList.remove('idle');
-    clearTimeout(dotIdleTimer);
+    el.classList.remove('idle'); clearTimeout(dotIdleTimer);
     dotIdleTimer = setTimeout(() => el.classList.add('idle'), 3000);
   }
   function renderAssistDot() {
     if (IS_PHONE) return;
-    const el = $('assistDot0'), d = pref.dot;
-    const meta = DOT_ACTIONS.find(a => a.id === d.action) || DOT_ACTIONS[0];
-    el.textContent = meta.icon;
-    el.title = `小白点：${meta.label}（左键执行 / 右键设置功能 / 可拖拽）`;
+    const el = $('assistDot0'), d = pref.dot, meta = DOT_ACTIONS.find(a => a.id === d.action) || DOT_ACTIONS[0];
+    el.textContent = meta.icon; el.title = `小白点：${meta.label}（左键执行 / 右键设置功能 / 可拖拽）`;
     el.style.right = `${Math.max(6, Math.min(window.innerWidth - 50, Number(d.right) || 24))}px`;
     el.style.top = `${Math.max(18, Math.min(window.innerHeight - 56, Number(d.top) || 300))}px`;
     wakeAssistDot();
@@ -787,33 +768,20 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     menu.innerHTML = `<div class="dot-menu-title">小白点功能设置</div>` +
       DOT_ACTIONS.map(a => `<button type="button" class="dot-menu-item${a.id === curAct ? ' active' : ''}" data-act="${a.id}"><span>${a.icon} ${a.label}</span>${a.id === curAct ? '<span>✓</span>' : ''}</button>`).join('');
     menu.style.left = `${Math.min(window.innerWidth - 170, Math.max(8, x - 150))}px`;
-    menu.style.top = `${Math.min(window.innerHeight - 330, Math.max(8, y))}px`;
-    menu.style.display = 'flex';
+    menu.style.top = `${Math.min(window.innerHeight - 330, Math.max(8, y))}px`; menu.style.display = 'flex';
     menu.querySelectorAll('.dot-menu-item').forEach(btn => {
-      btn.onclick = () => {
-        pref.dot.action = btn.dataset.act; savePref(); renderAssistDot(); menu.style.display = 'none';
-        showToast(`小白点已设为：${btn.textContent.replace('✓', '').trim()}`);
-      };
+      btn.onclick = () => { pref.dot.action = btn.dataset.act; savePref(); renderAssistDot(); menu.style.display = 'none'; showToast(`小白点已设为：${btn.textContent.replace('✓', '').trim()}`); };
     });
   }
   if (!IS_PHONE) {
     document.addEventListener('click', e => { if (!e.target?.closest?.('#dotMenu, .assist-dot')) $('dotMenu').style.display = 'none'; });
-    const el = $('assistDot0');
-    let dragging = false, moved = false, sx = 0, sy = 0, sr = 24, st = 300;
+    const el = $('assistDot0'); let dragging = false, moved = false, sx = 0, sy = 0, sr = 24, st = 300;
     el.addEventListener('mouseenter', wakeAssistDot);
-    el.addEventListener('mousedown', e => {
-      if (e.button !== 0) return; wakeAssistDot(); e.stopPropagation(); dragging = true; moved = false;
-      sx = e.clientX; sy = e.clientY; sr = parseInt(el.style.right, 10) || 24; st = parseInt(el.style.top, 10) || 300;
-    });
+    el.addEventListener('mousedown', e => { if (e.button !== 0) return; wakeAssistDot(); e.stopPropagation(); dragging = true; moved = false; sx = e.clientX; sy = e.clientY; sr = parseInt(el.style.right, 10) || 24; st = parseInt(el.style.top, 10) || 300; });
     document.addEventListener('mousemove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!dragging) return; const dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-      if (moved) {
-        pref.dot.right = Math.max(6, Math.min(window.innerWidth - 50, sr - dx));
-        pref.dot.top = Math.max(18, Math.min(window.innerHeight - 56, st + dy));
-        renderAssistDot();
-      }
+      if (moved) { pref.dot.right = Math.max(6, Math.min(window.innerWidth - 50, sr - dx)); pref.dot.top = Math.max(18, Math.min(window.innerHeight - 56, st + dy)); renderAssistDot(); }
     });
     document.addEventListener('mouseup', () => { if (dragging) { dragging = false; if (moved) savePref(); wakeAssistDot(); } });
     el.addEventListener('click', e => { e.stopPropagation(); wakeAssistDot(); if (moved) { moved = false; return; } executeDotAction(pref.dot.action); });
@@ -823,17 +791,11 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   async function ensureZhTranslation(enText, onReady) {
     const clean = String(enText || '').replace(/\s+/g, ' ').trim();
     if (!clean || /[\u4e00-\u9fa5]/.test(clean)) { if (onReady) onReady(''); return ''; }
-    const k = normalize(clean);
-    if (zhCache[k]) { if (onReady) onReady(zhCache[k]); return zhCache[k]; }
-    if (zhPending.has(k)) return '';
-    zhPending.add(k);
+    const k = normalize(clean); if (zhCache[k]) { if (onReady) onReady(zhCache[k]); return zhCache[k]; }
+    if (zhPending.has(k)) return ''; zhPending.add(k);
     try {
       const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean)}`);
-      if (res.ok) {
-        const data = await res.json();
-        const zh = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : '';
-        if (zh) { zhCache[k] = zh; saveLS('en_vocab_zh_cache_v1', zhCache); if (onReady) onReady(zh); return zh; }
-      }
+      if (res.ok) { const data = await res.json(); const zh = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : ''; if (zh) { zhCache[k] = zh; saveLS('en_vocab_zh_cache_v1', zhCache); if (onReady) onReady(zh); return zh; } }
     } catch {} finally { zhPending.delete(k); }
     return '';
   }
@@ -841,8 +803,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   let cacheAllRunning = false;
   async function cacheAllAzureAudio() {
     if (!('caches' in window) || !azureCfg.key || cacheAllRunning) return;
-    const all = getSortedAll(); if (!all.length) return;
-    cacheAllRunning = true;
+    const all = getSortedAll(); if (!all.length) return; cacheAllRunning = true;
     try {
       const cache = await caches.open(AUDIO_CACHE_NAME), keys = await cache.keys(), urls = new Set(keys.map(r => r.url));
       const region = encodeURIComponent((azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, ''));
@@ -913,6 +874,17 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 
   const PREFIXES = [{p:'under',m:'不足'},{p:'over',m:'过度'},{p:'inter',m:'互相'},{p:'trans',m:'转变'},{p:'super',m:'超级'},{p:'anti',m:'反'},{p:'auto',m:'自动'},{p:'pre',m:'前'},{p:'pro',m:'向前'},{p:'dis',m:'不'},{p:'mis',m:'错'},{p:'re',m:'再'},{p:'un',m:'不'}];
   const SUFFIXES = [{s:'ization',m:'化'},{s:'ation',m:'动作'},{s:'ment',m:'结果'},{s:'ness',m:'性质'},{s:'able',m:'可…'},{s:'less',m:'无…'},{s:'ful',m:'充满'},{s:'tion',m:'状态'},{s:'ing',m:'进行'},{s:'ly',m:'地'},{s:'ed',m:'过去'}];
+  const WEAK_WORDS = new Set(['a','an','the','is','are','am','was','were','to','of','in','on','at','for','with','by','as','or','and','but','it','its','that','this','be','do','does','did']);
+
+  // OPT-83: 中文声调/重音提示（ˊ 重读 / ˇ 句尾或转折核心 / ˙ 虚词轻读）
+  function getToneMark(word, idx, total) {
+    const lk = String(word || '').toLowerCase().replace(/[^a-z']/g, '');
+    if (!lk) return { ch: '', cls: '' };
+    if (WEAK_WORDS.has(lk)) return { ch: '˙', cls: 'light' };
+    if (idx === total - 1 || /[?!]$/.test(word)) return { ch: 'ˇ', cls: 'rise' };
+    return { ch: 'ˊ', cls: 'stress' };
+  }
+
   function getWordSplitHint(w) {
     const c = String(w || '').toLowerCase().replace(/[^a-z]/g, ''); if (c.length < 5) return '';
     for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) return `${x.p}(${x.m})+${c.slice(x.p.length)}`;
@@ -923,20 +895,32 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     const seen = new Set();
     const reductions = { 'going to':{ph:'gonn[a]',tip:'弱读 gonna',type:'link'}, 'want to':{ph:'wan[t]',tip:'吞音 wanna',type:'silent'}, 'got to':{ph:'go[t]',tip:'闪音 gotta',type:'silent'}, 'kind of':{ph:'kin[d]‿',tip:'连读 kinda',type:'link'}, 'out of':{ph:'ou[t]‿',tip:'闪音 outta',type:'link'}, 'let me':{ph:'le[t]',tip:'t 省略',type:'silent'}, 'give me':{ph:'gi[ve]',tip:'v 省略',type:'silent'} };
     return tokens.map((cur, i) => {
+      const tone = getToneMark(cur, i, tokens.length);
       const lk = String(cur || '').toLowerCase().replace(/[^a-z']/g, '');
       const split = (lk && !seen.has(lk)) ? getWordSplitHint(cur) : ''; if (lk) seen.add(lk);
       const next = tokens[i + 1], cc = cur.replace(/[^A-Za-z']/g, ''), nc = next ? next.replace(/[^A-Za-z']/g, '') : '';
       const pair = (cc + ' ' + nc).toLowerCase();
-      if (reductions[pair]) return { word: cur, ...reductions[pair], split };
+      if (reductions[pair]) return { word: cur, tone, ...reductions[pair], split, slur: true };
       if (!/[,;:!?]$/.test(cur) && cc && nc) {
         const lc = cc.slice(-1).toLowerCase(), fc = nc[0].toLowerCase();
         const lv = 'aeiouy'.includes(lc), fv = 'aeiou'.includes(fc) || /^h(our|onest|onor)/i.test(nc);
-        if (!lv && fv) return { word: cur, ph: `${cur}‿`, tip: '辅元连读', split, type:'link' };
-        if ('tdpbkg'.includes(lc) && !fv && lc !== fc) return { word: cur, ph: cur.replace(/([tdpbkgTDPBKG])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}失爆`, split, type:'silent' };
-        if (!lv && lc === fc) return { word: cur, ph: cur.replace(/([a-zA-Z])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}叠合`, split, type:'silent' };
+        if (!lv && fv) return { word: cur, tone, ph: `${cur}‿`, tip: '辅元连读', split, type:'link', slur: true };
+        if ('tdpbkg'.includes(lc) && !fv && lc !== fc) return { word: cur, tone, ph: cur.replace(/([tdpbkgTDPBKG])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}失爆`, split, type:'silent', slur: false };
+        if (!lv && lc === fc) return { word: cur, tone, ph: cur.replace(/([a-zA-Z])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}叠合`, split, type:'silent', slur: false };
       }
-      return { word: cur, ph: '', tip: '', split, type:'normal' };
+      return { word: cur, tone, ph: '', tip: '', split, type:'normal', slur: false };
     });
+  }
+
+  function renderWordColHTML(c, color) {
+    const slurHtml = c.slur
+      ? `<div class="w-slur-wrap"><svg class="w-slur-svg" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M 18 1 Q 56 15 96 1" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></svg></div>`
+      : '';
+    return `<div class="w-tone ${c.tone.cls}">${c.tone.ch}</div>`
+      + `<div class="w-r1" style="color:${color}">${c.word}</div>`
+      + slurHtml
+      + ((c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : '')
+      + (c.split ? `<div class="w-r4">${c.split}</div>` : '');
   }
 
   function getHeat(c) {
@@ -1111,7 +1095,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     const ov = $('tkOverlay'), wrap = $('listModeWrap');
     if (mode === 'tiktok') {
       stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_PHONE);
-      if (IS_PHONE) $('tkGuideText').textContent = '上滑下一句 · 下滑上一句 · 右滑归档 · 左滑彻底删除 · 点击播停';
+      if (IS_PHONE) $('tkGuideText').textContent = '上滑下句 · 下滑上句 · 右滑归档 · 左滑删 · 双指放大纯净/缩小还原';
       else { applyNextFloatState(); applyPanelFloatState(); renderAssistDot(); }
       renderTiktokCard(true); if (autoPlay) tkStartPlayCurrent();
     } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); }
@@ -1198,7 +1182,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     if (!IS_PHONE) frag.appendChild(createGapEl(wObj.key, 0, true));
     cols.forEach((c, i) => {
       const el = document.createElement('div'); el.className = 'word-col';
-      el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`;
+      el.innerHTML = renderWordColHTML(c, heat.color);
       if (!IS_PHONE) {
         el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); });
         el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(wObj.key, i); } });
@@ -1209,20 +1193,40 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     $('tkWords').replaceChildren(frag);
   }
 
-  // 手机 & 平板触屏手势
+  // === OPT-81: 手机端还原双指放大进入纯净模式、双指缩小还原 ===
   if (IS_TOUCH) {
     const stage = $('tkStage'); let sx = 0, sy = 0, moved = false, longT = null;
+    let pinchStartDist = 0, pinchHandled = false;
+    const touchDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
     stage.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        clearTimeout(longT);
+        pinchStartDist = touchDist(e.touches);
+        pinchHandled = false;
+        return;
+      }
       if (e.touches.length !== 1 || e.target?.closest?.('button, input, .modal-box')) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false;
       if (IS_PHONE) { clearTimeout(longT); longT = setTimeout(() => { if (!moved) { pref.rateIdx = RATE_STEPS.indexOf(1.5); speechRate = 1.5; syncControlLabels(); showToast('⚡ 临时 1.5x'); } }, 360); }
     }, { passive: true });
     stage.addEventListener('touchmove', e => {
+      if (e.touches.length === 2 && pinchStartDist > 0 && !pinchHandled) {
+        const diff = touchDist(e.touches) - pinchStartDist;
+        if (diff > 30 && !isPureMode) {
+          pinchHandled = true; isPureMode = true; $('tkOverlay').classList.add('pure'); showToast('🧘 纯净模式');
+        } else if (diff < -30 && isPureMode) {
+          pinchHandled = true; isPureMode = false; $('tkOverlay').classList.remove('pure'); showToast('已还原界面');
+        }
+        return;
+      }
       if (e.touches.length !== 1) return;
       if (Math.abs(e.touches[0].clientX - sx) > 8 || Math.abs(e.touches[0].clientY - sy) > 8) { moved = true; clearTimeout(longT); }
     }, { passive: true });
     stage.addEventListener('touchend', e => {
       clearTimeout(longT);
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (pinchHandled) { pinchHandled = false; return; }
       if (IS_PHONE && speechRate === 1.5 && !moved) { pref.rateIdx = 0; speechRate = 1.0; syncControlLabels(); }
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 48) { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); }
@@ -1288,7 +1292,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       }, 60);
     });
 
-    // OPT-78: 网页端空白处左键与右键互换（左键=下一句，右键=上一句，右键右滑=彻底删除，中键=播放/暂停）
+    // OPT-82: 网页端和平板网页端鼠标中键点击空白区域 = 彻底删除
     (() => {
       const stage = $('tkStage'), wrap = $('tkScaleWrap');
       let down = false, rightDown = false, sx = 0, sy = 0, moved = false, suppressCtxMenu = false;
@@ -1297,11 +1301,13 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
         if (e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
         e.preventDefault();
         if (suppressCtxMenu) { suppressCtxMenu = false; return; }
-        tkLoadPrev(); // OPT-78: 右键改为上一句
+        tkLoadPrev();
       });
       stage.addEventListener('auxclick', e => {
         if (e.button !== 1 || e.target?.closest?.('#tkCard, button, input, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
-        e.preventDefault(); tkTogglePause();
+        e.preventDefault();
+        const cur = getCurrentTkItem();
+        if (cur) hardDeleteItem(cur.key); // OPT-82: 中键点击空白处 = 彻底删除
       });
       stage.addEventListener('mousedown', e => {
         if (e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar, .assist-dot, .dot-menu, .nav-action-grid')) return;
@@ -1352,7 +1358,6 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     }, { passive: false });
   }
 
-  // 点击空白处：手机端播停，网页端改为下一句（OPT-78）
   $('tkStage').addEventListener('click', e => {
     if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 6) return;
     if ((window.getSelection()?.toString() || '').trim()) return;
@@ -1426,7 +1431,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
       if (!IS_PHONE) wr.appendChild(createGapEl(w.key, 0, true));
       cols.forEach((c, i) => {
         const el = document.createElement('div'); el.className = 'word-col';
-        el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`;
+        el.innerHTML = renderWordColHTML(c, heat.color);
         if (!IS_PHONE) {
           el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); });
           el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(w.key, i); } });

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V14.2">
-<title>听力为王 V14.2</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V14.3">
+<title>听力为王 V14.3</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -161,7 +161,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-group-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
 .tk-group-chip.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* OPT-56: 恢复卡片下方超大「上一句 / 下一句」按钮，字号更大更清晰 */
 .tk-card-nav-row{width:var(--card-w);max-width:96%;display:flex;align-items:stretch;justify-content:space-between;gap:16px;margin-top:26px;z-index:8;flex-shrink:0}
 .tk-big-nav-btn{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:14px 20px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);cursor:pointer;user-select:none;box-shadow:0 6px 18px rgba(15,23,42,.08);transition:border-color .15s,background .15s,transform .12s}
 .tk-big-nav-btn:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
@@ -241,7 +240,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击检测更新并查看全部历史优化编号">V14.2</span>
+        <span class="ver-pill" id="verBtnList" title="点击检测更新并查看全部历史优化编号">V14.3</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -287,7 +286,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V14.2</span>
+      <span class="ver-pill" id="verBtnTk">V14.3</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -302,7 +301,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击检测更新并查看全部历史优化编号">V14.2</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击检测更新并查看全部历史优化编号">V14.3</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" id="statBoxUnm" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -314,12 +313,12 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       <div class="nav-action-grid">
         <button class="nav-act-btn" id="railPrevBtn" title="上一句 (↑)">⬆️</button>
         <button class="nav-act-btn" id="railNextBtn" title="下一句 (↓)">⬇️</button>
-        <button class="nav-act-btn" id="railMasterBtn" title="标记掌握 (←)">❤️</button>
+        <button class="nav-act-btn" id="railMasterBtn" title="标记掌握 (→)">❤️</button>
         <button class="nav-act-btn" id="railLoopBtn" title="自动连播开关 (R)">🔁</button>
         <button class="nav-act-btn" id="railRateBtn" title="切换语速">⚡</button>
         <button class="nav-act-btn" id="railEngineBtn" title="切换语音引擎">🎙</button>
         <button class="nav-act-btn" id="railArchiveBtn" title="归档留存">📦</button>
-        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (→ / Backspace)">🗑</button>
+        <button class="nav-act-btn danger-btn" id="railDelBtn" title="彻底删除 (← / Backspace)">🗑</button>
       </div>
 
       <button class="nav-item active" id="navTiktokBtn">🎬 刷句模式</button>
@@ -333,9 +332,9 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       <div class="nav-spacer"></div>
       <div class="nav-hotkey-box">
         <div><kbd>/</kbd>：撤销 · <kbd>。</kbd>/<kbd>.</kbd>：纯净模式</div>
-        <div><kbd>空白区左键滑</kbd>：上/下切 · 右归档 · 左删</div>
+        <div><kbd>空白区左键滑</kbd>：上/下切 · 右掌握 · 左删</div>
         <div><kbd>中键点单词</kbd>：前置词在最前方复制两遍</div>
-        <div><kbd>↑</kbd>/<kbd>↓</kbd> 或 滚轮：切句 · <kbd>←</kbd>掌握 · <kbd>→</kbd>/<kbd>⌫</kbd>删</div>
+        <div><kbd>↑</kbd>/<kbd>↓</kbd> 或 滚轮：切句 · <kbd>→</kbd>掌握 · <kbd>←</kbd>/<kbd>⌫</kbd>删</div>
       </div>
     </aside>
 
@@ -376,7 +375,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
       <div id="tkGroupBar" class="tk-group-bar"></div>
 
-      <!-- OPT-56: 恢复超大「上一句 / 下一句」按钮，置于卡片下方，句字更清晰 -->
       <div class="tk-card-nav-row">
         <div id="tkPrevPeek" class="tk-big-nav-btn prev" title="点击切换到上一句">
           <span class="tk-big-nav-lbl">← 上一句</span>
@@ -394,7 +392,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide">/ 撤销 · 。纯净模式 · 点击弹窗空白自动关闭 · 空白处左键滑动（不暂停） · 卡片内放心划词</span>
+    <span class="tk-guide">/ 撤销 · 。纯净模式 · → 掌握 · ←/⌫ 删除 · 空白处左键滑动绝不暂停</span>
   </div>
 </div>
 
@@ -410,7 +408,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V14.2 · 全部历史优化编号清单</h3>
+    <h3 class="modal-title">📜 听力为王 V14.3 · 全部历史优化编号清单</h3>
     <div id="verCheckBox" class="ver-check-box">
       <span id="verCheckText">正在检测线上最新版本...</span>
       <button id="verForceUpdateBtn" class="btn primary" style="display:none">🚀 立即更新到最新版</button>
@@ -452,43 +450,44 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V14.2';
+  const APP_VERSION = 'V14.3';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const OPT_CATALOG = [
-    { group: '一、V14.2 最新升级（仅网页端）', items: [
+    { group: '一、V14.3 最新修复（仅网页端）', items: [
+      { id: 'OPT-57', ver: 'V14.3', desc: '彻底根治空白区域滑动松开误暂停（click 时直接校验按下与松开坐标位移 >6px）' },
+      { id: 'OPT-58', ver: 'V14.3', desc: '左右箭头功能互换：→ 标记已掌握，← 彻底删除' }
+    ]},
+    { group: '二、V14.2 历史升级（仅网页端）', items: [
       { id: 'OPT-55', ver: 'V14.2', desc: '点击版本更新弹窗（及其他浮窗）外部空白区域自动关闭' },
       { id: 'OPT-56', ver: 'V14.2', desc: '恢复卡片下方超大「上一句 / 下一句」按钮，放大字号提升清晰度' }
     ]},
-    { group: '二、V14.1 历史升级（仅网页端）', items: [
-      { id: 'OPT-51', ver: 'V14.1', desc: '「上一句 / 下一句」移至卡片上方（V14.2 已按要求放回卡片下方大按钮 OPT-56）' },
+    { group: '三、V14.1 历史升级（仅网页端）', items: [
       { id: 'OPT-52', ver: 'V14.1', desc: '新增快捷键：/ 实现撤销，。或 . 实现纯净模式' },
       { id: 'OPT-53', ver: 'V14.1', desc: '点击左侧「未掌握 / 已掌握 / 总句 / 已删除」弹出对应列表浮窗，点击可直跳播放' },
       { id: 'OPT-54', ver: 'V14.1', desc: '左侧动作按钮改为纯图标（去掉多余文字提示）' }
     ]},
-    { group: '三、V14.0 历史修复（仅网页端）', items: [
-      { id: 'OPT-46', ver: 'V14.0', desc: '修复按住鼠标上下滑动后一松开就自动暂停的问题' },
+    { group: '四、V14.0 历史修复（仅网页端）', items: [
       { id: 'OPT-47', ver: 'V14.0', desc: '鼠标左键上下左右滑动仅在卡片外空白区域有效，卡片内放心划词不触发删除' },
       { id: 'OPT-48', ver: 'V14.0', desc: '鼠标中键点击某单词时，将该词及前置词在最前方复制两遍' },
       { id: 'OPT-49', ver: 'V14.0', desc: '划词后自动展示同组句子栏，按单词数从少到多排序并可点击切换' }
     ]},
-    { group: '四、V13.8 ~ V13.9 历史修复（仅网页端）', items: [
+    { group: '五、V13.8 ~ V13.9 历史修复（仅网页端）', items: [
       { id: 'OPT-43', ver: 'V13.9', desc: '单词前后「+」插词按 Enter 仅将该词重复 3 遍插入' },
       { id: 'OPT-45', ver: 'V13.9', desc: '鼠标左键按住上下滑动增加 App 同款丝滑阻尼与弹性回弹' },
-      { id: 'OPT-38', ver: 'V13.8', desc: '保留全部历次变动记录（OPT-01 ~ OPT-56 完整展示）' },
+      { id: 'OPT-38', ver: 'V13.8', desc: '保留全部历次变动记录（OPT-01 ~ OPT-58 完整展示）' },
       { id: 'OPT-39', ver: 'V13.8', desc: '卡片支持四个角等比例缩放 + 四条边自由调整宽高' },
       { id: 'OPT-40', ver: 'V13.8', desc: '所有句子全部自动后台静默缓存微软读音' },
       { id: 'OPT-41', ver: 'V13.8', desc: '去掉界面上的「在读已缓存」徽章' },
       { id: 'OPT-42', ver: 'V13.8', desc: '统计改为「未掌握 / 已掌握 / 总句 / 已删除」' }
     ]},
-    { group: '五、V10.0 ~ V13.7 基础与三端同步', items: [
+    { group: '六、V10.0 ~ V13.7 基础与三端同步', items: [
       { id: 'OPT-35', ver: 'V13.7', desc: '中键复制两遍打独立标记 prefixDup，仅标记句完整显示' },
       { id: 'OPT-36', ver: 'V13.7', desc: '点击版本号自动检测线上最新版本并支持一键强制更新' },
       { id: 'OPT-31', ver: 'V13.6', desc: '划词自动与当前句成组（groupId），单词越少越靠前' },
       { id: 'OPT-34', ver: 'V13.6', desc: '原句下方恢复小字中文翻译（自动翻译并本地缓存）' },
       { id: 'OPT-25', ver: 'V13.5', desc: '顶部渐变热度色带小点实时显示当前遍数（上限 500 遍）' },
-      { id: 'OPT-28', ver: 'V13.5', desc: '退格键（Backspace）与右键（→）彻底删除当前句' },
       { id: 'OPT-01', ver: 'V10.0', desc: '三端核心数据实时互通（Supabase vocab_sync）' },
       { id: 'OPT-02', ver: 'V13.2', desc: '激励数据三端同步（单句次数、总次数、活跃在线时长）' },
       { id: 'OPT-03', ver: 'V10.0', desc: '微软 Azure 神经语音 + Cache Storage 本地持久音频缓存' },
@@ -545,7 +544,13 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   let speechRate = RATE_STEPS[pref.rateIdx] || 1.0;
   let filterIdx = 0, filterMode = 'active', page = 0;
   let isPlaying = false, activeKey = '', playSessionId = 0, playTimer = null, watchdogTimer = null;
-  let justDragged = false;
+
+  // OPT-57: 用按下坐标精确判断是否发生过拖拽（彻底消除 click 与 mouseup 的时序竞争）
+  let pointerDownX = 0, pointerDownY = 0;
+  document.addEventListener('pointerdown', e => {
+    pointerDownX = e.clientX; pointerDownY = e.clientY;
+  }, true);
+
   const historyStack = [], azureAudioCache = new Map(), inFlightAzure = new Map(), zhPending = new Set();
   const player = new Audio(); player.preload = 'auto';
 
@@ -638,11 +643,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     $('tkWebOnlinePill').textContent = `⏱ ${onStr}`;
   }
 
-  // OPT-55: 点击所有弹窗遮罩（空白区域）自动关闭
   document.querySelectorAll('.modal-mask').forEach(mask => {
-    mask.addEventListener('click', e => {
-      if (e.target === mask) mask.style.display = 'none';
-    });
+    mask.addEventListener('click', e => { if (e.target === mask) mask.style.display = 'none'; });
   });
 
   function openStatPopup(type) {
@@ -1126,7 +1128,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     }, 60);
   });
 
-  // 空白区域左键滑动（卡片内无效，松手绝不暂停）
+  // 空白区域左键滑动（OPT-57 彻底无误暂停；OPT-58 右滑掌握、左滑删除）
   (() => {
     const stage = $('tkStage'), card = $('tkCard');
     let down = false, sx = 0, sy = 0, moved = false;
@@ -1147,12 +1149,11 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     });
     document.addEventListener('mouseup', e => {
       if (!down) return; down = false; card.classList.remove('dragging');
-      if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 120); }
       const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem();
       if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) {
         if (dy < 0) tkLoadNext(true); else tkLoadPrev();
       } else if (moved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) {
-        if (dx > 0) archiveItem(cur.key); else hardDeleteItem(cur.key);
+        if (dx > 0) tkMarkMaster(true); else hardDeleteItem(cur.key);
       } else {
         card.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease';
         card.style.transform = 'scale(var(--card-scale)) translate(0, 0)';
@@ -1192,7 +1193,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     const it = stats[cur.key]; it.mastered = !it.mastered; it.weight = it.mastered ? Math.max(12, Math.round(getWeight(it) * 0.35)) : 120; it.last = Date.now();
     saveAllLocal(); pushSupabase(true);
     if (withPop && it.mastered) { const pop = $('tkHeartPop'); pop.classList.add('show'); setTimeout(() => pop.classList.remove('show'), 460); }
-    showToast(it.mastered ? '← 已标记掌握' : '已取消掌握'); renderTiktokCard();
+    showToast(it.mastered ? '→ 已标记掌握' : '已取消掌握'); renderTiktokCard();
   }
   function archiveItem(key) {
     if (!stats[key]) return; stopPlay(true); pushHistory('归档');
@@ -1275,11 +1276,15 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     if (e.deltaY > 0) tkLoadNext(true); else tkLoadPrev();
     setTimeout(() => { wheelLock = false; }, 300);
   }, { passive: false });
+
+  // OPT-57: 点击时严格校验按下与松开的坐标位移，超过 6px 绝不触发暂停
   $('tkStage').addEventListener('click', e => {
-    if (justDragged || (window.getSelection()?.toString() || '').trim()) return;
+    if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 6) return;
+    if ((window.getSelection()?.toString() || '').trim()) return;
     if (!e.target?.closest?.('button, .tk-ctx, input, .word-gap, .rh, .tk-big-nav-btn, .tk-group-bar')) tkTogglePause();
   });
 
+  // OPT-58: 左右箭头功能互换（→ 标记已掌握，← 彻底删除）
   document.addEventListener('keydown', e => {
     const tag = (e.target?.tagName || '').toUpperCase();
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
@@ -1291,8 +1296,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     if (pref.viewMode === 'tiktok') {
       if (e.key === 'ArrowDown' || e.key.toLowerCase() === 'j') { e.preventDefault(); tkLoadNext(true); }
       else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'k') { e.preventDefault(); tkLoadPrev(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); tkMarkMaster(true); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); tkMarkMaster(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); }
       else if (e.code === 'Space') { e.preventDefault(); tkTogglePause(); }
       else if (e.key.toLowerCase() === 'r') { e.preventDefault(); pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }
       else if (e.key.toLowerCase() === 'p') { e.preventDefault(); isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }

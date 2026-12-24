@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V15.3">
-<title>听力为王 V15.3</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V15.4">
+<title>听力为王 V15.4</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -71,12 +71,17 @@ body.dark .ver-pill{background:#334155}
 .badge-m{padding:1px 6px;border-radius:999px;background:rgba(22,163,74,.14);color:var(--good);font-size:10.5px;font-weight:700}
 .context-box{flex:1;min-width:140px;border-left:3px solid var(--accent);padding:3px 8px;background:var(--accent-soft);border-radius:0 5px 5px 0;user-select:text}
 body.dark .context-box{background:rgba(37,99,235,.15)}
-.context-en{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.context-zh{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.context-en{font-size:11px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.context-zh{font-size:10px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* 单词行 + OPT-83 中文声调重音 + OPT-84 音乐连读弧线 */
-.word-row,.tk-words{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 0}
-.tk-words{justify-content:center;padding:10px 0}
+/* ==================== V15.4 网页端排版降噪：主句严格一条直线 ==================== */
+.word-row,.tk-words{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start !important;
+  gap:8px 2px;
+}
+.tk-words{justify-content:center;padding:8px 0}
 .word-gap{display:inline-flex;align-items:center;justify-content:center;width:12px;min-height:42px;cursor:pointer;position:relative;flex-shrink:0;border-radius:6px;transition:width .14s,background .14s}
 .word-gap:hover{width:26px;background:rgba(37,99,235,.14)}
 .word-gap::after{content:'+';opacity:0;font-size:16px;font-weight:900;color:var(--accent);line-height:1;transition:opacity .12s}
@@ -86,23 +91,81 @@ body.dark .context-box{background:rgba(37,99,235,.15)}
 .word-gap.edge:hover::after{opacity:1}
 .inline-insert-input{height:30px;width:110px;padding:2px 8px;margin:4px 4px;border:2px solid var(--accent);border-radius:7px;font:700 13px/1.2 sans-serif;color:var(--text);background:var(--surface);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
 
-.word-col{position:relative;display:inline-flex;flex-direction:column;align-items:center;padding:1px 4px;border-radius:6px;cursor:pointer;user-select:text}
+.word-col{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  padding:0 3px;
+  border-radius:6px;
+  cursor:pointer;
+  user-select:text;
+}
 .word-col:hover{background:rgba(37,99,235,.08)}
-.w-tone{font-size:14px;font-weight:900;line-height:1;height:15px;margin-bottom:2px;user-select:none}
+.w-tone{
+  font-size:12px !important;
+  font-weight:900;
+  line-height:1;
+  height:14px !important;
+  margin-bottom:2px;
+  user-select:none;
+}
 .w-tone.stress{color:#f59e0b}
 .w-tone.rise{color:#22c55e}
-.w-tone.light{color:var(--muted);opacity:.55;font-size:12px}
-.w-r1{font-size:clamp(17px,2.1vw,22px);font-weight:800;line-height:1.18}
-.w-slur-wrap{width:100%;height:12px;display:flex;justify-content:flex-end;pointer-events:none;margin-top:-2px;margin-bottom:1px;overflow:visible}
-.w-slur-svg{width:calc(100% + 18px);height:12px;overflow:visible;margin-right:-16px}
-.w-tip-inline{display:inline-flex;align-items:center;gap:3px;margin-top:2px;white-space:nowrap}
-.w-r2{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700;padding:0 3px;border-radius:3px}
+.w-tone.light{color:var(--muted);opacity:.55;font-size:11px !important}
+.w-r1{
+  font-size:clamp(17px,2.1vw,22px);
+  font-weight:800;
+  line-height:1.15 !important;
+}
+.w-slur-wrap{
+  width:100%;
+  height:8px !important;
+  display:flex;
+  justify-content:flex-end;
+  pointer-events:none;
+  margin-top:-1px !important;
+  margin-bottom:1px !important;
+  overflow:visible;
+}
+.w-slur-svg{
+  width:calc(100% + 14px) !important;
+  height:8px !important;
+  overflow:visible;
+  margin-right:-12px !important;
+}
+.w-tip-inline{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  margin-top:2px !important;
+  white-space:nowrap;
+  opacity:.85;
+}
+.tk-words .w-r2,.w-r2{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:9px !important;
+  font-weight:700;
+  padding:0 3px;
+  border-radius:3px;
+}
 .w-r2.link{color:var(--good);background:rgba(22,163,74,.14)}
 .w-r2.silent{color:var(--muted);text-decoration:underline dotted var(--muted)}
-.w-r3{font-size:9px;font-weight:700;white-space:nowrap}
+.tk-words .w-r3,.w-r3{
+  font-size:8.5px !important;
+  font-weight:700;
+  white-space:nowrap;
+}
 .w-r3.link{color:var(--good)}
 .w-r3.silent{color:var(--warn)}
-.w-r4{font-size:9px;font-weight:700;color:#7c3aed;margin-top:1px;white-space:nowrap}
+.tk-words .w-r4,.w-r4{
+  font-size:8.5px !important;
+  font-weight:700;
+  color:#7c3aed;
+  margin-top:1px !important;
+  white-space:nowrap;
+  opacity:.82;
+}
 body.dark .w-r4{color:#a78bfa}
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 
@@ -161,15 +224,33 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .tk-count-pill{font-size:13px;font-weight:900;padding:3px 11px;border-radius:999px;border:1.5px solid transparent}
 .tk-round-pill{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--surface-2);padding:3px 9px;border-radius:999px}
 
-/* OPT-87: 原句与中文翻译字号调小，突出核心划词句子 */
-.tk-ctx{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 10px 10px 0;font-size:12px;line-height:1.45;color:var(--muted);user-select:text}
-body.dark .tk-ctx{background:rgba(37,99,235,.12);color:#cbd5e1}
-.tk-ctx-zh{font-size:11px;color:var(--muted);opacity:.78;margin-top:4px;padding-top:4px;border-top:1px dashed var(--border);line-height:1.38;user-select:text}
-.tk-words .w-r1{font-size:clamp(30px,5vw,48px);line-height:1.18}
-.tk-words .w-r2{font-size:10.5px}
-.tk-words .w-r3{font-size:9.5px}
-.tk-words .w-r4{font-size:9.5px}
-.tk-words .w-tone{font-size:16px;height:18px}
+/* V15.4: 原句与中文翻译进一步调小，突出核心划词句子 */
+.tk-ctx{
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  padding:6px 10px !important;
+  border-radius:0 9px 9px 0;
+  font-size:10.5px !important;
+  line-height:1.4 !important;
+  color:var(--muted);
+  opacity:.88;
+  user-select:text;
+}
+body.dark .tk-ctx{background:rgba(37,99,235,.1);color:#94a3b8}
+.tk-ctx-zh{
+  font-size:9.5px !important;
+  color:var(--muted);
+  opacity:.72 !important;
+  margin-top:3px !important;
+  padding-top:3px !important;
+  border-top:1px dashed var(--border);
+  line-height:1.35 !important;
+  user-select:text;
+}
+.tk-words .w-r1{
+  font-size:clamp(28px,4.6vw,44px) !important;
+  line-height:1.15 !important;
+}
 
 .tk-group-bar{width:100%;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--muted)}
 .tk-group-bar.show{display:flex}
@@ -241,7 +322,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   .tk-stage{padding:16px 14px;overflow:hidden}
   .tk-scale-wrap{width:100%!important;gap:0!important;will-change:transform,opacity}
   .tk-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 6px!important;min-height:auto!important;transform:none!important}
-  .tk-words .w-r1{font-size:clamp(32px,8vw,46px)}
+  .tk-words .w-r1{font-size:clamp(32px,8vw,46px) !important}
   .tk-ctx{background:transparent!important;border-left:3px solid var(--accent);padding:6px 12px}
   .tk-card-nav-row,.rh,.card-side,.pin-float-btn,.assist-dot,.word-gap,.tk-group-bar,.nav-act-btn.is-btn-floating{display:none!important}
   .tk-bottom{padding:6px 10px;background:transparent;border-top:0}
@@ -282,7 +363,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList">V15.3</span>
+        <span class="ver-pill" id="verBtnList">V15.4</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -329,7 +410,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V15.3</span>
+      <span class="ver-pill" id="verBtnTk">V15.4</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -346,7 +427,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb">V15.3</span>
+        <span class="ver-pill" id="verBtnWeb">V15.4</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" id="statBoxUnm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -462,7 +543,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V15.3 · 版本检测与全部历史优化编号</h3>
+    <h3 class="modal-title">📜 听力为王 V15.4 · 版本检测与全部历史优化编号</h3>
     <div id="verCheckBox" class="ver-check-box">
       <span id="verCheckText">已开启自动静默更新，也可随时手动强制更新</span>
       <button id="verForceUpdateBtn" class="btn primary">🚀 手动强制更新</button>
@@ -504,12 +585,13 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V15.3';
+  const APP_VERSION = 'V15.4';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const OPT_CATALOG = [
-    { group: '一、V15.1 ~ V15.3 最新升级', items: [
+    { group: '一、V15.1 ~ V15.4 最新升级', items: [
+      { id: 'OPT-91', ver: 'V15.4', desc: '网页端主句改为 flex-start 严格一条水平直线对齐，连读技巧/弧线/词根及原句翻译进一步缩小降噪' },
       { id: 'OPT-89', ver: 'V15.3', desc: '网页端单个功能键右键独立分离浮动，拖动靠近其他浮动键时自动边界磁吸对齐并高亮动画' },
       { id: 'OPT-90', ver: 'V15.3', desc: '保留自动静默更新的同时，在版本号弹窗保留「🚀 手动强制更新」按钮' },
       { id: 'OPT-86', ver: 'V15.2', desc: '网页端左键点击卡片内部 = 播放/暂停（空白处仍为下一句）' },
@@ -784,16 +866,13 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
         const W = 42, H = 42;
         let didSnap = false;
 
-        // 边界磁吸对齐检测（与其它已浮动的按钮边缘/间距自动吸附）
         for (const oid of btnFloatIds) {
           if (oid === id || !pref.btnFloats[oid]?.floating) continue;
           const ol = Number(pref.btnFloats[oid].left) || 0;
           const ot = Number(pref.btnFloats[oid].top) || 0;
-          // 水平左对齐 / 右贴左 / 左贴右
           if (Math.abs(nl - ol) < SNAP_DIST) { nl = ol; didSnap = true; }
           else if (Math.abs((nl + W + SNAP_GAP) - ol) < SNAP_DIST) { nl = ol - W - SNAP_GAP; didSnap = true; }
           else if (Math.abs(nl - (ol + W + SNAP_GAP)) < SNAP_DIST) { nl = ol + W + SNAP_GAP; didSnap = true; }
-          // 垂直顶对齐 / 下贴顶 / 顶贴下
           if (Math.abs(nt - ot) < SNAP_DIST) { nt = ot; didSnap = true; }
           else if (Math.abs((nt + H + SNAP_GAP) - ot) < SNAP_DIST) { nt = ot - H - SNAP_GAP; didSnap = true; }
           else if (Math.abs(nt - (ot + H + SNAP_GAP)) < SNAP_DIST) { nt = ot + H + SNAP_GAP; didSnap = true; }
@@ -996,7 +1075,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
   }
   function renderWordColHTML(c, color) {
     const slurHtml = c.slur
-      ? `<div class="w-slur-wrap"><svg class="w-slur-svg" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M 18 1 Q 56 15 96 1" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/></svg></div>`
+      ? `<div class="w-slur-wrap"><svg class="w-slur-svg" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M 18 1 Q 56 10 96 1" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></svg></div>`
       : '';
     return `<div class="w-tone ${c.tone.cls}">${c.tone.ch}</div>`
       + `<div class="w-r1" style="color:${color}">${c.word}</div>`
@@ -1282,7 +1361,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     $('tkWords').replaceChildren(frag);
   }
 
-  // === OPT-81 & OPT-85: 手机端双指缩放纯净模式 + 丝滑左右跟手滑动动画 ===
+  // === 手机端双指缩放纯净模式 + 丝滑左右跟手滑动动画 ===
   if (IS_TOUCH) {
     const stage = $('tkStage'), wrap = $('tkScaleWrap');
     let sx = 0, sy = 0, moved = false, longT = null, axis = null;
@@ -1447,7 +1526,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     }, { passive: false });
   }
 
-  // OPT-86: 网页端左键点击卡片内部 = 播放/暂停；点击卡片外空白处 = 下一句
+  // 网页端左键点击卡片内部 = 播放/暂停；点击卡片外空白处 = 下一句
   $('tkStage').addEventListener('click', e => {
     if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 6) return;
     if ((window.getSelection()?.toString() || '').trim()) return;
@@ -1541,7 +1620,7 @@ body.dark .assist-dot{background:rgba(241,245,249,0.9);color:#0f172a;border-colo
     updateAllStatsUI();
   }
 
-  // OPT-90: 版本号弹窗 + 手动强制更新按钮
+  // 版本号弹窗 + 手动强制更新按钮
   async function openChangelog() {
     $('changelogList').innerHTML = OPT_CATALOG.map(g =>
       `<div class="opt-group-title">${g.group}</div>` +

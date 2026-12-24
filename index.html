@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V17.8">
+<meta name="apple-mobile-web-app-title" content="听力为王 V17.7">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
-<title>听力为王 V17.8</title>
+<title>听力为王 V17.7</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -147,28 +147,35 @@ body.dark .tk-best-btn.has-best{color:#fbbf24}
 
 .tk-stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;overflow:hidden;touch-action:none;transition:background .25s ease}
 
-/* V17.8: 纯透明镂空呼吸边框（绝不遮挡中间句子） */
+/* V17.7: 录音整屏好看边框 + 呼吸光晕 */
 .tk-stage::before{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:26;opacity:0;
-  background:none;
-  border:3px solid rgba(244,63,94,.75);
-  box-shadow:inset 0 0 28px rgba(244,63,94,.22), inset 0 0 64px rgba(59,130,246,.12);
-  transition:opacity .2s ease;
+  border:3px solid transparent;
+  background:
+    linear-gradient(var(--bg),var(--bg)) padding-box,
+    linear-gradient(135deg,rgba(244,63,94,.72),rgba(59,130,246,.68),rgba(16,185,129,.72),rgba(244,63,94,.72)) border-box;
+  box-shadow:inset 0 0 28px rgba(244,63,94,.20), inset 0 0 60px rgba(59,130,246,.12);
+  transition:opacity .22s ease;
 }
 .tk-stage.rec-active{
-  background:radial-gradient(circle at 50% 45%, rgba(244,63,94,.06), transparent 70%)!important;
+  background:radial-gradient(circle at 50% 45%, rgba(244,63,94,.08), transparent 68%)!important;
 }
 .tk-stage.rec-active::before{
   opacity:1;animation:recFrameBreath 1.5s ease-in-out infinite;
 }
 .tk-stage.rec-cancel::before{
   opacity:1;animation:none;
-  border-color:rgba(148,163,184,.72);
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,rgba(148,163,184,.7),rgba(100,116,139,.65)) border-box;
   box-shadow:inset 0 0 24px rgba(148,163,184,.18);
 }
+.tk-stage.rec-stt::before{
+  opacity:1;animation:none;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,rgba(16,185,129,.8),rgba(59,130,246,.7)) border-box;
+  box-shadow:inset 0 0 28px rgba(16,185,129,.22);
+}
 @keyframes recFrameBreath{
-  0%,100%{border-color:rgba(244,63,94,.55);box-shadow:inset 0 0 18px rgba(244,63,94,.14), inset 0 0 42px rgba(59,130,246,.08)}
-  50%{border-color:rgba(59,130,246,.82);box-shadow:inset 0 0 36px rgba(244,63,94,.28), inset 0 0 74px rgba(59,130,246,.18)}
+  0%,100%{box-shadow:inset 0 0 18px rgba(244,63,94,.16), inset 0 0 42px rgba(59,130,246,.10);filter:brightness(.94)}
+  50%{box-shadow:inset 0 0 38px rgba(244,63,94,.34), inset 0 0 78px rgba(59,130,246,.20);filter:brightness(1.06)}
 }
 
 .tk-web-topbar{display:none;width:100%;max-width:var(--card-w);align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -181,6 +188,7 @@ body.dark .tk-best-btn.has-best{color:#fbbf24}
 .swipe-underlay-icon.left{left:28px}
 .swipe-underlay-icon.right{right:28px}
 
+/* V17.7: 暗色克制、停留更久的顶部提示胶囊 */
 .rec-hud{
   position:absolute;top:16px;left:50%;transform:translateX(-50%);
   display:none;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
@@ -343,7 +351,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.8</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.7</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -395,7 +403,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V17.8</span>
+      <span class="ver-pill" id="verBtnTk">V17.7</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
@@ -415,7 +423,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.8</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.7</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -561,12 +569,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V17.8 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V17.7 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
     <div class="top-ten-box">
-      <div class="top-ten-title">🌟 V17.8 App 端十大最大特点</div>
+      <div class="top-ten-title">🌟 V17.7 App 端十大最大特点</div>
       <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -579,10 +587,10 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <h3 class="modal-title">📖 App 功能速查（点空白处关闭）</h3>
     <div class="top-ten-box">
       <ol class="top-ten-list">
-        <li><b>长按 220ms 录音</b>：纯透明镂空呼吸边框提示，松手即停并评分；回到原位附近继续录音。</li>
+        <li><b>长按 220ms 录音</b>：整屏呼吸渐变边框提示，松手即停并评分；回到原位附近继续录音。</li>
         <li><b>录音方向手势</b>：向左上滑取消；向右/右上滑转文字并算正确率；超 10 秒或跨句自动取消。</li>
         <li><b>切句与掌握</b>：上滑下句、下滑上句；双击或右滑标记已掌握；左滑删除；1.5s 内反向滑动撤销。</li>
-        <li><b>最高分与回放</b>：顶栏「🏆 听最高」直接播放本句最高分录音，不触发边框动画。</li>
+        <li><b>最高分与回放</b>：顶栏「🏆 听最高」播放本句最高分录音，听回放也计入总朗读次数。</li>
         <li><b>高分激励</b>：&gt;95 分自动减 2 遍，高分显性降权并高亮「✨ 读音准确 · 调整全中」。</li>
       </ol>
     </div>
@@ -622,48 +630,47 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V17.8';
+  const APP_VERSION = 'V17.7';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
 
-  const TOP_TEN_V178 = [
-    '录音呼吸边框纯透明镂空，彻底不再遮挡句子',
-    '点击「🏆 听最高」直接播放，不触发录音边框动画',
-    '松手即停 + recReleased 锁 + 窗口兜底，杜绝松手后仍录音',
-    '版本回退带清缓存刷新并提示真实版本切换要求',
+  const TOP_TEN_V177 = [
     '功能介绍弹窗移至黑白模式旁，不占用刷句主屏',
+    '录音整屏呼吸渐变边框 + 卡片微放大，一眼识别录音态',
     '顶部提示胶囊暗色克制、停留延长至 4.2s',
+    '松手即停 + 录音手势互斥，回到原位附近继续录音',
     '切句统一断流：划到下一句/上一句立刻停止所有原音与回放',
-    '最高分实时强同步，新最高分覆盖替换旧录音',
-    '右滑与双击一致，直接表示已掌握',
-    '双向浏览轨迹 + 听回放计入总朗读 + >95 分减 2 遍'
+    '最高分实时强同步：顶栏🏆与评分卡同步，新最高分覆盖替换旧录音',
+    '最高分录音永久留存：除非彻底删除，否则归档与切句均保留',
+    '取消归档语义：右滑与双击一致，直接表示已掌握',
+    '双向浏览轨迹（tkHistory + tkForwardStack），稳定找回前后句',
+    '听自己录音计入总朗读次数，>95 分减 2 遍并高亮准确激励'
   ];
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V17.8', date: '2026-12-25', url: './index.html?v=17.8',
+      ver: 'V17.7', date: '2026-12-25', url: './index.html',
       changes: [
-        '修复录音呼吸边框遮挡句子（改为纯透明镂空）',
-        '「🏆 听最高」播放不再显示录音边框动画',
-        '强化松手即停兜底；优化版本回退跳转与清缓存提示'
+        '顶栏黑白模式旁新增「📖 功能」弹窗入口，释放主屏空间',
+        '录音时整屏呼吸渐变边框 + 卡片微放大；提示胶囊更暗且停留 4.2s'
       ]
     },
     {
-      ver: 'V17.7', date: '2026-12-25', url: './?rollback=V17.7',
-      changes: ['顶栏黑白模式旁新增「📖 功能」弹窗；提示胶囊暗色停留 4.2s']
-    },
-    {
       ver: 'V17.6', date: '2026-12-24', url: './?rollback=V17.6',
-      changes: ['松手即停；切句断流；超 10s 胶囊自动消失；右滑=已掌握']
+      changes: ['松手即停；切句断流；超 10s 胶囊自动消失；最高分同步；右滑=已掌握']
     },
     {
       ver: 'V17.5', date: '2026-12-24', url: './?rollback=V17.5',
-      changes: ['自动更新弹窗；双向浏览栈；回放计入总朗读；>95 分减 2 遍']
+      changes: ['自动更新弹窗；双向浏览栈；回放计入总朗读；读音准确高亮；>95 分减 2 遍']
     },
     {
       ver: 'V17.4', date: '2026-12-24', url: './?rollback=V17.4',
       changes: ['真实浏览历史栈；秒级最高分比较；恢复长按左上取消/右上转文字']
+    },
+    {
+      ver: 'V17.3', date: '2026-12-24', url: './?rollback=V17.3',
+      changes: ['点按松手即停；版本弹窗十大特点；间歇式非长驻提示']
     }
   ];
 
@@ -752,19 +759,61 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     recDbPromise = new Promise((resolve, reject) => {
       if (!('indexedDB' in window)) return reject(new Error('no idb'));
       const req = indexedDB.open(REC_DB_NAME, 1);
-      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(REC_STORE_NAME)) db.createObjectStore(REC_STORE_NAME, { keyPath: 'key' }); };
-      req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(REC_STORE_NAME)) db.createObjectStore(REC_STORE_NAME, { keyPath: 'key' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
     });
     return recDbPromise;
   }
-  async function idbGetBestRec(key) { try { const db = await openRecDb(); return await new Promise((resolve, reject) => { const tx = db.transaction(REC_STORE_NAME, 'readonly'); const req = tx.objectStore(REC_STORE_NAME).get(key); req.onsuccess = () => resolve(req.result || null); req.onerror = () => reject(req.error); }); } catch { return null; } }
-  async function idbPutBestRec(rec) { try { const db = await openRecDb(); await new Promise((resolve, reject) => { const tx = db.transaction(REC_STORE_NAME, 'readwrite'); tx.objectStore(REC_STORE_NAME).put(rec); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); } catch {} }
-  async function idbDeleteBestRec(key) { try { const db = await openRecDb(); await new Promise((resolve, reject) => { const tx = db.transaction(REC_STORE_NAME, 'readwrite'); tx.objectStore(REC_STORE_NAME).delete(key); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); } catch {} }
+
+  async function idbGetBestRec(key) {
+    try {
+      const db = await openRecDb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(REC_STORE_NAME, 'readonly');
+        const req = tx.objectStore(REC_STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    } catch { return null; }
+  }
+
+  async function idbPutBestRec(rec) {
+    try {
+      const db = await openRecDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(REC_STORE_NAME, 'readwrite');
+        tx.objectStore(REC_STORE_NAME).put(rec);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  }
+
+  async function idbDeleteBestRec(key) {
+    try {
+      const db = await openRecDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(REC_STORE_NAME, 'readwrite');
+        tx.objectStore(REC_STORE_NAME).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {}
+  }
 
   async function loadAllBestRecMeta() {
     try {
       const db = await openRecDb();
-      const rows = await new Promise((resolve, reject) => { const tx = db.transaction(REC_STORE_NAME, 'readonly'); const req = tx.objectStore(REC_STORE_NAME).getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); });
+      const rows = await new Promise((resolve, reject) => {
+        const tx = db.transaction(REC_STORE_NAME, 'readonly');
+        const req = tx.objectStore(REC_STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
       rows.forEach(r => {
         if (!r || !r.key || deletedMap[r.key]) return;
         const sc = Number(r.score || 0);
@@ -776,60 +825,96 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     } catch {}
   }
 
-  function getFastBestScore(key) { if (!key) return 0; return Math.max(Number(stats[key]?.bestScore || 0), Number(bestAudioScores.get(key) || 0), Number(bestAudioMeta.get(key)?.score || 0)); }
+  function getFastBestScore(key) {
+    if (!key) return 0;
+    return Math.max(Number(stats[key]?.bestScore || 0), Number(bestAudioScores.get(key) || 0), Number(bestAudioMeta.get(key)?.score || 0));
+  }
 
   async function getBestReplayUrl(key) {
     if (!key) return '';
     if (bestAudioUrls.has(key)) return bestAudioUrls.get(key);
     const rec = await idbGetBestRec(key);
     if (rec && rec.blob) {
-      const url = URL.createObjectURL(rec.blob); bestAudioUrls.set(key, url);
-      const sc = Number(rec.score || 0); bestAudioScores.set(key, Math.max(Number(bestAudioScores.get(key) || 0), sc));
-      bestAudioMeta.set(key, { score: sc, updatedAt: Number(rec.updatedAt || 0) }); return url;
+      const url = URL.createObjectURL(rec.blob);
+      bestAudioUrls.set(key, url);
+      const sc = Number(rec.score || 0);
+      bestAudioScores.set(key, Math.max(Number(bestAudioScores.get(key) || 0), sc));
+      bestAudioMeta.set(key, { score: sc, updatedAt: Number(rec.updatedAt || 0) });
+      return url;
     }
     return '';
   }
 
   async function saveBestRecordingIfHigher(key, score, blob) {
-    const numScore = Number(score || 0), prevScore = getFastBestScore(key), existing = await idbGetBestRec(key), hasExisting = Boolean(existing && existing.blob);
+    const numScore = Number(score || 0);
+    const prevScore = getFastBestScore(key);
+    const existing = await idbGetBestRec(key);
+    const hasExisting = Boolean(existing && existing.blob);
     const isNewBest = numScore >= prevScore || !hasExisting;
     if (isNewBest) {
-      const oldUrl = bestAudioUrls.get(key); if (oldUrl) try { URL.revokeObjectURL(oldUrl); } catch {}
-      const newUrl = URL.createObjectURL(blob); bestAudioUrls.set(key, newUrl); bestAudioScores.set(key, numScore);
-      const now = Date.now(); bestAudioMeta.set(key, { score: numScore, updatedAt: now });
+      const oldUrl = bestAudioUrls.get(key);
+      if (oldUrl) try { URL.revokeObjectURL(oldUrl); } catch {}
+      const newUrl = URL.createObjectURL(blob);
+      bestAudioUrls.set(key, newUrl);
+      bestAudioScores.set(key, numScore);
+      const now = Date.now();
+      bestAudioMeta.set(key, { score: numScore, updatedAt: now });
       if (stats[key]) stats[key].bestScore = Math.max(Number(stats[key].bestScore || 0), numScore);
-      await idbPutBestRec({ key, score: numScore, blob, updatedAt: now }); updateBestBtnState();
+      await idbPutBestRec({ key, score: numScore, blob, updatedAt: now });
+      updateBestBtnState();
     }
     return { isNewBest, bestVal: Math.max(prevScore, numScore) };
   }
 
-  function stopBestPlayer() { if (bestPlayer) { try { bestPlayer.pause(); bestPlayer.currentTime = 0; } catch {} bestPlayer = null; } $('tkBestBtn').classList.remove('playing'); }
-  function stopLoopReplayPlayer() { if (loopReplayPlayer) { try { loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {} loopReplayPlayer = null; } }
-  function stopAllMedia() { playSessionId++; clearTimeout(playTimer); clearTimeout(watchdogTimer); stopAudio(); stopBestPlayer(); stopLoopReplayPlayer(); }
-
-  function updateBestBtnState() {
-    const cur = getCurrentTkItem(), btn = $('tkBestBtn'); if (!btn) return;
-    if (!cur) { btn.classList.remove('has-best'); btn.textContent = '🏆 听最高'; return; }
-    const hasRec = bestAudioUrls.has(cur.key) || bestAudioMeta.has(cur.key), sc = getFastBestScore(cur.key);
-    btn.classList.toggle('has-best', Boolean(hasRec)); btn.textContent = hasRec ? `🏆 ${sc || '最高'}` : '🏆 听最高';
+  function stopBestPlayer() {
+    if (bestPlayer) { try { bestPlayer.pause(); bestPlayer.currentTime = 0; } catch {} bestPlayer = null; }
+    $('tkBestBtn').classList.remove('playing');
+  }
+  function stopLoopReplayPlayer() {
+    if (loopReplayPlayer) { try { loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {} loopReplayPlayer = null; }
+  }
+  function stopAllMedia() {
+    playSessionId++; clearTimeout(playTimer); clearTimeout(watchdogTimer);
+    stopAudio(); stopBestPlayer(); stopLoopReplayPlayer();
   }
 
-  function clearScorePanel() { $('scoreCard').classList.remove('show'); $('scoreSttLine').classList.remove('show'); $('scoreTipBox').classList.remove('show'); $('scorePerfectPill').classList.remove('show'); $('scoreWeightPill').className = 'score-weight-pill'; $('scoreCombo').classList.remove('show'); }
+  function updateBestBtnState() {
+    const cur = getCurrentTkItem();
+    const btn = $('tkBestBtn');
+    if (!btn) return;
+    if (!cur) { btn.classList.remove('has-best'); btn.textContent = '🏆 听最高'; return; }
+    const hasRec = bestAudioUrls.has(cur.key) || bestAudioMeta.has(cur.key);
+    const sc = getFastBestScore(cur.key);
+    btn.classList.toggle('has-best', Boolean(hasRec));
+    btn.textContent = hasRec ? `🏆 ${sc || '最高'}` : '🏆 听最高';
+  }
+
+  function clearScorePanel() {
+    $('scoreCard').classList.remove('show');
+    $('scoreSttLine').classList.remove('show');
+    $('scoreTipBox').classList.remove('show');
+    $('scorePerfectPill').classList.remove('show');
+    $('scoreWeightPill').className = 'score-weight-pill';
+    $('scoreCombo').classList.remove('show');
+  }
 
   function extractAllTargetWindows(spokenWords, targetPhrase) {
     const tTokens = String(targetPhrase || '').toLowerCase().match(/[a-z']+/g) || [];
     if (!tTokens.length || !Array.isArray(spokenWords) || !spokenWords.length) return [];
     const sTokens = spokenWords.map(w => String(w.Word || '').toLowerCase().replace(/[^a-z']/g, ''));
-    const windows = []; let i = 0;
+    const windows = [];
+    let i = 0;
     while (i < sTokens.length) {
-      let match = 0; while (i + match < sTokens.length && match < tTokens.length && sTokens[i + match] === tTokens[match]) match++;
-      if (match >= Math.max(1, Math.floor(tTokens.length * 0.55))) { windows.push(spokenWords.slice(i, i + tTokens.length)); i += tTokens.length; } else i++;
+      let match = 0;
+      while (i + match < sTokens.length && match < tTokens.length && sTokens[i + match] === tTokens[match]) match++;
+      if (match >= Math.max(1, Math.floor(tTokens.length * 0.55))) { windows.push(spokenWords.slice(i, i + tTokens.length)); i += tTokens.length; }
+      else i++;
     }
     return windows;
   }
 
   let warmCtx = null, warmStream = null, recProc = null, recChunks = [];
-  let isRecording = false, recArming = false, recReleased = false, recSessionId = 0;
+  let isRecording = false, recArming = false, recSessionId = 0;
   let recKey = '', recMaxTimer = null, stopDelayTimer = null, lastReplayUrl = '';
   let recMode = 'score', hudAutoTimer = null, tipRotateTimer = null;
 
@@ -844,26 +929,35 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   function setRecHud(state, customText, autoHideMs) {
     clearTimeout(hudAutoTimer);
     const hud = $('recHud'), txt = $('recHudText'), stage = $('tkStage');
-    stage.classList.remove('rec-active', 'rec-cancel');
+    stage.classList.remove('rec-active', 'rec-cancel', 'rec-stt');
     hud.classList.remove('show', 'cancel', 'stt');
     if (state === 'rec') { stage.classList.add('rec-active'); hud.classList.add('show'); txt.textContent = customText || '录音中 · 回到原位续录 · 松手评分'; }
     else if (state === 'cancel') { stage.classList.add('rec-cancel'); hud.classList.add('show', 'cancel'); txt.textContent = customText || '已取消录音'; hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs || 4200); }
-    else if (state === 'stt') { hud.classList.add('show', 'stt'); txt.textContent = customText || '正在播放最高分录音'; if (autoHideMs) hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs); }
+    else if (state === 'stt') { stage.classList.add('rec-stt'); hud.classList.add('show', 'stt'); txt.textContent = customText || '松开转文字并评分'; if (autoHideMs) hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs); }
     else if (state === 'scoring') { hud.classList.add('show'); txt.textContent = customText || '极速评分中…'; }
     else if (customText) { hud.classList.add('show'); txt.textContent = customText; if (autoHideMs) hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs); }
   }
 
   function schedulePeriodicTip() {
-    clearInterval(tipRotateTimer); if (!IS_MOBILE) return;
+    clearInterval(tipRotateTimer);
+    if (!IS_MOBILE) return;
     tipRotateTimer = setInterval(() => {
       if (pref.viewMode !== 'tiktok' || isRecording || recArming || $('recHud').classList.contains('show')) return;
-      const tip = ROTATE_TIPS[rotateTipIdx % ROTATE_TIPS.length]; rotateTipIdx++; setRecHud('off', tip, 4200);
+      const tip = ROTATE_TIPS[rotateTipIdx % ROTATE_TIPS.length];
+      rotateTipIdx++;
+      setRecHud('off', tip, 4200);
     }, 60000);
   }
 
   function prewarmSttConnection() {
-    if (!azureCfg.region) return; const region = azureCfg.region.trim().toLowerCase(), id = 'azure-stt-preconnect';
-    if (!document.getElementById(id)) { const link = document.createElement('link'); link.id = id; link.rel = 'preconnect'; link.href = `https://${region}.stt.speech.microsoft.com`; link.crossOrigin = 'anonymous'; document.head.appendChild(link); }
+    if (!azureCfg.region) return;
+    const region = azureCfg.region.trim().toLowerCase();
+    const id = 'azure-stt-preconnect';
+    if (!document.getElementById(id)) {
+      const link = document.createElement('link'); link.id = id; link.rel = 'preconnect';
+      link.href = `https://${region}.stt.speech.microsoft.com`; link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+    }
     fetch(`https://${region}.stt.speech.microsoft.com/`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
   }
 
@@ -871,33 +965,54 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!warmCtx || warmCtx.state === 'closed') warmCtx = new AC();
     if (warmCtx.state === 'suspended') await warmCtx.resume();
-    if (!warmStream || !warmStream.active) warmStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    if (!warmStream || !warmStream.active) {
+      warmStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    }
   }
 
-  function floatTo16BitPCM(input) { const out = new Int16Array(input.length); for (let i = 0; i < input.length; i++) { const s = Math.max(-1, Math.min(1, input[i])); out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF; } return out; }
+  function floatTo16BitPCM(input) {
+    const out = new Int16Array(input.length);
+    for (let i = 0; i < input.length; i++) { const s = Math.max(-1, Math.min(1, input[i])); out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF; }
+    return out;
+  }
 
   function encodeWav16k(chunks, srcSampleRate) {
-    const total = chunks.reduce((a, b) => a + b.length, 0), merged = new Float32Array(total); let offset = 0;
+    const total = chunks.reduce((a, b) => a + b.length, 0);
+    const merged = new Float32Array(total);
+    let offset = 0;
     for (const c of chunks) { merged.set(c, offset); offset += c.length; }
-    const targetRate = 16000, ratio = srcSampleRate / targetRate, newLen = Math.max(1, Math.round(merged.length / ratio)), down = new Float32Array(newLen);
-    const rc = 1 / (2 * Math.PI * 120), dt = 1 / targetRate, alpha = rc / (rc + dt); let hpPrevIn = 0, hpPrevOut = 0, maxAmp = 0.0001;
-    for (let i = 0; i < newLen; i++) { const pos = i * ratio, idx = Math.floor(pos), frac = pos - idx, s0 = merged[idx] || 0, s1 = merged[Math.min(merged.length - 1, idx + 1)] || s0, raw = s0 + (s1 - s0) * frac; const hp = alpha * (hpPrevOut + raw - hpPrevIn); hpPrevIn = raw; hpPrevOut = hp; const soft = Math.tanh(hp * 1.15); down[i] = soft; const a = Math.abs(soft); if (a > maxAmp) maxAmp = a; }
+    const targetRate = 16000, ratio = srcSampleRate / targetRate, newLen = Math.max(1, Math.round(merged.length / ratio));
+    const down = new Float32Array(newLen);
+    const rc = 1 / (2 * Math.PI * 120), dt = 1 / targetRate, alpha = rc / (rc + dt);
+    let hpPrevIn = 0, hpPrevOut = 0, maxAmp = 0.0001;
+    for (let i = 0; i < newLen; i++) {
+      const pos = i * ratio, idx = Math.floor(pos), frac = pos - idx;
+      const s0 = merged[idx] || 0, s1 = merged[Math.min(merged.length - 1, idx + 1)] || s0;
+      const raw = s0 + (s1 - s0) * frac;
+      const hp = alpha * (hpPrevOut + raw - hpPrevIn);
+      hpPrevIn = raw; hpPrevOut = hp;
+      const soft = Math.tanh(hp * 1.15);
+      down[i] = soft;
+      const a = Math.abs(soft); if (a > maxAmp) maxAmp = a;
+    }
     if (maxAmp > 0.012 && maxAmp < 0.85) { const gain = Math.min(3.2, 0.88 / maxAmp); for (let i = 0; i < newLen; i++) down[i] = Math.tanh(down[i] * gain); }
-    const pcm = floatTo16BitPCM(down), buf = new ArrayBuffer(44 + pcm.length * 2), view = new DataView(buf);
+    const pcm = floatTo16BitPCM(down);
+    const buf = new ArrayBuffer(44 + pcm.length * 2), view = new DataView(buf);
     const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
-    writeStr(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); writeStr(8, 'WAVE'); writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, targetRate, true); view.setUint32(28, targetRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, pcm.length * 2, true); new Int16Array(buf, 44).set(pcm);
+    writeStr(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); writeStr(8, 'WAVE');
+    writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, targetRate, true); view.setUint32(28, targetRate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    writeStr(36, 'data'); view.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
     return new Blob([buf], { type: 'audio/wav' });
   }
 
-  function forceStopRecImmediately() {
-    recReleased = true;
+  function cancelRecording(reasonText) {
     clearTimeout(stopDelayTimer); clearTimeout(recMaxTimer);
     recSessionId++; recArming = false; isRecording = false; recKey = '';
-    try { recProc?.onaudioprocess = null; recProc?.disconnect(); recProc = null; } catch {}
-  }
-
-  function cancelRecording(reasonText) {
-    forceStopRecImmediately(); recChunks = []; setRecHud('cancel', reasonText || '已取消录音', 4200);
+    try { recProc?.disconnect(); recProc = null; } catch {}
+    recChunks = []; setRecHud('cancel', reasonText || '已取消录音', 4200);
   }
 
   async function startRec() {
@@ -905,13 +1020,20 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     if (isRecording || recArming) return;
     if (!azureCfg.key || !azureCfg.region) { setRecHud('off', '请先配置微软语音', 4200); return; }
     const cur = getCurrentTkItem(); if (!cur) return;
-    const sid = ++recSessionId; recArming = true; recReleased = false; stopAllMedia();
-    recMode = 'score'; recKey = cur.key; tkPaused = true; $('tkPauseBadge').style.display = 'none'; renderTiktokCard(); setRecHud('rec', '准备录音…');
+    const sid = ++recSessionId; recArming = true; stopAllMedia();
+    recMode = 'score'; recKey = cur.key; tkPaused = true;
+    $('tkPauseBadge').style.display = 'none'; renderTiktokCard(); setRecHud('rec', '准备录音…');
     try {
       await ensureWarmAudio();
-      if (sid !== recSessionId || !recArming || recReleased) { recArming = false; return; }
-      const src = warmCtx.createMediaStreamSource(warmStream); recProc = warmCtx.createScriptProcessor(2048, 1, 1); recChunks = [];
-      recProc.onaudioprocess = e => { if (!isRecording || recReleased || sid !== recSessionId) return; const nowItem = getCurrentTkItem(); if (!nowItem || nowItem.key !== recKey) { cancelRecording('跨句已自动取消'); return; } recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+      if (sid !== recSessionId || !recArming) return;
+      const src = warmCtx.createMediaStreamSource(warmStream);
+      recProc = warmCtx.createScriptProcessor(2048, 1, 1); recChunks = [];
+      recProc.onaudioprocess = e => {
+        if (!isRecording || sid !== recSessionId) return;
+        const nowItem = getCurrentTkItem();
+        if (!nowItem || nowItem.key !== recKey) { cancelRecording('跨句已自动取消'); return; }
+        recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+      };
       src.connect(recProc); recProc.connect(warmCtx.destination);
       isRecording = true; haptic(30); setRecHud('rec');
       recMaxTimer = setTimeout(() => { if (isRecording && sid === recSessionId) cancelRecording('超10秒已自动取消'); }, MAX_REC_MS);
@@ -919,41 +1041,60 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
 
   function requestStopRec() {
-    const sid = recSessionId;
-    const hadChunks = recChunks.length > 0;
-    const lockedKey = recKey;
-    const mode = recMode;
-    forceStopRecImmediately();
-    if (mode === 'cancel') { recChunks = []; setRecHud('cancel', '已取消录音', 4200); return; }
-    if (!hadChunks || !lockedKey) { recChunks = []; setRecHud('off'); return; }
-    setRecHud('scoring', mode === 'stt' ? '转文字并评分中…' : '极速评分中…');
-    const snapshot = recChunks.slice(); recChunks = [];
-    const sr = warmCtx?.sampleRate || 44100;
-    stopDelayTimer = setTimeout(() => { if (sid === recSessionId) stopRecAndScoreWithSnapshot(lockedKey, snapshot, sr, mode === 'stt'); }, 20);
+    clearTimeout(recMaxTimer); clearTimeout(stopDelayTimer);
+    const sid = recSessionId; recArming = false;
+    if (!isRecording) { setRecHud('off'); return; }
+    if (recMode === 'cancel') { cancelRecording('已取消录音'); return; }
+    const mode = recMode; setRecHud('scoring', mode === 'stt' ? '转文字并评分中…' : '极速评分中…');
+    stopDelayTimer = setTimeout(() => { if (sid === recSessionId) stopRecAndScore(mode === 'stt'); }, 60);
   }
 
   function tkStartInterleaved2Plus1(curKey, customLimit) {
-    const cur = stats[curKey]; if (!cur) return; stopAllMedia(); const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = curKey; tkTargetRepeats = customLimit || pref.repeatCount || 10; $('tkPauseBadge').style.display = 'none'; let subStep = 0;
+    const cur = stats[curKey]; if (!cur) return;
+    stopAllMedia(); const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = curKey;
+    tkTargetRepeats = customLimit || pref.repeatCount || 10; $('tkPauseBadge').style.display = 'none';
+    let subStep = 0;
     async function step() {
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
       const nowItem = stats[curKey]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; }
       const replayUrl = (await getBestReplayUrl(curKey)) || lastReplayUrl;
-      if (subStep < 2 || !replayUrl) { tkCurRound++; renderTiktokCard(); speakOnce(getSpokenSingle({ key: curKey, ...nowItem }), sid, ok => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (ok) incrementReadCount(curKey); subStep = (subStep + 1) % 3; playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true); else step(); }, 260); }); }
-      else { $('tkRoundPill').textContent = '🏆 最高分回放'; stopLoopReplayPlayer(); const rp = new Audio(replayUrl); loopReplayPlayer = rp; const onFinishReplay = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; incrementReadCount(curKey); subStep = 0; playTimer = setTimeout(step, 300); }; rp.onended = onFinishReplay; rp.onerror = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); }; rp.play().catch(() => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); }); }
+      if (subStep < 2 || !replayUrl) {
+        tkCurRound++; renderTiktokCard();
+        speakOnce(getSpokenSingle({ key: curKey, ...nowItem }), sid, ok => {
+          if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
+          if (ok) incrementReadCount(curKey);
+          subStep = (subStep + 1) % 3;
+          playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true); else step(); }, 260);
+        });
+      } else {
+        $('tkRoundPill').textContent = '🏆 最高分回放'; stopLoopReplayPlayer();
+        const rp = new Audio(replayUrl); loopReplayPlayer = rp;
+        const onFinishReplay = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; incrementReadCount(curKey); subStep = 0; playTimer = setTimeout(step, 300); };
+        rp.onended = onFinishReplay; rp.onerror = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); };
+        rp.play().catch(() => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); });
+      }
     }
     step();
   }
 
-  async function stopRecAndScoreWithSnapshot(lockedKey, chunks, sampleRate, showSttText) {
-    const cur = stats[lockedKey]; if (!cur || !chunks.length) { setRecHud('off'); return; }
-    const wavBlob = encodeWav16k(chunks, sampleRate);
+  async function stopRecAndScore(showSttText) {
+    if (!isRecording) { setRecHud('off'); return; }
+    isRecording = false; const lockedKey = recKey; recKey = '';
+    const sampleRate = warmCtx?.sampleRate || 44100;
+    try { recProc?.disconnect(); recProc = null; } catch {}
+    const cur = getCurrentTkItem();
+    if (!cur || cur.key !== lockedKey || !recChunks.length) { setRecHud('off'); return; }
+    const wavBlob = encodeWav16k(recChunks, sampleRate); recChunks = [];
     if (lastReplayUrl && !Array.from(bestAudioUrls.values()).includes(lastReplayUrl)) { try { URL.revokeObjectURL(lastReplayUrl); } catch {} }
     lastReplayUrl = URL.createObjectURL(wavBlob); tkStartInterleaved2Plus1(lockedKey);
-    const refText = getSpokenSingle({ key: lockedKey, ...cur });
+
+    const refText = getSpokenSingle(cur);
     const pronHeader = btoa(unescape(encodeURIComponent(JSON.stringify({ ReferenceText: refText, GradingSystem: 'HundredMark', Granularity: 'Word', Dimension: 'Comprehensive' }))));
     try {
       const region = azureCfg.region.trim().toLowerCase();
-      const res = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`, { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': azureCfg.key.trim(), 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', 'Pronunciation-Assessment': pronHeader }, body: wavBlob });
+      const res = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`, {
+        method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': azureCfg.key.trim(), 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', 'Pronunciation-Assessment': pronHeader }, body: wavBlob
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json(); const nbest = data?.NBest?.[0]; if (!nbest) throw new Error('未识别到清晰语音');
       const rawWords = nbest.Words || [], windows = extractAllTargetWindows(rawWords, refText), isMulti = windows.length > 1;
@@ -981,19 +1122,30 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           else if (avgScore >= 85) { w = Math.max(12, Math.round(w - 35)); wPill.textContent = '⚡ 权重 -35 · 已降权'; wPill.className = 'score-weight-pill down show'; }
           else if (avgScore < 60) { w = Math.min(300, Math.round(w + 35)); stats[lockedKey].mastered = false; wPill.textContent = '💪 权重 +35 · 加强'; wPill.className = 'score-weight-pill up show'; }
           else wPill.className = 'score-weight-pill';
-          stats[lockedKey].bestScore = bestVal; stats[lockedKey].weight = w; stats[lockedKey].last = Date.now(); saveAllLocal(); pushSupabase(true);
+          stats[lockedKey].bestScore = bestVal; stats[lockedKey].weight = w; stats[lockedKey].last = Date.now();
+          saveAllLocal(); pushSupabase(true);
         }
         $('scoreSub').textContent = isMulti ? winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ') : `仅按划词片段评分 · 准确度 ${avgScore} 分`;
         const sttLine = $('scoreSttLine'), fullTranscript = nbest.Display || rawWords.map(w => w.Word).join(' ');
         if (showSttText && fullTranscript) { sttLine.textContent = `📝 完整转写：${fullTranscript}`; sttLine.classList.add('show'); } else sttLine.classList.remove('show');
         const wordsEl = $('scoreWords'), tipBox = $('scoreTipBox'); tipBox.classList.remove('show'); wordsEl.innerHTML = '';
-        displayWords.forEach(w => { const s = Math.round(w.AccuracyScore || 0), err = w.ErrorType || 'None', span = document.createElement('span'); let cls = 'sw-ok', reason = '发音标准'; if (err === 'Omission') { cls = 'sw-bad'; reason = '漏读（未识别到该词）'; } else if (s < 55) { cls = 'sw-bad'; reason = '发音偏差较大，可点顶部「听最高」对比'; } else if (s < 80) { cls = 'sw-mid'; reason = '发音欠佳，注意元音饱满度与尾音清晰'; } span.className = `sw-item ${cls}`; span.textContent = w.Word; span.onclick = ev => { ev.stopPropagation(); tipBox.textContent = `「${w.Word}」：${s} 分 · ${reason}`; tipBox.classList.add('show'); }; wordsEl.appendChild(span); });
+        displayWords.forEach(w => {
+          const s = Math.round(w.AccuracyScore || 0), err = w.ErrorType || 'None', span = document.createElement('span');
+          let cls = 'sw-ok', reason = '发音标准';
+          if (err === 'Omission') { cls = 'sw-bad'; reason = '漏读（未识别到该词）'; } else if (s < 55) { cls = 'sw-bad'; reason = '发音偏差较大，可点顶部「听最高」对比'; } else if (s < 80) { cls = 'sw-mid'; reason = '发音欠佳，注意元音饱满度与尾音清晰'; }
+          span.className = `sw-item ${cls}`; span.textContent = w.Word;
+          span.onclick = ev => { ev.stopPropagation(); tipBox.textContent = `「${w.Word}」：${s} 分 · ${reason}`; tipBox.classList.add('show'); };
+          wordsEl.appendChild(span);
+        });
         $('scoreCard').classList.add('show'); updateBestBtnState();
       }
     } catch { setRecHud('off', '评分失败', 4200); } finally { setRecHud('off'); }
   }
 
-  $('scoreReplayBtn').onclick = async e => { e.stopPropagation(); const cur = getCurrentTkItem(); const url = (cur && (await getBestReplayUrl(cur.key))) || lastReplayUrl; if (url) { stopAllMedia(); haptic(20); const ap = new Audio(url); loopReplayPlayer = ap; ap.onended = () => { if (loopReplayPlayer === ap) loopReplayPlayer = null; if (cur) incrementReadCount(cur.key); }; ap.play().catch(() => {}); } };
+  $('scoreReplayBtn').onclick = async e => {
+    e.stopPropagation(); const cur = getCurrentTkItem(); const url = (cur && (await getBestReplayUrl(cur.key))) || lastReplayUrl;
+    if (url) { stopAllMedia(); haptic(20); const ap = new Audio(url); loopReplayPlayer = ap; ap.onended = () => { if (loopReplayPlayer === ap) loopReplayPlayer = null; if (cur) incrementReadCount(cur.key); }; ap.play().catch(() => {}); }
+  };
 
   $('tkBestBtn').onclick = async e => {
     e.stopPropagation(); const cur = getCurrentTkItem(); if (!cur) return;
@@ -1001,72 +1153,228 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const url = await getBestReplayUrl(cur.key); if (!url) { setRecHud('off', '本句暂无最高分录音', 4200); return; }
     stopAllMedia(); tkPaused = true; $('tkPauseBadge').style.display = 'none'; renderTiktokCard(); haptic(20);
     const ap = new Audio(url); bestPlayer = ap; $('tkBestBtn').classList.add('playing');
-    setRecHud('off', `最高分回放 · ${getFastBestScore(cur.key) || ''}分`, 2600);
-    ap.onended = () => { incrementReadCount(cur.key); stopBestPlayer(); };
-    ap.onerror = () => { stopBestPlayer(); }; ap.play().catch(() => { stopBestPlayer(); });
+    setRecHud('stt', `正在播放最高分录音（${getFastBestScore(cur.key) || ''}分）`);
+    ap.onended = () => { incrementReadCount(cur.key); stopBestPlayer(); setRecHud('off'); };
+    ap.onerror = () => { stopBestPlayer(); setRecHud('off'); }; ap.play().catch(() => { stopBestPlayer(); setRecHud('off'); });
   };
 
-  function openRateSheet() { const grid = $('rateSheetGrid'); grid.innerHTML = RATE_STEPS.map((r, i) => `<button class="rate-chip ${r === speechRate ? 'active' : ''}" data-ri="${i}">${r}x</button>`).join(''); grid.querySelectorAll('.rate-chip').forEach(btn => { btn.onclick = () => { pref.rateIdx = Number(btn.dataset.ri); speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); $('rateSheetMask').classList.remove('open'); }; }); $('rateSheetMask').classList.add('open'); }
+  function openRateSheet() {
+    const grid = $('rateSheetGrid'); grid.innerHTML = RATE_STEPS.map((r, i) => `<button class="rate-chip ${r === speechRate ? 'active' : ''}" data-ri="${i}">${r}x</button>`).join('');
+    grid.querySelectorAll('.rate-chip').forEach(btn => { btn.onclick = () => { pref.rateIdx = Number(btn.dataset.ri); speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); $('rateSheetMask').classList.remove('open'); }; });
+    $('rateSheetMask').classList.add('open');
+  }
   $('rateSheetMask').addEventListener('click', e => { if (e.target === $('rateSheetMask')) $('rateSheetMask').classList.remove('open'); });
-  function cycleSleepTimer() { sleepMin = SLEEP_STEPS[(SLEEP_STEPS.indexOf(sleepMin) + 1) % SLEEP_STEPS.length]; clearTimeout(sleepTimer); $('tkSleepBtn').textContent = sleepMin > 0 ? `⏰ ${sleepMin}m` : '⏰ 定时'; $('tkSleepBtn').className = 'btn ' + (sleepMin > 0 ? 'good' : ''); $('navSleepBtn').textContent = sleepMin > 0 ? `⏰ 定时关闭（${sleepMin}m）` : '⏰ 定时关闭（关）'; if (sleepMin > 0) sleepTimer = setTimeout(() => { stopPlay(); tkPaused = true; $('tkPauseBadge').style.display = 'flex'; sleepMin = 0; $('tkSleepBtn').textContent = '⏰ 定时'; $('tkSleepBtn').className = 'btn'; $('navSleepBtn').textContent = '⏰ 定时关闭（关）'; }, sleepMin * 60 * 1000); }
-  function extractSingleSentenceTokens(tokens) { if (!Array.isArray(tokens) || tokens.length < 2) return tokens || []; const norm = tokens.map(t => String(t || '').toLowerCase().replace(/[^a-z']/g, '')); for (let len = 1; len <= Math.floor(norm.length / 2); len++) { let rep = true; for (let i = 0; i < len; i++) if (norm[i] !== norm[i + len]) { rep = false; break; } if (rep) return tokens.slice(0, len); } return tokens; }
+
+  function cycleSleepTimer() {
+    sleepMin = SLEEP_STEPS[(SLEEP_STEPS.indexOf(sleepMin) + 1) % SLEEP_STEPS.length]; clearTimeout(sleepTimer);
+    $('tkSleepBtn').textContent = sleepMin > 0 ? `⏰ ${sleepMin}m` : '⏰ 定时'; $('tkSleepBtn').className = 'btn ' + (sleepMin > 0 ? 'good' : '');
+    $('navSleepBtn').textContent = sleepMin > 0 ? `⏰ 定时关闭（${sleepMin}m）` : '⏰ 定时关闭（关）';
+    if (sleepMin > 0) sleepTimer = setTimeout(() => { stopPlay(); tkPaused = true; $('tkPauseBadge').style.display = 'flex'; sleepMin = 0; $('tkSleepBtn').textContent = '⏰ 定时'; $('tkSleepBtn').className = 'btn'; $('navSleepBtn').textContent = '⏰ 定时关闭（关）'; }, sleepMin * 60 * 1000);
+  }
+
+  function extractSingleSentenceTokens(tokens) {
+    if (!Array.isArray(tokens) || tokens.length < 2) return tokens || [];
+    const norm = tokens.map(t => String(t || '').toLowerCase().replace(/[^a-z']/g, ''));
+    for (let len = 1; len <= Math.floor(norm.length / 2); len++) { let rep = true; for (let i = 0; i < len; i++) if (norm[i] !== norm[i + len]) { rep = false; break; } if (rep) return tokens.slice(0, len); }
+    return tokens;
+  }
   const getSpokenSingle = item => extractSingleSentenceTokens(String(item?.text || '').replace(/\s*\(\d+\)\s*$/, '').trim().split(/\s+/).filter(Boolean)).join(' ');
   const getDisplayTokens = item => { const raw = String(item?.text || '').replace(/\s*\(\d+\)\s*$/, '').trim().split(/\s+/).filter(Boolean); return item?.prefixDup ? raw : extractSingleSentenceTokens(raw); };
   const shortPeek = item => { if (!item) return ''; const s = getSpokenSingle(item); return s.length > 42 ? s.slice(0, 42) + '…' : s; };
-  async function ensureZhTranslation(enText, onReady) { const clean = String(enText || '').replace(/\s+/g, ' ').trim(); if (!clean || /[\u4e00-\u9fa5]/.test(clean)) { if (onReady) onReady(''); return ''; } const k = normalize(clean); if (zhCache[k]) { if (onReady) onReady(zhCache[k]); return zhCache[k]; } if (zhPending.has(k)) return ''; zhPending.add(k); try { const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean)}`); if (res.ok) { const data = await res.json(); const zh = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : ''; if (zh) { zhCache[k] = zh; saveLS('en_vocab_zh_cache_v1', zhCache); if (onReady) onReady(zh); return zh; } } } catch {} finally { zhPending.delete(k); } return ''; }
+
+  async function ensureZhTranslation(enText, onReady) {
+    const clean = String(enText || '').replace(/\s+/g, ' ').trim(); if (!clean || /[\u4e00-\u9fa5]/.test(clean)) { if (onReady) onReady(''); return ''; }
+    const k = normalize(clean); if (zhCache[k]) { if (onReady) onReady(zhCache[k]); return zhCache[k]; }
+    if (zhPending.has(k)) return ''; zhPending.add(k);
+    try { const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean)}`); if (res.ok) { const data = await res.json(); const zh = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : ''; if (zh) { zhCache[k] = zh; saveLS('en_vocab_zh_cache_v1', zhCache); if (onReady) onReady(zh); return zh; } } } catch {} finally { zhPending.delete(k); }
+    return '';
+  }
+
   let cacheAllRunning = false;
-  async function cacheAllAzureAudio() { if (!('caches' in window) || !azureCfg.key || cacheAllRunning) return; const all = getSortedAll(); if (!all.length) return; cacheAllRunning = true; try { const cache = await caches.open(AUDIO_CACHE_NAME); const urls = new Set((await cache.keys()).map(r => r.url)); const region = encodeURIComponent((azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, '')); const voice = encodeURIComponent(azureCfg.voice || 'en-US-JennyNeural'); for (const it of all) { const txt = getSpokenSingle(it); if (!txt) continue; const u = `https://tingli-cache.local/${region}/${voice}/${encodeURIComponent(normalize(txt))}.mp3`; if (!urls.has(u)) { try { await fetchAzureMp3Bytes(txt); urls.add(u); } catch {} await new Promise(r => setTimeout(r, 120)); } } } catch {} cacheAllRunning = false; }
-  function updateAllStatsUI() { const all = getSortedAll(), unmCnt = all.filter(x => !x.archived && !x.mastered).length, masCnt = all.filter(x => x.mastered || x.archived).length, totalCnt = all.length, delCnt = Object.keys(deletedMap || {}).length; const totReads = getPersistentTotal(), onStr = fmtOnline(onlineSec), pct = totalCnt > 0 ? Math.min(100, (masCnt / totalCnt) * 100) : 0; $('totalItemsBadge').textContent = `未掌握 ${unmCnt} / 已掌握 ${masCnt} / 总 ${totalCnt} / 已删 ${delCnt}`; $('listOnlineBadge').textContent = `⏱ ${onStr}`; $('listTotalReadsBadge').textContent = `🔊 总 ${totReads}`; $('tkTotalReadsPill').textContent = `🔊 总 ${totReads}`; $('navStatUnm').textContent = String(unmCnt); $('navStatMas').textContent = String(masCnt); $('navStatTotal').textContent = String(totalCnt); $('navStatDel').textContent = String(delCnt); $('tkWebCountSummary').textContent = `未掌握 ${unmCnt} / 已掌握 ${masCnt} / 总 ${totalCnt} / 已删 ${delCnt}`; $('tkWebReadsPill').textContent = `🔊 总 ${totReads} 次`; $('tkWebOnlinePill').textContent = `⏱ ${onStr}`; const tip = `已掌握进度：${masCnt} / ${totalCnt} 句（${pct.toFixed(1)}%）`; ['tkMasterFill', 'listMasterFill'].forEach(id => { const el = $(id); if (el) el.style.width = `${pct}%`; }); ['tkMasterDot', 'listMasterDot'].forEach(id => { const el = $(id); if (el) el.style.left = `${pct}%`; }); ['tkMasterBarWrap', 'listMasterBarWrap'].forEach(id => { const el = $(id); if (el) el.title = tip; }); }
+  async function cacheAllAzureAudio() {
+    if (!('caches' in window) || !azureCfg.key || cacheAllRunning) return; const all = getSortedAll(); if (!all.length) return; cacheAllRunning = true;
+    try { const cache = await caches.open(AUDIO_CACHE_NAME); const urls = new Set((await cache.keys()).map(r => r.url)); const region = encodeURIComponent((azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, '')); const voice = encodeURIComponent(azureCfg.voice || 'en-US-JennyNeural');
+      for (const it of all) { const txt = getSpokenSingle(it); if (!txt) continue; const u = `https://tingli-cache.local/${region}/${voice}/${encodeURIComponent(normalize(txt))}.mp3`; if (!urls.has(u)) { try { await fetchAzureMp3Bytes(txt); urls.add(u); } catch {} await new Promise(r => setTimeout(r, 120)); } }
+    } catch {} cacheAllRunning = false;
+  }
+
+  function updateAllStatsUI() {
+    const all = getSortedAll(), unmCnt = all.filter(x => !x.archived && !x.mastered).length, masCnt = all.filter(x => x.mastered || x.archived).length, totalCnt = all.length, delCnt = Object.keys(deletedMap || {}).length;
+    const totReads = getPersistentTotal(), onStr = fmtOnline(onlineSec), pct = totalCnt > 0 ? Math.min(100, (masCnt / totalCnt) * 100) : 0;
+    $('totalItemsBadge').textContent = `未掌握 ${unmCnt} / 已掌握 ${masCnt} / 总 ${totalCnt} / 已删 ${delCnt}`;
+    $('listOnlineBadge').textContent = `⏱ ${onStr}`; $('listTotalReadsBadge').textContent = `🔊 总 ${totReads}`; $('tkTotalReadsPill').textContent = `🔊 总 ${totReads}`;
+    $('navStatUnm').textContent = String(unmCnt); $('navStatMas').textContent = String(masCnt); $('navStatTotal').textContent = String(totalCnt); $('navStatDel').textContent = String(delCnt);
+    $('tkWebCountSummary').textContent = `未掌握 ${unmCnt} / 已掌握 ${masCnt} / 总 ${totalCnt} / 已删 ${delCnt}`; $('tkWebReadsPill').textContent = `🔊 总 ${totReads} 次`; $('tkWebOnlinePill').textContent = `⏱ ${onStr}`;
+    const tip = `已掌握进度：${masCnt} / ${totalCnt} 句（${pct.toFixed(1)}%）`;
+    ['tkMasterFill', 'listMasterFill'].forEach(id => { const el = $(id); if (el) el.style.width = `${pct}%`; });
+    ['tkMasterDot', 'listMasterDot'].forEach(id => { const el = $(id); if (el) el.style.left = `${pct}%`; });
+    ['tkMasterBarWrap', 'listMasterBarWrap'].forEach(id => { const el = $(id); if (el) el.title = tip; });
+  }
+
   setInterval(() => { if (!document.hidden) { onlineSec++; saveLS('en_vocab_online_sec_v1', onlineSec); if (onlineSec % 10 === 0) updateAllStatsUI(); if (onlineSec % 30 === 0) pushSupabase(false); } }, 1000);
+
   function applyTheme() { document.body.classList.toggle('dark', pref.theme === 'dark'); const lbl = pref.theme === 'dark' ? '☀️ 浅色' : '🌙 深色'; $('themeBtnList').textContent = lbl; $('tkThemeBtn').textContent = pref.theme === 'dark' ? '☀️' : '🌙'; $('navThemeBtn').textContent = `${lbl}主题`; }
   function toggleTheme() { pref.theme = pref.theme === 'dark' ? 'light' : 'dark'; savePref(); applyTheme(); }
+
   const PREFIXES = [{p:'under',m:'不足'},{p:'over',m:'过度'},{p:'inter',m:'互相'},{p:'trans',m:'转变'},{p:'super',m:'超级'},{p:'anti',m:'反'},{p:'auto',m:'自动'},{p:'pre',m:'前'},{p:'pro',m:'向前'},{p:'dis',m:'不'},{p:'mis',m:'错'},{p:'re',m:'再'},{p:'un',m:'不'}];
   const SUFFIXES = [{s:'ization',m:'化'},{s:'ation',m:'动作'},{s:'ment',m:'结果'},{s:'ness',m:'性质'},{s:'able',m:'可…'},{s:'less',m:'无…'},{s:'ful',m:'充满'},{s:'tion',m:'状态'},{s:'ing',m:'进行'},{s:'ly',m:'地'},{s:'ed',m:'过去'}];
   function getWordSplitHint(w) { const c = String(w || '').toLowerCase().replace(/[^a-z]/g, ''); if (c.length < 5) return ''; for (const x of PREFIXES) if (c.startsWith(x.p) && c.length - x.p.length >= 3) return `${x.p}(${x.m})+${c.slice(x.p.length)}`; for (const x of SUFFIXES) if (c.endsWith(x.s) && c.length - x.s.length >= 3) return `${c.slice(0, c.length - x.s.length)}+${x.s}(${x.m})`; return ''; }
-  function analyzeWordColumns(tokens) { const seen = new Set(), reductions = { 'going to':{ph:'gonn[a]',tip:'弱读 gonna',type:'link'}, 'want to':{ph:'wan[t]',tip:'吞音 wanna',type:'silent'}, 'got to':{ph:'go[t]',tip:'闪音 gotta',type:'silent'}, 'kind of':{ph:'kin[d]‿',tip:'连读 kinda',type:'link'}, 'out of':{ph:'ou[t]‿',tip:'闪音 outta',type:'link'}, 'let me':{ph:'le[t]',tip:'t 省略',type:'silent'}, 'give me':{ph:'gi[ve]',tip:'v 省略',type:'silent'} }; return tokens.map((cur, i) => { const lk = String(cur || '').toLowerCase().replace(/[^a-z']/g, ''); const split = (lk && !seen.has(lk)) ? getWordSplitHint(cur) : ''; if (lk) seen.add(lk); const next = tokens[i + 1], cc = cur.replace(/[^A-Za-z']/g, ''), nc = next ? next.replace(/[^A-Za-z']/g, '') : '', pair = (cc + ' ' + nc).toLowerCase(); if (reductions[pair]) return { word: cur, ...reductions[pair], split }; if (!/[,;:!?]$/.test(cur) && cc && nc) { const lc = cc.slice(-1).toLowerCase(), fc = nc[0].toLowerCase(), lv = 'aeiouy'.includes(lc), fv = 'aeiou'.includes(fc) || /^h(our|onest|onor)/i.test(nc); if (!lv && fv) return { word: cur, ph: `${cur}‿`, tip: '辅元连读', split, type:'link' }; if ('tdpbkg'.includes(lc) && !fv && lc !== fc) return { word: cur, ph: cur.replace(/([tdpbkgTDPBKG])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}失爆`, split, type:'silent' }; if (!lv && lc === fc) return { word: cur, ph: cur.replace(/([a-zA-Z])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}叠合`, split, type:'silent' }; } return { word: cur, ph: '', tip: '', split, type:'normal' }; }); }
+  function analyzeWordColumns(tokens) {
+    const seen = new Set(), reductions = { 'going to':{ph:'gonn[a]',tip:'弱读 gonna',type:'link'}, 'want to':{ph:'wan[t]',tip:'吞音 wanna',type:'silent'}, 'got to':{ph:'go[t]',tip:'闪音 gotta',type:'silent'}, 'kind of':{ph:'kin[d]‿',tip:'连读 kinda',type:'link'}, 'out of':{ph:'ou[t]‿',tip:'闪音 outta',type:'link'}, 'let me':{ph:'le[t]',tip:'t 省略',type:'silent'}, 'give me':{ph:'gi[ve]',tip:'v 省略',type:'silent'} };
+    return tokens.map((cur, i) => {
+      const lk = String(cur || '').toLowerCase().replace(/[^a-z']/g, ''); const split = (lk && !seen.has(lk)) ? getWordSplitHint(cur) : ''; if (lk) seen.add(lk);
+      const next = tokens[i + 1], cc = cur.replace(/[^A-Za-z']/g, ''), nc = next ? next.replace(/[^A-Za-z']/g, '') : '', pair = (cc + ' ' + nc).toLowerCase();
+      if (reductions[pair]) return { word: cur, ...reductions[pair], split };
+      if (!/[,;:!?]$/.test(cur) && cc && nc) {
+        const lc = cc.slice(-1).toLowerCase(), fc = nc[0].toLowerCase(), lv = 'aeiouy'.includes(lc), fv = 'aeiou'.includes(fc) || /^h(our|onest|onor)/i.test(nc);
+        if (!lv && fv) return { word: cur, ph: `${cur}‿`, tip: '辅元连读', split, type:'link' };
+        if ('tdpbkg'.includes(lc) && !fv && lc !== fc) return { word: cur, ph: cur.replace(/([tdpbkgTDPBKG])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}失爆`, split, type:'silent' };
+        if (!lv && lc === fc) return { word: cur, ph: cur.replace(/([a-zA-Z])([^A-Za-z]*)$/, '[$1]$2'), tip: `${lc}叠合`, split, type:'silent' };
+      }
+      return { word: cur, ph: '', tip: '', split, type:'normal' };
+    });
+  }
+
   function getHeat(c) { const pct = Math.max(0, Math.min(100, (Number(c || 0) / MAX_HEAT_COUNT) * 100)); if (c < 50) return { color: '#2563eb', bg: 'rgba(37,99,235,.12)', border: '#2563eb', pct }; if (c < 150) return { color: '#16a34a', bg: 'rgba(22,163,74,.12)', border: '#16a34a', pct }; if (c < 500) return { color: '#dc2626', bg: 'rgba(220,38,38,.12)', border: '#dc2626', pct }; return { color: pref.theme === 'dark' ? '#e2e8f0' : '#0f172a', bg: 'rgba(100,116,139,.16)', border: '#475569', pct: 100 }; }
   function getWeight(item) { return (typeof item.weight === 'number' && !Number.isNaN(item.weight)) ? item.weight : (item.mastered ? 35 : 100); }
-  function getSortedAll() { const raw = Object.entries(stats).filter(([k, it]) => it && it.text && !deletedMap[k]).map(([key, it]) => ({ key, ...it })); const groupAnchorTs = {}, groupMaxWeight = {}; raw.forEach(it => { if (it.groupId) { const ts = Number(it.addedAt || it.last) || 0; if (!groupAnchorTs[it.groupId] || ts > groupAnchorTs[it.groupId]) groupAnchorTs[it.groupId] = ts; const w = getWeight(it); if (!groupMaxWeight[it.groupId] || w > groupMaxWeight[it.groupId]) groupMaxWeight[it.groupId] = w; } }); return raw.sort((a, b) => { const archDiff = (a.archived ? 1 : 0) - (b.archived ? 1 : 0); if (archDiff) return archDiff; const masDiff = (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0); if (masDiff) return masDiff; if (a.groupId && b.groupId && a.groupId === b.groupId) { const wcA = countWords(getSpokenSingle(a)), wcB = countWords(getSpokenSingle(b)); if (wcA !== wcB) return wcA - wcB; return (Number(a.addedAt || 0)) - (Number(b.addedAt || 0)); } const wA = a.groupId ? groupMaxWeight[a.groupId] : getWeight(a), wB = b.groupId ? groupMaxWeight[b.groupId] : getWeight(b); if (wB !== wA) return wB - wA; const tsA = a.groupId ? groupAnchorTs[a.groupId] : (Number(a.addedAt || a.last) || 0), tsB = b.groupId ? groupAnchorTs[b.groupId] : (Number(b.addedAt || b.last) || 0); return tsB - tsA; }); }
+
+  function getSortedAll() {
+    const raw = Object.entries(stats).filter(([k, it]) => it && it.text && !deletedMap[k]).map(([key, it]) => ({ key, ...it }));
+    const groupAnchorTs = {}, groupMaxWeight = {};
+    raw.forEach(it => { if (it.groupId) { const ts = Number(it.addedAt || it.last) || 0; if (!groupAnchorTs[it.groupId] || ts > groupAnchorTs[it.groupId]) groupAnchorTs[it.groupId] = ts; const w = getWeight(it); if (!groupMaxWeight[it.groupId] || w > groupMaxWeight[it.groupId]) groupMaxWeight[it.groupId] = w; } });
+    return raw.sort((a, b) => {
+      const archDiff = (a.archived ? 1 : 0) - (b.archived ? 1 : 0); if (archDiff) return archDiff;
+      const masDiff = (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0); if (masDiff) return masDiff;
+      if (a.groupId && b.groupId && a.groupId === b.groupId) { const wcA = countWords(getSpokenSingle(a)), wcB = countWords(getSpokenSingle(b)); if (wcA !== wcB) return wcA - wcB; return (Number(a.addedAt || 0)) - (Number(b.addedAt || 0)); }
+      const wA = a.groupId ? groupMaxWeight[a.groupId] : getWeight(a), wB = b.groupId ? groupMaxWeight[b.groupId] : getWeight(b); if (wB !== wA) return wB - wA;
+      const tsA = a.groupId ? groupAnchorTs[a.groupId] : (Number(a.addedAt || a.last) || 0), tsB = b.groupId ? groupAnchorTs[b.groupId] : (Number(b.addedAt || b.last) || 0); return tsB - tsA;
+    });
+  }
   function getVisibleList() { const all = getSortedAll(); if (filterMode === 'archived') return all.filter(w => w.archived); if (filterMode === 'unmastered') return all.filter(w => !w.archived && !w.mastered); if (filterMode === 'mastered') return all.filter(w => !w.archived && w.mastered); return all.filter(w => !w.archived); }
+
   let pushTimer = null;
-  function pushSupabase(immediate) { clearTimeout(pushTimer); const run = async () => { $('syncBadge').textContent = '同步中...'; $('tkWebSyncPill').textContent = '⏳ 同步中'; const items = {}; Object.entries(stats).forEach(([k, it]) => { if (it && it.text && !deletedMap[k]) items[k] = { t: it.text, o: it.originalText || it.text, c: Math.min(MAX_READ_COUNT, Number(it.count || 0)), a: Number(it.addedAt || it.last) || 0, l: Number(it.last) || 0, d: it.mastered ? 1 : 0, ar: it.archived ? 1 : 0, w: Math.round(getWeight(it)), bs: Math.round(getFastBestScore(k)), g: it.groupId || '', pd: it.prefixDup ? 1 : 0, x: Array.isArray(it.contexts) && it.contexts.length ? [it.contexts[0]] : [] }; }); try { const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: SYNC_ROW_ID, data: { totalReads: getPersistentTotal(), onlineSec: Math.floor(onlineSec), items }, updated_at: Date.now() }) }); const okTxt = res.ok ? '☁ 已同步' : '同步失败'; $('syncBadge').textContent = okTxt; $('tkWebSyncPill').textContent = okTxt; } catch { $('syncBadge').textContent = '离线'; $('tkWebSyncPill').textContent = '离线'; } }; if (immediate) run(); else pushTimer = setTimeout(run, 500); }
-  async function pullSupabase(showNotice) { $('syncBadge').textContent = '拉取中...'; try { const [azRes, dbRes] = await Promise.all([ fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${AZURE_ROW_ID}&select=*`, { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }), fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${SYNC_ROW_ID}&select=*`, { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }) ]); if (azRes.ok) { const r = (await azRes.json())?.[0]?.data; if (r && r.key) { azureCfg = { key: r.key.trim(), region: (r.region || 'eastasia').trim().toLowerCase(), voice: r.voice || 'en-US-JennyNeural', updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); prewarmSttConnection(); } } if (dbRes.ok) { const snap = (await dbRes.json())?.[0]?.data; if (snap && snap.items) { Object.entries(snap.items).forEach(([k, r]) => { if (!r || !r.t) return; const rTs = Number(r.a || r.l || 0); if (deletedMap[k] && deletedMap[k] >= rTs) return; if (deletedMap[k] && rTs > deletedMap[k]) delete deletedMap[k]; const loc = stats[k]; if (!loc) stats[k] = { text: r.t, originalText: r.o || r.t, count: Math.min(MAX_READ_COUNT, Number(r.c || 0)), addedAt: rTs || Date.now(), last: Number(r.l) || Date.now(), mastered: Boolean(r.d), archived: Boolean(r.ar), weight: typeof r.w === 'number' ? r.w : undefined, bestScore: Number(r.bs || 0), groupId: r.g || '', prefixDup: Boolean(r.pd), contexts: Array.isArray(r.x) ? r.x : [] }; else { loc.count = Math.min(MAX_READ_COUNT, Math.max(Number(loc.count || 0), Number(r.c || 0))); const mergedBest = Math.max(Number(loc.bestScore || 0), Number(r.bs || 0), Number(bestAudioScores.get(k) || 0)); loc.bestScore = mergedBest; bestAudioScores.set(k, mergedBest); if (Number(r.l || 0) >= Number(loc.last || 0)) { loc.mastered = Boolean(r.d); loc.archived = Boolean(r.ar); if (typeof r.w === 'number') loc.weight = r.w; if (r.g) loc.groupId = r.g; loc.prefixDup = Boolean(r.pd); } } }); if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads); if (Number(snap.onlineSec || 0) > onlineSec) { onlineSec = Number(snap.onlineSec); saveLS('en_vocab_online_sec_v1', onlineSec); } saveAllLocal(); render(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); cacheAllAzureAudio(); } } $('syncBadge').textContent = '☁ 已同步'; $('tkWebSyncPill').textContent = '☁ 已同步'; if (showNotice) showToast('☁ 已同步最新数据'); } catch { $('syncBadge').textContent = '离线'; } }
+  function pushSupabase(immediate) {
+    clearTimeout(pushTimer);
+    const run = async () => {
+      $('syncBadge').textContent = '同步中...'; $('tkWebSyncPill').textContent = '⏳ 同步中';
+      const items = {};
+      Object.entries(stats).forEach(([k, it]) => { if (it && it.text && !deletedMap[k]) items[k] = { t: it.text, o: it.originalText || it.text, c: Math.min(MAX_READ_COUNT, Number(it.count || 0)), a: Number(it.addedAt || it.last) || 0, l: Number(it.last) || 0, d: it.mastered ? 1 : 0, ar: it.archived ? 1 : 0, w: Math.round(getWeight(it)), bs: Math.round(getFastBestScore(k)), g: it.groupId || '', pd: it.prefixDup ? 1 : 0, x: Array.isArray(it.contexts) && it.contexts.length ? [it.contexts[0]] : [] }; });
+      try { const res = await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: SYNC_ROW_ID, data: { totalReads: getPersistentTotal(), onlineSec: Math.floor(onlineSec), items }, updated_at: Date.now() }) }); const okTxt = res.ok ? '☁ 已同步' : '同步失败'; $('syncBadge').textContent = okTxt; $('tkWebSyncPill').textContent = okTxt; } catch { $('syncBadge').textContent = '离线'; $('tkWebSyncPill').textContent = '离线'; }
+    };
+    if (immediate) run(); else pushTimer = setTimeout(run, 500);
+  }
+
+  async function pullSupabase(showNotice) {
+    $('syncBadge').textContent = '拉取中...';
+    try {
+      const [azRes, dbRes] = await Promise.all([ fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${AZURE_ROW_ID}&select=*`, { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }), fetch(`${SUPABASE_URL}/rest/v1/vocab_sync?id=eq.${SYNC_ROW_ID}&select=*`, { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }) ]);
+      if (azRes.ok) { const r = (await azRes.json())?.[0]?.data; if (r && r.key) { azureCfg = { key: r.key.trim(), region: (r.region || 'eastasia').trim().toLowerCase(), voice: r.voice || 'en-US-JennyNeural', updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); prewarmSttConnection(); } }
+      if (dbRes.ok) { const snap = (await dbRes.json())?.[0]?.data; if (snap && snap.items) { Object.entries(snap.items).forEach(([k, r]) => { if (!r || !r.t) return; const rTs = Number(r.a || r.l || 0); if (deletedMap[k] && deletedMap[k] >= rTs) return; if (deletedMap[k] && rTs > deletedMap[k]) delete deletedMap[k]; const loc = stats[k]; if (!loc) stats[k] = { text: r.t, originalText: r.o || r.t, count: Math.min(MAX_READ_COUNT, Number(r.c || 0)), addedAt: rTs || Date.now(), last: Number(r.l) || Date.now(), mastered: Boolean(r.d), archived: Boolean(r.ar), weight: typeof r.w === 'number' ? r.w : undefined, bestScore: Number(r.bs || 0), groupId: r.g || '', prefixDup: Boolean(r.pd), contexts: Array.isArray(r.x) ? r.x : [] }; else { loc.count = Math.min(MAX_READ_COUNT, Math.max(Number(loc.count || 0), Number(r.c || 0))); const mergedBest = Math.max(Number(loc.bestScore || 0), Number(r.bs || 0), Number(bestAudioScores.get(k) || 0)); loc.bestScore = mergedBest; bestAudioScores.set(k, mergedBest); if (Number(r.l || 0) >= Number(loc.last || 0)) { loc.mastered = Boolean(r.d); loc.archived = Boolean(r.ar); if (typeof r.w === 'number') loc.weight = r.w; if (r.g) loc.groupId = r.g; loc.prefixDup = Boolean(r.pd); } } }); if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads); if (Number(snap.onlineSec || 0) > onlineSec) { onlineSec = Number(snap.onlineSec); saveLS('en_vocab_online_sec_v1', onlineSec); } saveAllLocal(); render(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); cacheAllAzureAudio(); } }
+      $('syncBadge').textContent = '☁ 已同步'; $('tkWebSyncPill').textContent = '☁ 已同步'; if (showNotice) showToast('☁ 已同步最新数据');
+    } catch { $('syncBadge').textContent = '离线'; }
+  }
+
   function getPersistentTotal() { const sum = Object.values(stats).reduce((a, b) => a + Number(b?.count || 0), 0); if (sum > totalReads) totalReads = sum; return totalReads; }
   function saveAllLocal() { saveLS('en_vocab_stats_v1', stats); saveLS('en_vocab_total_reads_v1', getPersistentTotal()); saveLS('en_vocab_deleted_keys_v1', deletedMap); updateAllStatsUI(); }
   function pushHistory(label) { historyStack.push({ label, stats: JSON.parse(JSON.stringify(stats)), del: JSON.parse(JSON.stringify(deletedMap)) }); if (historyStack.length > 8) historyStack.shift(); updateUndoBtns(); }
   function updateUndoBtns() { const n = historyStack.length; $('undoBtn').disabled = !n; $('undoBtn').textContent = `↩ 撤销${n ? `(${n})` : ''}`; $('tkUndoBtn').disabled = !n; $('tkUndoBtn').textContent = n ? `↩(${n})` : '↩'; $('tkWebUndoBtn').disabled = !n; $('tkWebUndoBtn').textContent = `↩ 撤销${n ? `(${n})` : ''}`; }
   function undoLast() { if (!historyStack.length) return; stopPlay(true); const prev = historyStack.pop(); stats = prev.stats; deletedMap = prev.del; saveAllLocal(); pushSupabase(true); updateUndoBtns(); render(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); }
-  let toastT = null; function showToast(msg) { $('toastText').textContent = msg; $('toast').style.display = 'flex'; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 2000); }
+
+  let toastT = null;
+  function showToast(msg) { $('toastText').textContent = msg; $('toast').style.display = 'flex'; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').style.display = 'none'; }, 2000); }
+
   function duplicatePrefixUpToWord(key, wordIdx) { if (!stats[key]) return; const toks = getDisplayTokens(stats[key]).slice(); if (!toks.length) return; const idx = (typeof wordIdx === 'number' && wordIdx >= 0 && wordIdx < toks.length) ? wordIdx : toks.length - 1; const prefix = toks.slice(0, idx + 1); pushHistory(`前置复制「${prefix.join(' ')}」×2`); stats[key].text = [...prefix, ...prefix, ...toks].join(' '); stats[key].prefixDup = true; stats[key].last = Date.now(); saveAllLocal(); pushSupabase(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true); showToast(`✨ 已在最前方复制两遍：${prefix.join(' ')}`); }
   function insertWordAt(key, index, word) { const clean = String(word || '').trim(); if (!clean || !stats[key]) return; pushHistory(`插入词「${clean}」×3`); const toks = getDisplayTokens(stats[key]).slice(); toks.splice(Math.max(0, Math.min(index, toks.length)), 0, clean, clean, clean); stats[key].text = toks.join(' '); stats[key].prefixDup = true; stats[key].last = Date.now(); saveAllLocal(); pushSupabase(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true); showToast(`➕ 已插入「${clean} ${clean} ${clean}」`); }
-  function createGapEl(key, idx, isEdge) { const gap = document.createElement('span'); gap.className = 'word-gap' + (isEdge ? ' edge' : ''); gap.onclick = e => { e.stopPropagation(); const input = document.createElement('input'); input.type = 'text'; input.className = 'inline-insert-input'; input.placeholder = '输入词回车'; gap.replaceWith(input); input.focus(); const finish = commit => { if (commit && input.value.trim()) insertWordAt(key, idx, input.value.trim()); else { if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true); } }; input.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } }; input.onblur = () => finish(true); }; return gap; }
-  async function fetchAzureMp3Bytes(text) { const key = (azureCfg.key || '').trim(), region = (azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, ''), voice = azureCfg.voice || 'en-US-JennyNeural'; if (!key || !region) throw new Error('未配置微软密钥'); const cacheUrl = `https://tingli-cache.local/${encodeURIComponent(region)}/${encodeURIComponent(voice)}/${encodeURIComponent(normalize(text))}.mp3`; if ('caches' in window) { try { const hit = await (await caches.open(AUDIO_CACHE_NAME)).match(cacheUrl); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {} } const ssml = `<speak version='1.0' xml:lang='en-US'><voice xml:lang='en-US' name='${voice}'>${escapeXml(text)}</voice></speak>`; const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3' }, body: ssml }); if (!res.ok) throw new Error(`Azure HTTP ${res.status}`); const bytes = new Uint8Array(await res.arrayBuffer()); if ('caches' in window) { try { await (await caches.open(AUDIO_CACHE_NAME)).put(cacheUrl, new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch {} } return bytes; }
+
+  function createGapEl(key, idx, isEdge) {
+    const gap = document.createElement('span'); gap.className = 'word-gap' + (isEdge ? ' edge' : '');
+    gap.onclick = e => { e.stopPropagation(); const input = document.createElement('input'); input.type = 'text'; input.className = 'inline-insert-input'; input.placeholder = '输入词回车'; gap.replaceWith(input); input.focus();
+      const finish = commit => { if (commit && input.value.trim()) insertWordAt(key, idx, input.value.trim()); else { if (pref.viewMode === 'tiktok') renderTiktokCard(); else render(true); } };
+      input.onkeydown = ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } }; input.onblur = () => finish(true);
+    }; return gap;
+  }
+
+  async function fetchAzureMp3Bytes(text) {
+    const key = (azureCfg.key || '').trim(), region = (azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, ''), voice = azureCfg.voice || 'en-US-JennyNeural'; if (!key || !region) throw new Error('未配置微软密钥');
+    const cacheUrl = `https://tingli-cache.local/${encodeURIComponent(region)}/${encodeURIComponent(voice)}/${encodeURIComponent(normalize(text))}.mp3`;
+    if ('caches' in window) { try { const hit = await (await caches.open(AUDIO_CACHE_NAME)).match(cacheUrl); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {} }
+    const ssml = `<speak version='1.0' xml:lang='en-US'><voice xml:lang='en-US' name='${voice}'>${escapeXml(text)}</voice></speak>`;
+    const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3' }, body: ssml });
+    if (!res.ok) throw new Error(`Azure HTTP ${res.status}`); const bytes = new Uint8Array(await res.arrayBuffer());
+    if ('caches' in window) { try { await (await caches.open(AUDIO_CACHE_NAME)).put(cacheUrl, new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch {} } return bytes;
+  }
   function fetchAzureAudioUrl(text) { const ck = `${(azureCfg.region || '').trim()}|${azureCfg.voice || ''}|${normalize(text)}`; if (azureAudioCache.has(ck)) return Promise.resolve(azureAudioCache.get(ck)); if (inFlightAzure.has(ck)) return inFlightAzure.get(ck); const p = fetchAzureMp3Bytes(text).then(b => { const u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); azureAudioCache.set(ck, u); inFlightAzure.delete(ck); return u; }).catch(e => { inFlightAzure.delete(ck); throw e; }); inFlightAzure.set(ck, p); return p; }
+
   function stopAudio() { try { player.pause(); player.onended = null; player.onerror = null; } catch {} try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} }
-  function speakOnce(text, sid, onDone) { const clean = String(text || '').replace(/["“”()[\]]/g, '').trim(); if (!clean) { setTimeout(() => sid === playSessionId && onDone(false), 120); return; } stopAudio(); clearTimeout(watchdogTimer); let done = false; const fin = ok => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(ok); } }; watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, 9000); const playLocal = () => { if (done || sid !== playSessionId) return; const u = new SpeechSynthesisUtterance(clean); u.lang = 'en-US'; u.rate = speechRate; u.onend = () => fin(true); u.onerror = () => fin(false); try { speechSynthesis.speak(u); } catch { fin(false); } }; const playYoudao = () => { if (done || sid !== playSessionId) return; player.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`; player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate)); player.onended = () => fin(true); player.onerror = playLocal; player.play().catch(playLocal); }; if (pref.voiceEngine === 'local') { playLocal(); return; } if (pref.voiceEngine === 'youdao' || !azureCfg.key) { playYoudao(); return; } fetchAzureAudioUrl(clean).then(url => { if (done || sid !== playSessionId) return; player.src = url; player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate)); player.onended = () => fin(true); player.onerror = playYoudao; player.play().catch(playYoudao); }).catch(playYoudao); }
+  function speakOnce(text, sid, onDone) {
+    const clean = String(text || '').replace(/["“”()[\]]/g, '').trim(); if (!clean) { setTimeout(() => sid === playSessionId && onDone(false), 120); return; }
+    stopAudio(); clearTimeout(watchdogTimer); let done = false; const fin = ok => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(ok); } };
+    watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, 9000);
+    const playLocal = () => { if (done || sid !== playSessionId) return; const u = new SpeechSynthesisUtterance(clean); u.lang = 'en-US'; u.rate = speechRate; u.onend = () => fin(true); u.onerror = () => fin(false); try { speechSynthesis.speak(u); } catch { fin(false); } };
+    const playYoudao = () => { if (done || sid !== playSessionId) return; player.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`; player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate)); player.onended = () => fin(true); player.onerror = playLocal; player.play().catch(playLocal); };
+    if (pref.voiceEngine === 'local') { playLocal(); return; } if (pref.voiceEngine === 'youdao' || !azureCfg.key) { playYoudao(); return; }
+    fetchAzureAudioUrl(clean).then(url => { if (done || sid !== playSessionId) return; player.src = url; player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate)); player.onended = () => fin(true); player.onerror = playYoudao; player.play().catch(playYoudao); }).catch(playYoudao);
+  }
   function stopPlay(skipRender) { stopAllMedia(); isPlaying = false; activeKey = ''; $('playBtn').style.display = 'inline-block'; $('pauseBtn').style.display = 'none'; $('stopBtn').style.display = 'none'; if (!skipRender) render(true); }
   function syncControlLabels() { const engTxt = pref.voiceEngine === 'azure' ? '微软' : (pref.voiceEngine === 'youdao' ? '有道' : '离线'); $('engineBtn').textContent = `🎙 ${engTxt}`; $('railEngineLabel').textContent = engTxt; $('rateBtn').textContent = `⚡ ${speechRate}x`; $('tkRateBtn').textContent = `⚡ ${speechRate}x`; $('railRateLabel').textContent = `${speechRate}x`; $('repeatBtn').textContent = `🔁 ${pref.repeatCount}遍`; $('railLoopLabel').textContent = pref.tkAutoNext ? '连播' : '单曲'; $('railLoopBtn').classList.toggle('active', pref.tkAutoNext); $('tkLoopBtn').textContent = pref.tkAutoNext ? '🔁 连播' : '🔁 单句'; $('tkLoopBtn').className = 'btn ' + (pref.tkAutoNext ? 'good' : ''); }
+
   function setViewMode(mode, autoPlay) { pref.viewMode = mode; savePref(); const ov = $('tkOverlay'), wrap = $('listModeWrap'); if (mode === 'tiktok') { stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_MOBILE); renderTiktokCard(); schedulePeriodicTip(); if (autoPlay) tkStartPlayCurrent(); } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); } }
   function getCurrentTkItem() { const active = getSortedAll().filter(x => !x.archived); if (!active.length) return null; if (tkPos < 0) tkPos = 0; if (tkPos >= active.length) tkPos = active.length - 1; return active[tkPos]; }
+
   function animateCardSmooth(direction) { const card = $('tkCard'); const enterY = direction === 'next' ? 56 : (direction === 'prev' ? -56 : 0); card.style.transition = 'none'; card.style.transform = `translate3d(0, ${enterY}px, 0) scale(var(--card-scale))`; card.style.opacity = '0.25'; requestAnimationFrame(() => { requestAnimationFrame(() => { card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .22s ease'; card.style.transform = `translate3d(0, 0, 0) scale(var(--card-scale))`; card.style.opacity = '1'; }); }); }
   function resetUnderlay() { const ul = $('swipeUnderlay'), ai = $('swipeArchIcon'), di = $('swipeDelIcon'); if (ul) { ul.style.opacity = '0'; ul.classList.remove('mode-arch', 'mode-del'); } if (ai) { ai.style.opacity = '0'; ai.style.transform = 'translateY(-50%) scale(0.6)'; } if (di) { di.style.opacity = '0'; di.style.transform = 'translateY(-50%) scale(0.6)'; } }
   function animateFanOutAndRun(dir, cb) { const card = $('tkCard'); const outRot = dir === 'right' ? 36 : -36, outX = dir === 'right' ? window.innerWidth * 0.55 : -window.innerWidth * 0.55; card.style.transition = 'transform .26s cubic-bezier(.4,0,1,1), opacity .22s ease'; card.style.transform = `translate3d(${outX}px, 14px, 0) rotate(${outRot}deg) scale(var(--card-scale))`; card.style.opacity = '0'; setTimeout(() => { resetUnderlay(); cb(); animateCardSmooth('pop'); }, 240); }
-  function tkLoadNext(autoPlay = true) { if (isRecording || recArming) cancelRecording('跨句已自动取消'); stopAllMedia(); const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(); return; } const cur = getCurrentTkItem(); if (cur && (tkHistory.length === 0 || tkHistory[tkHistory.length - 1] !== cur.key)) { tkHistory.push(cur.key); if (tkHistory.length > 80) tkHistory.shift(); } while (tkForwardStack.length > 0) { const fwdKey = tkForwardStack.pop(), idx = active.findIndex(x => x.key === fwdKey); if (idx >= 0 && (!cur || fwdKey !== cur.key)) { tkPos = idx; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('next'); if (autoPlay) tkStartPlayCurrent(); return; } } tkPos = (tkPos + 1) % active.length; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('next'); if (autoPlay) tkStartPlayCurrent(); }
-  function tkLoadPrev() { if (isRecording || recArming) cancelRecording('跨句已自动取消'); stopAllMedia(); const active = getSortedAll().filter(x => !x.archived); if (!active.length) return; const cur = getCurrentTkItem(); while (tkHistory.length > 0) { const prevKey = tkHistory.pop(), idx = active.findIndex(x => x.key === prevKey); if (idx >= 0) { if (cur && (tkForwardStack.length === 0 || tkForwardStack[tkForwardStack.length - 1] !== cur.key)) { tkForwardStack.push(cur.key); if (tkForwardStack.length > 80) tkForwardStack.shift(); } tkPos = idx; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('prev'); tkStartPlayCurrent(); return; } } tkPos = (tkPos - 1 + active.length) % active.length; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('prev'); tkStartPlayCurrent(); }
-  function renderTiktokCard() { const active = getSortedAll().filter(x => !x.archived), wObj = getCurrentTkItem(); if (!wObj) { $('tkCtxEn').textContent = '暂无在读句子'; $('tkCtxZh').textContent = ''; $('tkWords').innerHTML = ''; $('tkPrevPeekTxt').textContent = '暂无'; $('tkNextPeekTxt').textContent = '暂无'; $('tkGroupBar').classList.remove('show'); updateBestBtnState(); return; } const prevIt = active.length > 1 ? active[(tkPos - 1 + active.length) % active.length] : null, nextIt = active.length > 1 ? active[(tkPos + 1) % active.length] : null; $('tkPrevPeekTxt').textContent = prevIt ? shortPeek(prevIt) : '暂无'; $('tkNextPeekTxt').textContent = nextIt ? shortPeek(nextIt) : '暂无'; const gBar = $('tkGroupBar'); if (wObj.groupId) { const members = active.filter(x => x.groupId === wObj.groupId); if (members.length > 1) { gBar.classList.add('show'); gBar.innerHTML = `<span style="font-weight:800;color:var(--accent)">🧩 同组（按词数）：</span>`; members.forEach(m => { const chip = document.createElement('span'); chip.className = 'tk-group-chip' + (m.key === wObj.key ? ' cur' : ''); chip.textContent = getSpokenSingle(m); chip.onclick = e => { e.stopPropagation(); const targetIdx = active.findIndex(x => x.key === m.key); if (targetIdx >= 0) { tkPos = targetIdx; tkCurRound = 0; clearScorePanel(); renderTiktokCard(); tkStartPlayCurrent(); } }; gBar.appendChild(chip); }); } else gBar.classList.remove('show'); } else gBar.classList.remove('show'); const cnt = Number(wObj.count || 0), heat = getHeat(cnt); $('tkHeatDot').style.left = `${heat.pct}%`; $('tkHeatDot').title = `当前 ${cnt} / 500 遍`; $('tkPoolBadge').textContent = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚'; $('tkWebPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚'; $('tkCountPill').textContent = `🔊 ${cnt} / 500`; $('tkCountPill').style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`; $('tkRoundPill').textContent = tkPaused ? '⏸ 已暂停' : `第 ${Math.max(1, tkCurRound)} 遍`; const ctxEn = (wObj.contexts && wObj.contexts[0]) || wObj.originalText || getSpokenSingle(wObj); $('tkCtxEn').textContent = ctxEn; $('tkCtxZh').textContent = zhCache[normalize(ctxEn)] || '翻译中...'; ensureZhTranslation(ctxEn, zh => { if ($('tkCtxEn').textContent === ctxEn) $('tkCtxZh').textContent = zh; }); $('railMasterBtn').classList.toggle('active', Boolean(wObj.mastered)); $('railMasterLabel').textContent = wObj.mastered ? '已掌握' : '掌握(←)'; const toks = getDisplayTokens(wObj), cols = analyzeWordColumns(toks), frag = document.createDocumentFragment(); if (!IS_MOBILE) frag.appendChild(createGapEl(wObj.key, 0, true)); cols.forEach((c, i) => { const el = document.createElement('div'); el.className = 'word-col'; el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`; if (!IS_MOBILE) { el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(wObj.key, i); } }); } frag.appendChild(el); if (!IS_MOBILE) frag.appendChild(createGapEl(wObj.key, i + 1, i === cols.length - 1)); }); $('tkWords').replaceChildren(frag); updateBestBtnState(); }
+
+  function tkLoadNext(autoPlay = true) {
+    if (isRecording || recArming) cancelRecording('跨句已自动取消'); stopAllMedia(); const active = getSortedAll().filter(x => !x.archived); if (!active.length) { renderTiktokCard(); return; }
+    const cur = getCurrentTkItem(); if (cur && (tkHistory.length === 0 || tkHistory[tkHistory.length - 1] !== cur.key)) { tkHistory.push(cur.key); if (tkHistory.length > 80) tkHistory.shift(); }
+    while (tkForwardStack.length > 0) { const fwdKey = tkForwardStack.pop(), idx = active.findIndex(x => x.key === fwdKey); if (idx >= 0 && (!cur || fwdKey !== cur.key)) { tkPos = idx; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('next'); if (autoPlay) tkStartPlayCurrent(); return; } }
+    tkPos = (tkPos + 1) % active.length; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('next'); if (autoPlay) tkStartPlayCurrent();
+  }
+
+  function tkLoadPrev() {
+    if (isRecording || recArming) cancelRecording('跨句已自动取消'); stopAllMedia(); const active = getSortedAll().filter(x => !x.archived); if (!active.length) return;
+    const cur = getCurrentTkItem();
+    while (tkHistory.length > 0) { const prevKey = tkHistory.pop(), idx = active.findIndex(x => x.key === prevKey); if (idx >= 0) { if (cur && (tkForwardStack.length === 0 || tkForwardStack[tkForwardStack.length - 1] !== cur.key)) { tkForwardStack.push(cur.key); if (tkForwardStack.length > 80) tkForwardStack.shift(); } tkPos = idx; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('prev'); tkStartPlayCurrent(); return; } }
+    tkPos = (tkPos - 1 + active.length) % active.length; tkCurRound = 0; tkTargetRepeats = 0; tkPaused = false; $('tkPauseBadge').style.display = 'none'; clearScorePanel(); renderTiktokCard(); animateCardSmooth('prev'); tkStartPlayCurrent();
+  }
+
+  function renderTiktokCard() {
+    const active = getSortedAll().filter(x => !x.archived), wObj = getCurrentTkItem();
+    if (!wObj) { $('tkCtxEn').textContent = '暂无在读句子'; $('tkCtxZh').textContent = ''; $('tkWords').innerHTML = ''; $('tkPrevPeekTxt').textContent = '暂无'; $('tkNextPeekTxt').textContent = '暂无'; $('tkGroupBar').classList.remove('show'); updateBestBtnState(); return; }
+    const prevIt = active.length > 1 ? active[(tkPos - 1 + active.length) % active.length] : null, nextIt = active.length > 1 ? active[(tkPos + 1) % active.length] : null;
+    $('tkPrevPeekTxt').textContent = prevIt ? shortPeek(prevIt) : '暂无'; $('tkNextPeekTxt').textContent = nextIt ? shortPeek(nextIt) : '暂无';
+    const gBar = $('tkGroupBar');
+    if (wObj.groupId) { const members = active.filter(x => x.groupId === wObj.groupId); if (members.length > 1) { gBar.classList.add('show'); gBar.innerHTML = `<span style="font-weight:800;color:var(--accent)">🧩 同组（按词数）：</span>`; members.forEach(m => { const chip = document.createElement('span'); chip.className = 'tk-group-chip' + (m.key === wObj.key ? ' cur' : ''); chip.textContent = getSpokenSingle(m); chip.onclick = e => { e.stopPropagation(); const targetIdx = active.findIndex(x => x.key === m.key); if (targetIdx >= 0) { tkPos = targetIdx; tkCurRound = 0; clearScorePanel(); renderTiktokCard(); tkStartPlayCurrent(); } }; gBar.appendChild(chip); }); } else gBar.classList.remove('show'); } else gBar.classList.remove('show');
+    const cnt = Number(wObj.count || 0), heat = getHeat(cnt);
+    $('tkHeatDot').style.left = `${heat.pct}%`; $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
+    $('tkPoolBadge').textContent = wObj.mastered ? '🎯 已掌握' : '🔥 攻坚'; $('tkWebPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚';
+    $('tkCountPill').textContent = `🔊 ${cnt} / 500`; $('tkCountPill').style.cssText = `color:${heat.color};background:${heat.bg};border-color:${heat.border}`;
+    $('tkRoundPill').textContent = tkPaused ? '⏸ 已暂停' : `第 ${Math.max(1, tkCurRound)} 遍`;
+    const ctxEn = (wObj.contexts && wObj.contexts[0]) || wObj.originalText || getSpokenSingle(wObj);
+    $('tkCtxEn').textContent = ctxEn; $('tkCtxZh').textContent = zhCache[normalize(ctxEn)] || '翻译中...';
+    ensureZhTranslation(ctxEn, zh => { if ($('tkCtxEn').textContent === ctxEn) $('tkCtxZh').textContent = zh; });
+    $('railMasterBtn').classList.toggle('active', Boolean(wObj.mastered)); $('railMasterLabel').textContent = wObj.mastered ? '已掌握' : '掌握(←)';
+    const toks = getDisplayTokens(wObj), cols = analyzeWordColumns(toks), frag = document.createDocumentFragment();
+    if (!IS_MOBILE) frag.appendChild(createGapEl(wObj.key, 0, true));
+    cols.forEach((c, i) => { const el = document.createElement('div'); el.className = 'word-col'; el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`; if (!IS_MOBILE) { el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(wObj.key, i); } }); } frag.appendChild(el); if (!IS_MOBILE) frag.appendChild(createGapEl(wObj.key, i + 1, i === cols.length - 1)); });
+    $('tkWords').replaceChildren(frag); updateBestBtnState();
+  }
+
   $('tkPrevPeek').onclick = e => { e.stopPropagation(); tkLoadPrev(); }; $('tkNextPeek').onclick = e => { e.stopPropagation(); tkLoadNext(true); };
-  (() => { const card = $('tkCard'); let mode = null, sx = 0, sy = 0, ss = 1, sw = 780, sh = 240; card.querySelectorAll('.rh').forEach(el => { el.addEventListener('mousedown', e => { if (IS_MOBILE) return; e.preventDefault(); e.stopPropagation(); mode = el.dataset.rh; sx = e.clientX; sy = e.clientY; ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240; }); }); document.addEventListener('mousemove', e => { if (!mode) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (mode === 'se') pref.cardScale = ss + (dx + dy) / 360; else if (mode === 'nw') pref.cardScale = ss + (-dx - dy) / 360; else if (mode === 'ne') pref.cardScale = ss + (dx - dy) / 360; else if (mode === 'sw') pref.cardScale = ss + (-dx + dy) / 360; else if (mode === 'r') pref.cardW = sw + dx * 2; else if (mode === 'l') pref.cardW = sw - dx * 2; else if (mode === 'b') pref.cardH = sh + dy * 2; else if (mode === 't') pref.cardH = sh - dy * 2; applyCardGeom(); }); document.addEventListener('mouseup', () => { mode = null; }); })();
+
+  (() => {
+    const card = $('tkCard'); let mode = null, sx = 0, sy = 0, ss = 1, sw = 780, sh = 240;
+    card.querySelectorAll('.rh').forEach(el => { el.addEventListener('mousedown', e => { if (IS_MOBILE) return; e.preventDefault(); e.stopPropagation(); mode = el.dataset.rh; sx = e.clientX; sy = e.clientY; ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240; }); });
+    document.addEventListener('mousemove', e => { if (!mode) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (mode === 'se') pref.cardScale = ss + (dx + dy) / 360; else if (mode === 'nw') pref.cardScale = ss + (-dx - dy) / 360; else if (mode === 'ne') pref.cardScale = ss + (dx - dy) / 360; else if (mode === 'sw') pref.cardScale = ss + (-dx + dy) / 360; else if (mode === 'r') pref.cardW = sw + dx * 2; else if (mode === 'l') pref.cardW = sw - dx * 2; else if (mode === 'b') pref.cardH = sh + dy * 2; else if (mode === 't') pref.cardH = sh - dy * 2; applyCardGeom(); });
+    document.addEventListener('mouseup', () => { mode = null; });
+  })();
 
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard'), ul = $('swipeUnderlay'), ai = $('swipeArchIcon'), di = $('swipeDelIcon');
     let sx = 0, sy = 0, maxRight = 0, maxLeft = 0, moved = false, longGestureLocked = false, longT = null;
     stage.addEventListener('contextmenu', e => e.preventDefault());
-    const finishTouch = e => {
-      clearTimeout(longT); card.classList.remove('dragging');
-      if (longGestureLocked || isRecording || recArming) { longGestureLocked = false; requestStopRec(); return true; }
-      return false;
-    };
     stage.addEventListener('touchstart', e => { if (e.target?.closest?.('.score-replay-inline, .sw-item')) return; if (e.touches.length === 2) { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); return; } if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; maxRight = 0; maxLeft = 0; moved = false; longGestureLocked = false; card.classList.add('dragging'); clearTimeout(longT); longT = setTimeout(() => { if (!moved) { longGestureLocked = true; startRec(); } }, 220); }, { passive: true });
     stage.addEventListener('touchmove', e => {
       if (e.touches.length !== 1) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
@@ -1077,9 +1385,9 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       else { resetUnderlay(); card.style.transform = `translate3d(0, ${dy * 0.58}px, 0)`; card.style.opacity = String(Math.max(0.55, 1 - Math.abs(dy) / 360)); }
     }, { passive: true });
     stage.addEventListener('touchend', e => {
-      if (e.target?.closest?.('.score-replay-inline, .sw-item')) return;
-      if (finishTouch(e)) return;
+      if (e.target?.closest?.('.score-replay-inline, .sw-item')) return; clearTimeout(longT); card.classList.remove('dragging');
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
+      if (longGestureLocked || isRecording || recArming) { longGestureLocked = false; requestStopRec(); return; }
       if (!moved) { resetUnderlay(); card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1'; const now = Date.now(); if (now - lastTapTs < 260) { clearTimeout(tapTimer); lastTapTs = 0; if (cur) tkMarkMaster(true); } else { lastTapTs = now; tapTimer = setTimeout(() => { lastTapTs = 0; tkTogglePause(); }, 260); } return; }
       const cancelledRight = maxRight > 50 && (maxRight - dx) > 35, cancelledLeft = maxLeft < -50 && (dx - maxLeft) > 35;
       if (cancelledRight || cancelledLeft) { resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease'; card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1'; return; }
@@ -1087,35 +1395,45 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 48) { resetUnderlay(); if (dy < 0) tkLoadNext(true); else tkLoadPrev(); }
       else { resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease'; card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1'; }
     }, { passive: true });
-    stage.addEventListener('touchcancel', e => { finishTouch(e); }, { passive: true });
-    window.addEventListener('touchend', e => { if (longGestureLocked || isRecording || recArming) { longGestureLocked = false; requestStopRec(); } }, { passive: true });
   })();
 
-  document.addEventListener('mouseup', e => { if (IS_MOBILE || e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-peek-link, #scoreCard')) return; const anchorKey = pref.viewMode === 'tiktok' ? (getCurrentTkItem()?.key || '') : (e.target?.closest?.('.item-card')?.dataset?.key || ''); setTimeout(() => { const pure = (window.getSelection()?.toString() || '').trim().replace(/[;；\s]+$/g, '').trim(); if (!pure || !/[A-Za-z]/.test(pure) || pure.length < 2 || pure.length > 80) return; const phrase = repeat3x(pure), key = normalize(phrase), now = Date.now(); if (anchorKey === key) return; pushHistory(`划词「${pure}」`); let gid = ''; if (anchorKey && stats[anchorKey]) { gid = stats[anchorKey].groupId || `grp_${anchorKey.slice(0, 12)}_${now}`; stats[anchorKey].groupId = gid; } stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: stats[key]?.addedAt || now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [pure] }; delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure); if (pref.viewMode === 'list') render(true); else { const active = getSortedAll().filter(x => !x.archived); const idx = active.findIndex(x => x.key === key); if (idx >= 0) tkPos = idx; renderTiktokCard(); } cacheAllAzureAudio(); showToast(`✨ 已划词成组：${pure}`); }, 60); });
-  (() => { const stage = $('tkStage'), card = $('tkCard'); let down = false, sx = 0, sy = 0, moved = false; stage.addEventListener('mousedown', e => { if (IS_MOBILE || e.button !== 0) return; if (e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-peek-link, .tk-group-bar, #scoreCard')) return; down = true; sx = e.clientX; sy = e.clientY; moved = false; }); stage.addEventListener('mousemove', e => { if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { moved = true; card.classList.add('dragging'); const dist = Math.hypot(dx, dy); card.style.transform = `scale(var(--card-scale)) translate3d(${dx * 0.42}px, ${dy * 0.42}px, 0)`; card.style.opacity = String(Math.max(0.45, 1 - dist / 280)); } }); document.addEventListener('mouseup', e => { if (!down) return; down = false; card.classList.remove('dragging'); if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 120); } const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem(); if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); } else if (moved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) { if (dx > 0) archiveItem(cur.key); else hardDeleteItem(cur.key); } else { card.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease'; card.style.transform = 'scale(var(--card-scale)) translate3d(0,0,0)'; card.style.opacity = '1'; } }); })();
-  function tkStartPlayCurrent() { const cur = getCurrentTkItem(); if (!cur) return; stopAllMedia(); const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = cur.key; tkTargetRepeats = pref.repeatCount || 10; $('tkPauseBadge').style.display = 'none'; function loopStep() { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; const nowItem = stats[cur.key]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; } tkCurRound++; renderTiktokCard(); speakOnce(getSpokenSingle({ key: cur.key, ...nowItem }), sid, ok => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (ok) incrementReadCount(cur.key); playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true); else loopStep(); }, 380); }); } loopStep(); }
+  document.addEventListener('mouseup', e => {
+    if (IS_MOBILE || e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-peek-link, #scoreCard')) return;
+    const anchorKey = pref.viewMode === 'tiktok' ? (getCurrentTkItem()?.key || '') : (e.target?.closest?.('.item-card')?.dataset?.key || '');
+    setTimeout(() => { const pure = (window.getSelection()?.toString() || '').trim().replace(/[;；\s]+$/g, '').trim(); if (!pure || !/[A-Za-z]/.test(pure) || pure.length < 2 || pure.length > 80) return; const phrase = repeat3x(pure), key = normalize(phrase), now = Date.now(); if (anchorKey === key) return; pushHistory(`划词「${pure}」`); let gid = ''; if (anchorKey && stats[anchorKey]) { gid = stats[anchorKey].groupId || `grp_${anchorKey.slice(0, 12)}_${now}`; stats[anchorKey].groupId = gid; } stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: stats[key]?.addedAt || now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [pure] }; delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure); if (pref.viewMode === 'list') render(true); else { const active = getSortedAll().filter(x => !x.archived); const idx = active.findIndex(x => x.key === key); if (idx >= 0) tkPos = idx; renderTiktokCard(); } cacheAllAzureAudio(); showToast(`✨ 已划词成组：${pure}`); }, 60);
+  });
+
+  (() => {
+    const stage = $('tkStage'), card = $('tkCard'); let down = false, sx = 0, sy = 0, moved = false;
+    stage.addEventListener('mousedown', e => { if (IS_MOBILE || e.button !== 0) return; if (e.target?.closest?.('#tkCard, button, input, .word-gap, .rh, .tk-peek-link, .tk-group-bar, #scoreCard')) return; down = true; sx = e.clientX; sy = e.clientY; moved = false; });
+    stage.addEventListener('mousemove', e => { if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { moved = true; card.classList.add('dragging'); const dist = Math.hypot(dx, dy); card.style.transform = `scale(var(--card-scale)) translate3d(${dx * 0.42}px, ${dy * 0.42}px, 0)`; card.style.opacity = String(Math.max(0.45, 1 - dist / 280)); } });
+    document.addEventListener('mouseup', e => { if (!down) return; down = false; card.classList.remove('dragging'); if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 120); } const dx = e.clientX - sx, dy = e.clientY - sy, cur = getCurrentTkItem(); if (moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 65) { if (dy < 0) tkLoadNext(true); else tkLoadPrev(); } else if (moved && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 85 && cur) { if (dx > 0) archiveItem(cur.key); else hardDeleteItem(cur.key); } else { card.style.transition = 'transform .26s cubic-bezier(.22,1,.36,1), opacity .2s ease'; card.style.transform = 'scale(var(--card-scale)) translate3d(0,0,0)'; card.style.opacity = '1'; } });
+  })();
+
+  function tkStartPlayCurrent() {
+    const cur = getCurrentTkItem(); if (!cur) return; stopAllMedia(); const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = cur.key; tkTargetRepeats = pref.repeatCount || 10; $('tkPauseBadge').style.display = 'none';
+    function loopStep() { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; const nowItem = stats[cur.key]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; } tkCurRound++; renderTiktokCard(); speakOnce(getSpokenSingle({ key: cur.key, ...nowItem }), sid, ok => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (ok) incrementReadCount(cur.key); playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true); else loopStep(); }, 380); }); } loopStep();
+  }
   function tkTogglePause() { if (!tkPaused) { stopAllMedia(); tkPaused = true; $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); } else tkStartPlayCurrent(); }
   function tkMarkMaster(withPop) { const cur = getCurrentTkItem(); if (!cur || !stats[cur.key]) return; haptic([35, 45]); pushHistory('标记已掌握'); const it = stats[cur.key]; it.mastered = !it.mastered; it.weight = it.mastered ? Math.max(12, Math.round(getWeight(it) * 0.35)) : 120; it.last = Date.now(); saveAllLocal(); pushSupabase(true); if (withPop && it.mastered) { const pop = $('tkHeartPop'); pop.classList.add('show'); setTimeout(() => pop.classList.remove('show'), 460); } renderTiktokCard(); }
   function archiveItem(key, skipAnim) { if ((isRecording || recArming) && recKey === key) cancelRecording('跨句已自动取消'); stopAllMedia(); if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档'); stats[key].archived = !stats[key].archived; if (stats[key].archived) stats[key].mastered = true; stats[key].last = Date.now(); saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); } }
   function hardDeleteItem(key, skipAnim) { if ((isRecording || recArming) && recKey === key) cancelRecording('跨句已自动取消'); stopAllMedia(); if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除'); delete stats[key]; deletedMap[key] = Date.now(); bestAudioUrls.delete(key); bestAudioScores.delete(key); bestAudioMeta.delete(key); idbDeleteBestRec(key); saveAllLocal(); pushSupabase(true); render(true); if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); } }
-  function render(preserveScroll) { const sy = preserveScroll ? window.scrollY : 0, visible = getVisibleList(), totalPages = Math.max(1, Math.ceil(visible.length / pref.pageSize)); page = Math.max(0, Math.min(page, totalPages - 1)); const start = page * pref.pageSize, items = visible.slice(start, start + pref.pageSize); $('pageInfo').textContent = visible.length ? `第 ${page + 1} / ${totalPages} 页` : '暂无短语'; $('prevPageBtn').disabled = page === 0; $('nextPageBtn').disabled = page >= totalPages - 1; const frag = document.createDocumentFragment(); items.forEach((w, off) => { const vIdx = start + off, heat = getHeat(w.count || 0), card = document.createElement('div'); card.dataset.key = w.key; card.className = 'item-card' + (activeKey === w.key ? ' speaking' : '') + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : '')); const ctxEn = (w.contexts && w.contexts[0]) || w.originalText || getSpokenSingle(w), cols = analyzeWordColumns(getDisplayTokens(w)); card.innerHTML = `<div class="card-layout"><div class="card-main"><div class="meta-row"><span class="muted">#${vIdx + 1}</span>${w.mastered ? '<span class="badge-m">已掌握</span>' : ''}<div class="context-box"><div class="context-en">${ctxEn}</div><div class="context-zh">${zhCache[normalize(ctxEn)] || ''}</div></div></div><div class="word-row"></div></div><div class="card-right"><div class="item-count-hero" style="color:${heat.color};background:${heat.bg};border-color:${heat.border}">🔊 ${w.count || 0}</div><div class="card-side"><button class="btn side-icon good" data-act="master">✅</button><button class="btn side-icon danger" data-act="del">🗑</button></div></div></div>`; ensureZhTranslation(ctxEn, zh => { const zEl = card.querySelector('.context-zh'); if (zEl) zEl.textContent = zh; }); const wr = card.querySelector('.word-row'); if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, 0, true)); cols.forEach((c, i) => { const el = document.createElement('div'); el.className = 'word-col'; el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`; if (!IS_MOBILE) { el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(w.key, i); } }); } wr.appendChild(el); if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, i + 1, i === cols.length - 1)); }); card.onclick = e => { const act = e.target?.closest?.('[data-act]')?.dataset?.act; if (act === 'master') { e.stopPropagation(); pushHistory('标记掌握'); stats[w.key].mastered = !stats[w.key].mastered; saveAllLocal(); pushSupabase(true); render(true); } else if (act === 'del') { e.stopPropagation(); hardDeleteItem(w.key); } }; frag.appendChild(card); }); $('listWrap').replaceChildren(frag); if (preserveScroll) window.scrollTo(0, sy); updateAllStatsUI(); }
 
-  function renderVersionModalContent(statusHtml) {
-    $('verCheckText').innerHTML = statusHtml;
-    $('topTenFeatures').innerHTML = TOP_TEN_V178.map(t => `<li>${t}</li>`).join('');
-    $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">当前</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 回退</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('');
-    $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => {
-      btn.onclick = async () => {
-        const target = btn.dataset.rollback;
-        if ('caches' in window) {
-          try { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); } catch {}
-        }
-        renderVersionModalContent(`单文件部署模式下，已清缓存尝试加载 <b>${target}</b>；若仓库未保留历史版本文件，请在 GitHub 对应提交重新部署。`);
-        setTimeout(() => { location.replace(`${location.origin}${location.pathname}?rollback_ts=${Date.now()}`); }, 1200);
-      };
+  function render(preserveScroll) {
+    const sy = preserveScroll ? window.scrollY : 0, visible = getVisibleList(), totalPages = Math.max(1, Math.ceil(visible.length / pref.pageSize)); page = Math.max(0, Math.min(page, totalPages - 1)); const start = page * pref.pageSize, items = visible.slice(start, start + pref.pageSize);
+    $('pageInfo').textContent = visible.length ? `第 ${page + 1} / ${totalPages} 页` : '暂无短语'; $('prevPageBtn').disabled = page === 0; $('nextPageBtn').disabled = page >= totalPages - 1; const frag = document.createDocumentFragment();
+    items.forEach((w, off) => {
+      const vIdx = start + off, heat = getHeat(w.count || 0), card = document.createElement('div'); card.dataset.key = w.key; card.className = 'item-card' + (activeKey === w.key ? ' speaking' : '') + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : ''));
+      const ctxEn = (w.contexts && w.contexts[0]) || w.originalText || getSpokenSingle(w), cols = analyzeWordColumns(getDisplayTokens(w));
+      card.innerHTML = `<div class="card-layout"><div class="card-main"><div class="meta-row"><span class="muted">#${vIdx + 1}</span>${w.mastered ? '<span class="badge-m">已掌握</span>' : ''}<div class="context-box"><div class="context-en">${ctxEn}</div><div class="context-zh">${zhCache[normalize(ctxEn)] || ''}</div></div></div><div class="word-row"></div></div><div class="card-right"><div class="item-count-hero" style="color:${heat.color};background:${heat.bg};border-color:${heat.border}">🔊 ${w.count || 0}</div><div class="card-side"><button class="btn side-icon good" data-act="master">✅</button><button class="btn side-icon danger" data-act="del">🗑</button></div></div></div>`;
+      ensureZhTranslation(ctxEn, zh => { const zEl = card.querySelector('.context-zh'); if (zEl) zEl.textContent = zh; }); const wr = card.querySelector('.word-row'); if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, 0, true));
+      cols.forEach((c, i) => { const el = document.createElement('div'); el.className = 'word-col'; el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`; if (!IS_MOBILE) { el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(w.key, i); } }); } wr.appendChild(el); if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, i + 1, i === cols.length - 1)); });
+      card.onclick = e => { const act = e.target?.closest?.('[data-act]')?.dataset?.act; if (act === 'master') { e.stopPropagation(); pushHistory('标记掌握'); stats[w.key].mastered = !stats[w.key].mastered; saveAllLocal(); pushSupabase(true); render(true); } else if (act === 'del') { e.stopPropagation(); hardDeleteItem(w.key); } }; frag.appendChild(card);
     });
-    $('changelogModal').style.display = 'flex';
+    $('listWrap').replaceChildren(frag); if (preserveScroll) window.scrollTo(0, sy); updateAllStatsUI();
   }
+
+  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V177.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">当前</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 回退</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.href = btn.dataset.rollback; }; }); $('changelogModal').style.display = 'flex'; }
   async function openVersionModalAndAutoUpdate() { renderVersionModalContent(`当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`); try { const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' }); const html = await res.text(); const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/); const remoteVer = m ? m[1] : APP_VERSION; if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`); } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); } }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   $('changelogCloseBtn').onclick = () => { $('changelogModal').style.display = 'none'; };
@@ -1125,8 +1443,23 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   $('tkStage').addEventListener('wheel', e => { if (IS_MOBILE || pref.viewMode !== 'tiktok' || wheelLock || Math.abs(e.deltaY) < 22) return; e.preventDefault(); wheelLock = true; if (e.deltaY > 0) tkLoadNext(true); else tkLoadPrev(); setTimeout(() => { wheelLock = false; }, 300); }, { passive: false });
   $('tkStage').addEventListener('click', e => { if (IS_MOBILE) return; if (justDragged || (window.getSelection()?.toString() || '').trim()) return; if (!e.target?.closest?.('button, .tk-ctx, input, .word-gap, .rh, .tk-peek-link, .tk-group-bar, #scoreCard')) tkTogglePause(); });
-  document.addEventListener('keydown', e => { const tag = (e.target?.tagName || '').toUpperCase(); if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return; if (e.key === 'Escape') { ['changelogModal', 'guideModal', 'azureModal', 'addModal'].forEach(id => $(id).style.display = 'none'); $('rateSheetMask').classList.remove('open'); if (isPureMode) { isPureMode = false; $('tkOverlay').classList.remove('pure'); } return; } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; } if (e.key === 'Backspace') { e.preventDefault(); const cur = pref.viewMode === 'tiktok' ? getCurrentTkItem() : getVisibleList()[0]; if (cur) hardDeleteItem(cur.key); return; } if (pref.viewMode === 'tiktok') { if (e.key === 'ArrowDown' || e.key.toLowerCase() === 'j') { e.preventDefault(); tkLoadNext(true); } else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'k') { e.preventDefault(); tkLoadPrev(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); tkMarkMaster(true); } else if (e.key === 'ArrowRight') { e.preventDefault(); const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); } else if (e.code === 'Space') { e.preventDefault(); tkTogglePause(); } else if (e.key.toLowerCase() === 'r') { e.preventDefault(); pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); } else if (e.key.toLowerCase() === 'p') { e.preventDefault(); isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); } } });
-  $('enterTiktokBtn').onclick = () => setViewMode('tiktok', true); $('tkExitBtn').onclick = () => setViewMode('list', false); $('navTiktokBtn').onclick = () => setViewMode('tiktok', true); $('navListBtn').onclick = () => setViewMode('list', false); $('navAddBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); }; $('navSleepBtn').onclick = cycleSleepTimer; $('tkSleepBtn').onclick = cycleSleepTimer; $('tkLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }; $('tkPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }; $('navAzureBtn').onclick = () => { $('azKeyInput').value = azureCfg.key || ''; $('azRegionInput').value = azureCfg.region || 'eastasia'; $('azVoiceSel').value = azureCfg.voice || 'en-US-JennyNeural'; $('azureModal').style.display = 'flex'; }; $('navSyncBtn').onclick = () => pullSupabase(true); $('navThemeBtn').onclick = toggleTheme; $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }; $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; applyCardGeom(); showToast('🔍 已重置卡片大小与缩放'); }; $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true); $('railMasterBtn').onclick = () => tkMarkMaster(true); $('railLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }; $('railRateBtn').onclick = () => { pref.rateIdx = (pref.rateIdx + 1) % RATE_STEPS.length; speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); }; $('railEngineBtn').onclick = () => { pref.voiceEngine = ENGINE_STEPS[(ENGINE_STEPS.indexOf(pref.voiceEngine) + 1) % ENGINE_STEPS.length]; savePref(); syncControlLabels(); }; $('railArchiveBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) archiveItem(cur.key); }; $('railDelBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); }; $('tkUndoBtn').onclick = undoLast; $('tkWebUndoBtn').onclick = undoLast; $('undoBtn').onclick = undoLast; $('toastUndoBtn').onclick = undoLast; $('tkRateBtn').onclick = openRateSheet; $('rateBtn').onclick = $('railRateBtn').onclick; $('tkThemeBtn').onclick = toggleTheme; $('themeBtnList').onclick = toggleTheme; $('engineBtn').onclick = $('railEngineBtn').onclick; $('azureCfgBtn').onclick = $('navAzureBtn').onclick; $('azCancelBtn').onclick = () => { $('azureModal').style.display = 'none'; }; $('azSaveBtn').onclick = async () => { azureCfg = { key: $('azKeyInput').value.trim(), region: $('azRegionInput').value.trim().toLowerCase() || 'eastasia', voice: $('azVoiceSel').value, updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); $('azureModal').style.display = 'none'; if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); prewarmSttConnection(); } await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: AZURE_ROW_ID, data: azureCfg, updated_at: Date.now() }) }); showToast('✅ 微软语音配置已同步'); cacheAllAzureAudio(); }; $('addBtn').onclick = $('navAddBtn').onclick; $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; }; $('addConfirmBtn').onclick = () => { $('addTextarea').value.split(/\r?\n+/).map(s => s.trim()).filter(Boolean).forEach(line => { const phrase = repeat3x(line), key = normalize(phrase), now = Date.now(); stats[key] = { text: phrase, originalText: phrase, count: 0, addedAt: now, last: now, mastered: false, archived: false, weight: 150, bestScore: 0, contexts: [line] }; delete deletedMap[key]; ensureZhTranslation(line); }); $('addModal').style.display = 'none'; $('addTextarea').value = ''; saveAllLocal(); pushSupabase(true); render(false); cacheAllAzureAudio(); }; $('syncBtn').onclick = () => pullSupabase(true); $('filterBtn').onclick = () => { filterIdx = (filterIdx + 1) % FILTER_STEPS.length; filterMode = FILTER_STEPS[filterIdx]; page = 0; render(false); }; $('prevPageBtn').onclick = () => { page--; render(false); }; $('nextPageBtn').onclick = () => { page++; render(false); };
+
+  document.addEventListener('keydown', e => {
+    const tag = (e.target?.tagName || '').toUpperCase(); if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+    if (e.key === 'Escape') { ['changelogModal', 'guideModal', 'azureModal', 'addModal'].forEach(id => $(id).style.display = 'none'); $('rateSheetMask').classList.remove('open'); if (isPureMode) { isPureMode = false; $('tkOverlay').classList.remove('pure'); } return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoLast(); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); const cur = pref.viewMode === 'tiktok' ? getCurrentTkItem() : getVisibleList()[0]; if (cur) hardDeleteItem(cur.key); return; }
+    if (pref.viewMode === 'tiktok') { if (e.key === 'ArrowDown' || e.key.toLowerCase() === 'j') { e.preventDefault(); tkLoadNext(true); } else if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'k') { e.preventDefault(); tkLoadPrev(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); tkMarkMaster(true); } else if (e.key === 'ArrowRight') { e.preventDefault(); const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); } else if (e.code === 'Space') { e.preventDefault(); tkTogglePause(); } else if (e.key.toLowerCase() === 'r') { e.preventDefault(); pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); } else if (e.key.toLowerCase() === 'p') { e.preventDefault(); isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); } }
+  });
+
+  $('enterTiktokBtn').onclick = () => setViewMode('tiktok', true); $('tkExitBtn').onclick = () => setViewMode('list', false); $('navTiktokBtn').onclick = () => setViewMode('tiktok', true); $('navListBtn').onclick = () => setViewMode('list', false);
+  $('navAddBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); }; $('navSleepBtn').onclick = cycleSleepTimer; $('tkSleepBtn').onclick = cycleSleepTimer; $('tkLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }; $('tkPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); };
+  $('navAzureBtn').onclick = () => { $('azKeyInput').value = azureCfg.key || ''; $('azRegionInput').value = azureCfg.region || 'eastasia'; $('azVoiceSel').value = azureCfg.voice || 'en-US-JennyNeural'; $('azureModal').style.display = 'flex'; }; $('navSyncBtn').onclick = () => pullSupabase(true); $('navThemeBtn').onclick = toggleTheme; $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }; $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; applyCardGeom(); showToast('🔍 已重置卡片大小与缩放'); };
+  $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true); $('railMasterBtn').onclick = () => tkMarkMaster(true); $('railLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }; $('railRateBtn').onclick = () => { pref.rateIdx = (pref.rateIdx + 1) % RATE_STEPS.length; speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); }; $('railEngineBtn').onclick = () => { pref.voiceEngine = ENGINE_STEPS[(ENGINE_STEPS.indexOf(pref.voiceEngine) + 1) % ENGINE_STEPS.length]; savePref(); syncControlLabels(); }; $('railArchiveBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) archiveItem(cur.key); }; $('railDelBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); };
+  $('tkUndoBtn').onclick = undoLast; $('tkWebUndoBtn').onclick = undoLast; $('undoBtn').onclick = undoLast; $('toastUndoBtn').onclick = undoLast; $('tkRateBtn').onclick = openRateSheet; $('rateBtn').onclick = $('railRateBtn').onclick; $('tkThemeBtn').onclick = toggleTheme; $('themeBtnList').onclick = toggleTheme; $('engineBtn').onclick = $('railEngineBtn').onclick; $('azureCfgBtn').onclick = $('navAzureBtn').onclick;
+  $('azCancelBtn').onclick = () => { $('azureModal').style.display = 'none'; }; $('azSaveBtn').onclick = async () => { azureCfg = { key: $('azKeyInput').value.trim(), region: $('azRegionInput').value.trim().toLowerCase() || 'eastasia', voice: $('azVoiceSel').value, updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); $('azureModal').style.display = 'none'; if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); prewarmSttConnection(); } await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: AZURE_ROW_ID, data: azureCfg, updated_at: Date.now() }) }); showToast('✅ 微软语音配置已同步'); cacheAllAzureAudio(); };
+  $('addBtn').onclick = $('navAddBtn').onclick; $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; }; $('addConfirmBtn').onclick = () => { $('addTextarea').value.split(/\r?\n+/).map(s => s.trim()).filter(Boolean).forEach(line => { const phrase = repeat3x(line), key = normalize(phrase), now = Date.now(); stats[key] = { text: phrase, originalText: phrase, count: 0, addedAt: now, last: now, mastered: false, archived: false, weight: 150, bestScore: 0, contexts: [line] }; delete deletedMap[key]; ensureZhTranslation(line); }); $('addModal').style.display = 'none'; $('addTextarea').value = ''; saveAllLocal(); pushSupabase(true); render(false); cacheAllAzureAudio(); };
+  $('syncBtn').onclick = () => pullSupabase(true); $('filterBtn').onclick = () => { filterIdx = (filterIdx + 1) % FILTER_STEPS.length; filterMode = FILTER_STEPS[filterIdx]; page = 0; render(false); }; $('prevPageBtn').onclick = () => { page--; render(false); }; $('nextPageBtn').onclick = () => { page++; render(false); };
 
   const lastSeenVer = loadLS(LAST_SEEN_VER_KEY, ''), hasUpdatedParam = new URLSearchParams(location.search).get('updated') === '1';
   saveLS(LAST_SEEN_VER_KEY, APP_VERSION);

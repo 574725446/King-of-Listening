@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V16.1">
-<title>听力为王 V16.1</title>
+<meta name="apple-mobile-web-app-title" content="听力为王 V16.2">
+<!-- 预连接微软语音识别域名，加速手机端发音评分 -->
+<link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
+<link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
+<title>听力为王 V16.2</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -146,7 +149,7 @@ body.dark .tk-pool-badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .tk-web-topbar{display:none;width:100%;max-width:var(--card-w);align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tk-web-topbar-left,.tk-web-topbar-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-/* V16.1: 底层绿色/红色渐变揭开式背景（仅有图标，无文字提示，平时被卡片完全遮挡） */
+/* 底层绿色/红色渐变揭开式背景（仅有图标，无文字提示） */
 .swipe-underlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:1;opacity:0;transition:opacity .12s linear}
 .swipe-underlay-side{height:100%;width:52%;display:flex;align-items:center;padding:0 32px;font-size:40px}
 .swipe-underlay-left{background:linear-gradient(90deg,rgba(22,163,74,.38),rgba(22,163,74,.08) 55%,transparent);justify-content:flex-start}
@@ -193,11 +196,31 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .rh-e-l{left:-4px;top:18px;bottom:18px;width:8px;cursor:ew-resize}
 .rh-e-r{right:-4px;top:18px;bottom:18px;width:8px;cursor:ew-resize}
 
-/* 手机端专属：按住说话录音 + 微软发音评分面板 */
-.rec-dock{display:none;flex-direction:column;align-items:center;gap:8px;padding:8px 16px 10px;background:var(--surface);border-top:1px solid var(--border);z-index:12;flex-shrink:0}
-.rec-hold-btn{width:100%;max-width:340px;height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(37,99,235,.35);user-select:none;touch-action:none;transition:transform .12s,background .15s}
-.rec-hold-btn.recording{background:linear-gradient(135deg,#dc2626,#ef4444);transform:scale(.97);animation:recPulse 1s infinite}
-@keyframes recPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}70%{box-shadow:0 0 0 14px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+/* ==================== V16.2 手机端专属：放大美观的「按住说话」录音面板 ==================== */
+.rec-dock{display:none;flex-direction:column;align-items:center;gap:6px;padding:12px 18px 14px;background:var(--surface);border-top:1px solid var(--border);z-index:12;flex-shrink:0}
+.rec-hold-btn{
+  width:100%;max-width:420px;height:58px;border:0;border-radius:18px;
+  background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;
+  box-shadow:0 8px 22px rgba(37,99,235,.32);
+  user-select:none;touch-action:none;
+  transition:transform .14s cubic-bezier(.22,1,.36,1),background .18s,box-shadow .18s;
+}
+.rec-hold-btn:active{transform:scale(.97)}
+.rec-btn-icon{font-size:24px;line-height:1}
+.rec-btn-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.18}
+.rec-btn-main{font-size:16px;font-weight:900;letter-spacing:.3px}
+.rec-btn-sub{font-size:10.5px;font-weight:600;opacity:.88}
+.rec-hold-btn.recording{
+  background:linear-gradient(135deg,#dc2626 0%,#f97316 100%);
+  transform:scale(.97);
+  animation:recPulse 1.1s infinite;
+}
+@keyframes recPulse{
+  0%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}
+  70%{box-shadow:0 0 0 18px rgba(220,38,38,0)}
+  100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}
+}
 
 .score-card{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:none;flex-direction:column;gap:6px;margin-top:8px}
 .score-card.show{display:flex}
@@ -215,7 +238,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 .tk-bottom{padding:6px 14px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;z-index:10}
 .tk-guide{font-size:11px;color:var(--muted);opacity:.78;text-align:center}
 
-.tk-pause-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(15,23,42,.74);color:#fff;font-size:32px;width:72px;height:72px;border-radius:50%;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:15}
+.tk-pause-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(15,23,42,.78);color:#fff;font-size:34px;width:78px;height:78px;border-radius:50%;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:15;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .tk-heart-pop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.4);font-size:74px;opacity:0;pointer-events:none;z-index:20;transition:transform .35s cubic-bezier(.18,.89,.32,1.28),opacity .35s ease}
 .tk-heart-pop.show{transform:translate(-50%,-50%) scale(1.22);opacity:1}
 
@@ -243,7 +266,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 @media (max-width:860px){
   .tk-stage{padding:0!important;background:var(--surface-2)!important}
   body.dark .tk-stage{background:#060911!important}
-  /* 扇子支点在屏幕底部中央，左右滑动带自然弧形旋转 */
   .tk-card{
     width:100%!important;max-width:100%!important;min-height:100%!important;height:100%!important;
     border:none!important;border-radius:0!important;box-shadow:none!important;
@@ -251,6 +273,8 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     transform-origin:50% 130%!important;
     padding:18px 18px!important;justify-content:center!important;
   }
+  /* 手机端禁止点选单词、禁止文本选中，让单击纯用于暂停/继续 */
+  .tk-words,.tk-words .word-col,.tk-ctx{user-select:none!important;-webkit-user-select:none!important;pointer-events:none!important}
   .rec-dock{display:flex!important}
   .word-gap{display:none!important}
   .tk-web-nav,.tk-web-topbar,.tk-card-nav-row,.rh,.card-side{display:none!important}
@@ -293,7 +317,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击查看最近 5 个版本与手动检查更新">V16.1</span>
+        <span class="ver-pill" id="verBtnList" title="点击查看最近 5 个版本与手动检查更新">V16.2</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -345,7 +369,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V16.1</span>
+      <span class="ver-pill" id="verBtnTk">V16.2</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -361,7 +385,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击查看最近 5 个版本与手动检查更新">V16.1</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击查看最近 5 个版本与手动检查更新">V16.2</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -413,7 +437,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
         </div>
       </div>
 
-      <!-- V16.1: 底层绿色/红色渐变揭开式纯图标层 -->
+      <!-- 底层绿色/红色渐变揭开式纯图标层 -->
       <div id="swipeUnderlay" class="swipe-underlay">
         <div class="swipe-underlay-side swipe-underlay-left">
           <span id="swipeArchIcon" class="swipe-underlay-icon">📦</span>
@@ -471,13 +495,19 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     </div>
   </div>
 
-  <!-- 手机端专属底部「按住跟读评分」栏 -->
+  <!-- V16.2 手机端专属：放大美观的「按住说话」按钮 -->
   <div class="rec-dock">
-    <button id="recHoldBtn" class="rec-hold-btn" type="button">🎤 按住说话 · 微软自动评分</button>
+    <button id="recHoldBtn" class="rec-hold-btn" type="button">
+      <span class="rec-btn-icon" id="recBtnIcon">🎤</span>
+      <span class="rec-btn-text">
+        <span class="rec-btn-main" id="recBtnMain">按住跟读</span>
+        <span class="rec-btn-sub" id="recBtnSub">松手立即评分 · 自动联动权重</span>
+      </span>
+    </button>
   </div>
 
   <div class="tk-bottom">
-    <span class="tk-guide">扇形左右滑 · 景深上下切 · 按住1.5x · 按住下滑选倍速 · 双击已掌握</span>
+    <span class="tk-guide">单击暂停 · 双击掌握 · 上滑下句 · 下滑上句 · 按住1.5x · 扇形左右滑</span>
   </div>
   <div class="master-bar-wrap" id="tkMasterBarWrap" title="已掌握进度">
     <div class="tk-master-bar">
@@ -498,7 +528,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V16.1 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V16.2 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">已取消自动更新，仅在点击右侧按钮时手动检查</span>
       <button id="manualCheckUpdateBtn" class="btn primary">🔄 手动检查更新</button>
@@ -540,17 +570,24 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V16.1';
+  const APP_VERSION = 'V16.2';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
 
   const RECENT_VERSIONS = [
     {
-      ver: 'V16.1', date: '2026-12-24', url: './index.html',
+      ver: 'V16.2', date: '2026-12-24', url: './index.html',
       changes: [
-        '手机端左右滑动恢复「扇子/扑克牌」弧形旋转动效（以底部中央为支点）',
-        '保留并对称优化底层绿色（归档）/红色（删除）渐变光晕与纯图标显露',
-        '上下滑动升级为「景深缩放层叠」过渡（默认方案 A），灵动丝滑'
+        '手机端放大并美化「🎤 按住跟读」按钮（58px高渐变圆角 + 双行文案 + 呼吸红光）',
+        '手机端单击屏幕改为直接「暂停/继续」，禁止点选单词与误触改句',
+        '增加微软 STT 域名预连接 + 麦克风 AudioContext 热备预加载，大幅提升评分速度'
+      ]
+    },
+    {
+      ver: 'V16.1', date: '2026-12-24', url: './?rollback=V16.1',
+      changes: [
+        '手机端左右滑动恢复「扇子/扑克牌」弧形旋转动效 + 底层绿/红渐变纯图标',
+        '上下滑动升级为「景深缩放层叠」过渡'
       ]
     },
     {
@@ -572,13 +609,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       changes: [
         '版本号弹窗：每个版本分条写清优化点，点击弹窗空白处自动关闭',
         '手机端隐藏句子首尾和词间的「+」号；双击标记已掌握'
-      ]
-    },
-    {
-      ver: 'V15.1', date: '2026-12-24', url: './?rollback=V15.1',
-      changes: [
-        '取消自动更新改为手动检查；保留最近 5 个版本一键回退',
-        '手机端恢复无边框全屏沉浸、定时功能、纯净模式、单白点进度条'
       ]
     }
   ];
@@ -632,7 +662,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   let sleepMin = 0, sleepTimer = null;
   let filterIdx = 0, filterMode = 'active', page = 0;
   let isPlaying = false, activeKey = '', playSessionId = 0, playTimer = null, watchdogTimer = null;
-  let justDragged = false, lastTapTs = 0;
+  let justDragged = false, tapTimer = null, lastTapTs = 0;
   const historyStack = [], azureAudioCache = new Map(), inFlightAzure = new Map(), zhPending = new Set();
   const player = new Audio(); player.preload = 'auto';
 
@@ -647,8 +677,48 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   const fmtOnline = s => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h > 0 ? `${h}h${m}m` : `${m}m`; };
   const countWords = s => (String(s || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
 
-  // === 手机端：按住说话录音 + 转 16kHz WAV + 微软 Azure 发音评估 ===
-  let recStream = null, recCtx = null, recProc = null, recChunks = [], isRecording = false, lastReplayUrl = '';
+  // === V16.2 预加载微软 STT 连接 & 热备麦克风通道，显著提升评分速度 ===
+  let warmCtx = null, warmStream = null, recProc = null, recChunks = [], isRecording = false, lastReplayUrl = '';
+
+  function setRecBtnState(state) {
+    const btn = $('recHoldBtn'), icon = $('recBtnIcon'), main = $('recBtnMain'), sub = $('recBtnSub');
+    if (state === 'rec') {
+      btn.classList.add('recording');
+      icon.textContent = '🔴'; main.textContent = '正在录音…'; sub.textContent = '松开手指立即评分';
+    } else if (state === 'scoring') {
+      btn.classList.remove('recording');
+      icon.textContent = '⚡'; main.textContent = '极速评分中…'; sub.textContent = '正在对比微软专业模型';
+    } else {
+      btn.classList.remove('recording');
+      icon.textContent = '🎤'; main.textContent = '按住跟读'; sub.textContent = '松手立即评分 · 自动联动权重';
+    }
+  }
+
+  function prewarmSttConnection() {
+    if (!azureCfg.region) return;
+    const region = azureCfg.region.trim().toLowerCase();
+    const id = 'azure-stt-preconnect';
+    if (!document.getElementById(id)) {
+      const link = document.createElement('link');
+      link.id = id; link.rel = 'preconnect';
+      link.href = `https://${region}.stt.speech.microsoft.com`;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+    }
+    // 静默预热 TLS 连接（不阻塞页面）
+    fetch(`https://${region}.stt.speech.microsoft.com/`, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+  }
+
+  async function ensureWarmAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!warmCtx || warmCtx.state === 'closed') warmCtx = new AC();
+    if (warmCtx.state === 'suspended') await warmCtx.resume();
+    if (!warmStream || !warmStream.active) {
+      warmStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 }
+      });
+    }
+  }
 
   function floatTo16BitPCM(input) {
     const out = new Int16Array(input.length);
@@ -689,29 +759,25 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     $('tkPauseBadge').style.display = 'none';
     renderTiktokCard();
     try {
-      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const AC = window.AudioContext || window.webkitAudioContext;
-      recCtx = new AC();
-      const src = recCtx.createMediaStreamSource(recStream);
-      recProc = recCtx.createScriptProcessor(4096, 1, 1);
+      await ensureWarmAudio();
+      const src = warmCtx.createMediaStreamSource(warmStream);
+      recProc = warmCtx.createScriptProcessor(2048, 1, 1);
       recChunks = [];
       recProc.onaudioprocess = e => { if (isRecording) recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
-      src.connect(recProc); recProc.connect(recCtx.destination);
+      src.connect(recProc); recProc.connect(warmCtx.destination);
       isRecording = true; haptic(35);
-      $('recHoldBtn').classList.add('recording');
-      $('recHoldBtn').textContent = '🔴 正在录音 · 松手自动评分';
+      setRecBtnState('rec');
     } catch { showToast('无法使用麦克风，请检查 App 录音权限'); }
   }
 
   async function stopRecAndScore() {
     if (!isRecording) return;
     isRecording = false;
-    $('recHoldBtn').classList.remove('recording');
-    $('recHoldBtn').textContent = '⏳ 微软正在评估发音...';
-    const sampleRate = recCtx?.sampleRate || 44100;
-    try { recProc?.disconnect(); recStream?.getTracks().forEach(t => t.stop()); recCtx?.close(); } catch {}
+    setRecBtnState('scoring');
+    const sampleRate = warmCtx?.sampleRate || 44100;
+    try { recProc?.disconnect(); recProc = null; } catch {}
     const cur = getCurrentTkItem();
-    if (!cur || !recChunks.length) { $('recHoldBtn').textContent = '🎤 按住说话 · 微软自动评分'; return; }
+    if (!cur || !recChunks.length) { setRecBtnState('idle'); return; }
 
     const wavBlob = encodeWav16k(recChunks, sampleRate);
     if (lastReplayUrl) try { URL.revokeObjectURL(lastReplayUrl); } catch {}
@@ -767,7 +833,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
         saveAllLocal(); pushSupabase(true);
       }
     } catch { showToast('评分失败，请重试（确保网络与微软密钥正常）'); }
-    finally { $('recHoldBtn').textContent = '🎤 按住说话 · 微软自动评分'; }
+    finally { setRecBtnState('idle'); }
   }
 
   $('recHoldBtn').addEventListener('touchstart', e => { e.preventDefault(); startRec(); }, { passive: false });
@@ -998,7 +1064,11 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       ]);
       if (azRes.ok) {
         const r = (await azRes.json())?.[0]?.data;
-        if (r && r.key) { azureCfg = { key: r.key.trim(), region: (r.region || 'eastasia').trim().toLowerCase(), voice: r.voice || 'en-US-JennyNeural', updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); }
+        if (r && r.key) {
+          azureCfg = { key: r.key.trim(), region: (r.region || 'eastasia').trim().toLowerCase(), voice: r.voice || 'en-US-JennyNeural', updatedAt: Date.now() };
+          saveLS('en_vocab_azure_cfg_v1', azureCfg);
+          prewarmSttConnection();
+        }
       }
       if (dbRes.ok) {
         const snap = (await dbRes.json())?.[0]?.data;
@@ -1149,7 +1219,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     return active[tkPos];
   }
 
-  // V16.1 方案 A：景深缩放层叠过渡动画（上下切换更高级丝滑）
   function animateCardDepth(direction) {
     const card = $('tkCard');
     if (direction === 'next') {
@@ -1178,7 +1247,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     if (di) { di.style.opacity = '0.15'; di.style.transform = 'scale(0.55)'; }
   }
 
-  // V16.1: 扇子式弧形飞出动画（围绕底部中央支点旋转飞出）
   function animateFanOutAndRun(dir, cb) {
     const card = $('tkCard');
     const outRot = dir === 'right' ? 38 : -38;
@@ -1303,10 +1371,10 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
-  // === V16.1 手机端全套手势 ===
-  // 左右滑动：扇子式弧形旋转（支点在底部中央）+ 底层绿色/红色渐变揭开纯图标
-  // 上下滑动：景深缩放阻尼过渡
-  // 点住不动：1.5x 倍速 | 点住不动向下滑：弹出倍速选择面板 | 双击：已掌握
+  // === V16.2 手机端全套手势 ===
+  // 单击屏幕：暂停 / 继续（不再改句、不再点选单词）
+  // 双击屏幕：标记已掌握
+  // 上滑下句 | 下滑上句 | 按住不动1.5x | 按住不动下滑选倍速 | 扇子左右滑
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard');
@@ -1343,7 +1411,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
       if (longActive && dy > 20) return;
 
       if (Math.abs(dx) >= Math.abs(dy)) {
-        // 扇子式弧形旋转：dx 越大旋转角度越大，底层绿色/红色渐变与图标逐步揭开
         const deg = Math.max(-28, Math.min(28, dx * 0.12));
         const shiftX = dx * 0.32;
         card.style.transform = `translateX(${shiftX}px) rotate(${deg}deg)`;
@@ -1360,7 +1427,6 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
           ai.style.opacity = '0';
         }
       } else {
-        // 上下滑动：景深轻微缩放 + 渐隐跟手
         resetUnderlay();
         const scale = Math.max(0.92, 1 - Math.abs(dy) / 1200);
         card.style.transform = `scale(${scale}) translateY(${dy * 0.42}px)`;
@@ -1386,10 +1452,19 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
 
       if (!moved) {
         resetUnderlay();
-        const now = Date.now();
-        if (now - lastTapTs < 280) { lastTapTs = 0; if (cur) tkMarkMaster(true); return; }
-        lastTapTs = now;
         card.style.transform = 'scale(1) translate(0,0) rotate(0deg)'; card.style.opacity = '1';
+        const now = Date.now();
+        if (now - lastTapTs < 260) {
+          clearTimeout(tapTimer);
+          lastTapTs = 0;
+          if (cur) tkMarkMaster(true); // 双击 → 标记已掌握
+        } else {
+          lastTapTs = now;
+          tapTimer = setTimeout(() => {
+            lastTapTs = 0;
+            tkTogglePause(); // 单击 → 暂停 / 继续
+          }, 260);
+        }
         return;
       }
 
@@ -1640,7 +1715,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   $('azSaveBtn').onclick = async () => {
     azureCfg = { key: $('azKeyInput').value.trim(), region: $('azRegionInput').value.trim().toLowerCase() || 'eastasia', voice: $('azVoiceSel').value, updatedAt: Date.now() };
     saveLS('en_vocab_azure_cfg_v1', azureCfg); $('azureModal').style.display = 'none';
-    if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); }
+    if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); prewarmSttConnection(); }
     await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: AZURE_ROW_ID, data: azureCfg, updated_at: Date.now() }) });
     showToast('✅ 微软语音配置已同步'); cacheAllAzureAudio();
   };
@@ -1658,7 +1733,7 @@ body.dark .tk-ctx{background:rgba(37,99,235,.14)}
   $('filterBtn').onclick = () => { filterIdx = (filterIdx + 1) % FILTER_STEPS.length; filterMode = FILTER_STEPS[filterIdx]; page = 0; render(false); };
   $('prevPageBtn').onclick = () => { page--; render(false); }; $('nextPageBtn').onclick = () => { page++; render(false); };
 
-  applyTheme(); syncControlLabels(); updateUndoBtns(); setViewMode(pref.viewMode, false); pullSupabase(false);
+  applyTheme(); syncControlLabels(); updateUndoBtns(); setViewMode(pref.viewMode, false); prewarmSttConnection(); pullSupabase(false);
 })();
 </script>
 </body>

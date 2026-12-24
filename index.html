@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V17.2">
+<meta name="apple-mobile-web-app-title" content="听力为王 V17.3">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
-<title>听力为王 V17.2</title>
+<title>听力为王 V17.3</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -276,7 +276,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   .swipe-underlay,.rec-hud{display:none!important}
 }
 
-/* 手机端专属：禁选文字、支持在评分卡上滑动/长按、隐藏底部提示条 */
 @media (max-width:860px){
   .tk-overlay, .tk-stage, .tk-card, .score-card, .tk-words, .tk-ctx{
     -webkit-user-select:none!important;user-select:none!important;
@@ -309,6 +308,9 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 .modal-box{width:100%;max-width:600px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;max-height:86vh;overflow-y:auto}
 .modal-title{margin:0;font-size:16px;font-weight:800}
 .ver-check-box{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.top-ten-box{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(22,163,74,.10));border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.top-ten-title{font-size:12.5px;font-weight:900;color:var(--accent);margin-bottom:6px}
+.top-ten-list{margin:0;padding-left:18px;font-size:12px;line-height:1.6}
 .modal-field{display:flex;flex-direction:column;gap:4px}
 .modal-field label{font-size:12px;font-weight:700;color:var(--muted)}
 .modal-input,.modal-textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font:14px/1.4 sans-serif;outline:none;background:var(--bg);color:var(--text)}
@@ -329,7 +331,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.2</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V17.3</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -381,7 +383,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V17.2</span>
+      <span class="ver-pill" id="verBtnTk">V17.3</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
     </div>
     <div class="tk-top-right">
@@ -399,7 +401,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.2</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V17.3</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -458,7 +460,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
       <div id="recHud" class="rec-hud">
         <span class="dot"></span>
-        <span id="recHudText">录音中 · 左上取消 · 右滑转文字</span>
+        <span id="recHudText">录音中 · 仅向上保持 · 其余方向自动取消</span>
       </div>
 
       <div id="tkCard" class="tk-card" title="在单词上按鼠标中键可将前置词在最前方复制两遍">
@@ -544,9 +546,13 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V17.2 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V17.3 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
+    </div>
+    <div class="top-ten-box">
+      <div class="top-ten-title">🌟 V17.3 App 端十大最大特点</div>
+      <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="modal-footer"><button id="changelogCloseBtn" class="btn primary">关闭</button></div>
@@ -585,36 +591,51 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V17.2';
+  const APP_VERSION = 'V17.3';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
 
+  const TOP_TEN_V173 = [
+    '长按 220ms 极速起录，松手即停不残留录音',
+    '录音后仅向上移动保持，其余任何方向移动自动取消',
+    '超 10 秒或跨句自动取消录音，防误触防串句',
+    '微软 Azure 发音评估 + 多遍连读平均分与 Combo 激励',
+    '高分显性降权（≥85 降 35，≥92 降 50 并标掌握）',
+    'IndexedDB 持久化每句唯一最高分录音，顶栏「🏆 听最高」一键回放',
+    '120Hz 高通滤波 + 软限幅归一化优化人声降噪',
+    '扇形左右滑 + 1.5 秒内反向滑动直接撤销并微提示',
+    '新句自动清空旧评分面板，保持首屏干净',
+    '间歇式非长驻胶囊提示 + 零复制分享菜单干扰'
+  ];
+
   const RECENT_VERSIONS = [
     {
-      ver: 'V17.2', date: '2026-12-24', url: './index.html',
+      ver: 'V17.3', date: '2026-12-24', url: './index.html',
       changes: [
-        '评分模块支持左右/上下滑动与长按重录；App 端屏蔽复制/分享选词菜单',
-        '录音超 10s 或跨句自动取消；移除底部提示条；反滑撤销在顶部胶囊微提示',
-        '高通滤波 + 软限幅归一化优化人声降噪；IndexedDB 持久化每句最高分录音',
-        '黑暗模式按钮旁新增「🏆 听最高」播放键；新句自动清空上一句评分残留'
+        '#17.3 点按松手即停、长按响应更灵敏；录音后非向上移动自动取消',
+        '#17.2 版本弹窗增加 V17.3 App 端十大最大特点与按时间顺序编号汇总',
+        '#17.1 间歇式非长驻胶囊提示（定时闪现后自动消失）'
       ]
     },
     {
-      ver: 'V17.1', date: '2026-12-24', url: './?rollback=V17.1',
-      changes: ['手机端长按改为录音，移除底部录音按钮栏，保留左上取消/右滑转文字']
+      ver: 'V17.2', date: '2026-12-24', url: './?rollback=V17.2',
+      changes: [
+        '#16.1 评分模块支持滑动/长按；屏蔽复制/分享菜单；超 10s 或跨句自动取消',
+        '#16.2 120Hz 高通降噪；IndexedDB 最高分录音与顶栏「🏆 听最高」'
+      ]
     },
     {
       ver: 'V17.0', date: '2026-12-24', url: './?rollback=V17.0',
-      changes: ['反向滑动撤销窗口 1.5s；高分降权激励显性化']
+      changes: ['#15 1.5s 反滑撤销；高分显性降权（-35 / -50）']
     },
     {
       ver: 'V16.9', date: '2026-12-24', url: './?rollback=V16.9',
-      changes: ['线性插值重采样优化音质；录音结束并行评分并开启 2+1 循环']
+      changes: ['#14 线性插值归一化音质；并行评分与 2+1 交叉循环']
     },
     {
-      ver: 'V16.8', date: '2026-12-24', url: './?rollback=V16.8',
-      changes: ['修复绿字低分 Bug；恢复顶部「🔁 单句 / 连播」按钮']
+      ver: 'V16.6', date: '2026-12-24', url: './?rollback=V16.6',
+      changes: ['#11 点击版本号自动检查更新；历史最高分 bestScore；GPU 丝滑切句']
     }
   ];
 
@@ -689,7 +710,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   const fmtOnline = s => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h > 0 ? `${h}h${m}m` : `${m}m`; };
   const countWords = s => (String(s || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
 
-  // IndexedDB 持久化每句话单条最高分录音（跨时段比较，只保留最高分）
   let recDbPromise = null;
   function openRecDb() {
     if (recDbPromise) return recDbPromise;
@@ -793,16 +813,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const cur = getCurrentTkItem();
     const btn = $('tkBestBtn');
     if (!btn) return;
-    if (!cur) {
-      btn.classList.remove('has-best');
-      btn.textContent = '🏆 听最高';
-      return;
-    }
+    if (!cur) { btn.classList.remove('has-best'); btn.textContent = '🏆 听最高'; return; }
     const hasRec = bestAudioUrls.has(cur.key) || bestAudioMeta.has(cur.key);
     const sc = bestAudioScores.get(cur.key) || Number(stats[cur.key]?.bestScore || 0);
     btn.classList.toggle('has-best', Boolean(hasRec));
     btn.textContent = hasRec ? `🏆 ${sc || '最高'}` : '🏆 听最高';
-    btn.title = hasRec ? `播放本句最高分录音（${sc}分）` : '暂无本句录音';
   }
 
   function clearScorePanel() {
@@ -821,22 +836,26 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     let i = 0;
     while (i < sTokens.length) {
       let match = 0;
-      while (i + match < sTokens.length && match < tTokens.length && sTokens[i + match] === tTokens[match]) {
-        match++;
-      }
+      while (i + match < sTokens.length && match < tTokens.length && sTokens[i + match] === tTokens[match]) match++;
       if (match >= Math.max(1, Math.floor(tTokens.length * 0.55))) {
         windows.push(spokenWords.slice(i, i + tTokens.length));
         i += tTokens.length;
-      } else {
-        i++;
-      }
+      } else i++;
     }
     return windows;
   }
 
   let warmCtx = null, warmStream = null, recProc = null, recChunks = [], isRecording = false;
-  let recKey = '', recStartedAt = 0, recMaxTimer = null, stopDelayTimer = null, lastReplayUrl = '';
-  let recMode = 'score', hudAutoTimer = null;
+  let recKey = '', recMaxTimer = null, stopDelayTimer = null, lastReplayUrl = '';
+  let recMode = 'score', hudAutoTimer = null, tipRotateTimer = null;
+
+  const ROTATE_TIPS = [
+    '提示：长按录音，仅向上滑保持，其余方向自动取消',
+    '提示：1.5 秒内反向滑动可撤销归档或删除',
+    '提示：双击屏幕可快速标记已掌握',
+    '提示：有最高分录音时可点顶部「🏆 听最高」'
+  ];
+  let rotateTipIdx = 0;
 
   function setRecHud(state, customText, autoHideMs) {
     clearTimeout(hudAutoTimer);
@@ -845,19 +864,30 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     hud.classList.remove('show', 'cancel', 'stt');
     if (state === 'rec') {
       stage.classList.add('rec-active'); hud.classList.add('show');
-      txt.textContent = customText || '录音中 · 左上取消 · 右滑转文字';
+      txt.textContent = customText || '录音中 · 仅向上保持 · 松手评分';
     } else if (state === 'cancel') {
       stage.classList.add('rec-cancel'); hud.classList.add('show', 'cancel');
-      txt.textContent = customText || '松开取消录音';
+      txt.textContent = customText || '非向上移动已自动取消';
     } else if (state === 'stt') {
       stage.classList.add('rec-stt'); hud.classList.add('show', 'stt');
-      txt.textContent = customText || '松开转文字并评分';
+      txt.textContent = customText || '正在播放最高分录音';
     } else if (state === 'scoring') {
       hud.classList.add('show'); txt.textContent = customText || '极速评分中…';
     } else if (customText) {
       hud.classList.add('show'); txt.textContent = customText;
       if (autoHideMs) hudAutoTimer = setTimeout(() => hud.classList.remove('show'), autoHideMs);
     }
+  }
+
+  function schedulePeriodicTip() {
+    clearInterval(tipRotateTimer);
+    if (!IS_MOBILE) return;
+    tipRotateTimer = setInterval(() => {
+      if (pref.viewMode !== 'tiktok' || isRecording || $('recHud').classList.contains('show')) return;
+      const tip = ROTATE_TIPS[rotateTipIdx % ROTATE_TIPS.length];
+      rotateTipIdx++;
+      setRecHud('off', tip, 2200);
+    }, 45000);
   }
 
   function prewarmSttConnection() {
@@ -894,7 +924,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     return out;
   }
 
-  // 人声保留 + 降噪：120Hz 一阶高通切低频杂音 + 轻度软限幅 + 峰值归一化
   function encodeWav16k(chunks, srcSampleRate) {
     const total = chunks.reduce((a, b) => a + b.length, 0);
     const merged = new Float32Array(total);
@@ -920,8 +949,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const raw = s0 + (s1 - s0) * frac;
 
       const hp = alpha * (hpPrevOut + raw - hpPrevIn);
-      hpPrevIn = raw;
-      hpPrevOut = hp;
+      hpPrevIn = raw; hpPrevOut = hp;
 
       const soft = Math.tanh(hp * 1.15);
       down[i] = soft;
@@ -955,7 +983,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     recKey = '';
     try { recProc?.disconnect(); recProc = null; } catch {}
     recChunks = [];
-    setRecHud('cancel', reasonText || '已取消录音', 1200);
+    setRecHud('cancel', reasonText || '已取消录音', 1100);
   }
 
   async function startRec() {
@@ -967,7 +995,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     stopBestPlayer();
     recMode = 'score';
     recKey = cur.key;
-    recStartedAt = Date.now();
     tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio();
     $('tkPauseBadge').style.display = 'none';
     renderTiktokCard();
@@ -979,27 +1006,22 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       recProc.onaudioprocess = e => {
         if (!isRecording) return;
         const nowItem = getCurrentTkItem();
-        if (!nowItem || nowItem.key !== recKey) {
-          cancelRecording('跨句已自动取消');
-          return;
-        }
+        if (!nowItem || nowItem.key !== recKey) { cancelRecording('跨句已自动取消'); return; }
         recChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
       };
       src.connect(recProc); recProc.connect(warmCtx.destination);
-      isRecording = true; haptic(35); setRecHud('rec');
-      recMaxTimer = setTimeout(() => {
-        if (isRecording) cancelRecording('超10秒已自动取消');
-      }, MAX_REC_MS);
+      isRecording = true; haptic(30); setRecHud('rec');
+      recMaxTimer = setTimeout(() => { if (isRecording) cancelRecording('超10秒已自动取消'); }, MAX_REC_MS);
     } catch { setRecHud('off', '麦克风不可用', 1500); }
   }
 
   function requestStopRec() {
     clearTimeout(recMaxTimer);
+    clearTimeout(stopDelayTimer);
     if (!isRecording) return;
-    if (recMode === 'cancel') { cancelRecording('已取消录音'); return; }
-    const mode = recMode;
-    setRecHud('scoring'); clearTimeout(stopDelayTimer);
-    stopDelayTimer = setTimeout(() => { stopRecAndScore(mode === 'stt'); }, 150);
+    if (recMode === 'cancel') { cancelRecording('非向上移动已自动取消'); return; }
+    setRecHud('scoring');
+    stopDelayTimer = setTimeout(() => { stopRecAndScore(false); }, 120);
   }
 
   function tkStartInterleaved2Plus1(curKey) {
@@ -1015,8 +1037,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const replayUrl = (await getBestReplayUrl(curKey)) || lastReplayUrl;
 
       if (subStep < 2 || !replayUrl) {
-        tkCurRound++;
-        renderTiktokCard();
+        tkCurRound++; renderTiktokCard();
         speakOnce(getSpokenSingle({ key: curKey, ...nowItem }), sid, ok => {
           if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
           if (ok && stats[curKey] && Number(stats[curKey].count || 0) < MAX_READ_COUNT) {
@@ -1034,10 +1055,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       } else {
         $('tkRoundPill').textContent = '🏆 最高分回放';
         const rp = new Audio(replayUrl);
-        rp.onended = () => {
-          if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
-          subStep = 0; playTimer = setTimeout(step, 320);
-        };
+        rp.onended = () => { if (pref.viewMode === 'tiktok' && isPlaying && !tkPaused && sid === playSessionId) { subStep = 0; playTimer = setTimeout(step, 320); } };
         rp.onerror = () => { subStep = 0; playTimer = setTimeout(step, 180); };
         rp.play().catch(() => { subStep = 0; playTimer = setTimeout(step, 180); });
       }
@@ -1048,8 +1066,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   async function stopRecAndScore(showSttText) {
     if (!isRecording) return;
     isRecording = false;
-    const lockedKey = recKey;
-    recKey = '';
+    const lockedKey = recKey; recKey = '';
     const sampleRate = warmCtx?.sampleRate || 44100;
     try { recProc?.disconnect(); recProc = null; } catch {}
     const cur = getCurrentTkItem();
@@ -1060,7 +1077,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       try { URL.revokeObjectURL(lastReplayUrl); } catch {}
     }
     lastReplayUrl = URL.createObjectURL(wavBlob);
-
     tkStartInterleaved2Plus1(lockedKey);
 
     const refText = getSpokenSingle(cur);
@@ -1088,9 +1104,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const rawWords = nbest.Words || [];
       const windows = extractAllTargetWindows(rawWords, refText);
       const isMulti = windows.length > 1;
-      const calcWordAvg = arr => arr.length
-        ? Math.round(arr.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / arr.length)
-        : 0;
+      const calcWordAvg = arr => arr.length ? Math.round(arr.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / arr.length) : 0;
 
       let winScores = [], avgScore = 0, peakScore = 0, displayWords = [], isCombo = false;
       if (windows.length >= 1) {
@@ -1100,14 +1114,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         displayWords = windows[winScores.indexOf(peakScore)];
         if (isMulti && winScores[winScores.length - 1] > winScores[0]) isCombo = true;
       } else {
-        displayWords = rawWords;
-        avgScore = calcWordAvg(rawWords);
-        peakScore = avgScore;
+        displayWords = rawWords; avgScore = calcWordAvg(rawWords); peakScore = avgScore;
       }
 
       const saveRes = await saveBestRecordingIfHigher(lockedKey, peakScore, wavBlob);
-      const isNewBest = saveRes.isNewBest;
-      const bestVal = saveRes.bestVal;
+      const isNewBest = saveRes.isNewBest, bestVal = saveRes.bestVal;
 
       if (isNewBest || avgScore >= 85) haptic([28, 35, 28]);
       else if (avgScore >= 60) haptic(25);
@@ -1127,43 +1138,22 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         const wPill = $('scoreWeightPill');
         if (stats[lockedKey]) {
           let w = getWeight(stats[lockedKey]);
-          if (avgScore >= 92) {
-            w = Math.max(10, Math.round(w - 50));
-            stats[lockedKey].mastered = true;
-            wPill.textContent = '🏆 权重 -50 · 已掌握';
-            wPill.className = 'score-weight-pill down show';
-          } else if (avgScore >= 85) {
-            w = Math.max(12, Math.round(w - 35));
-            wPill.textContent = '⚡ 权重 -35 · 已降权';
-            wPill.className = 'score-weight-pill down show';
-          } else if (avgScore < 60) {
-            w = Math.min(300, Math.round(w + 35));
-            stats[lockedKey].mastered = false;
-            wPill.textContent = '💪 权重 +35 · 加强';
-            wPill.className = 'score-weight-pill up show';
-          } else {
-            wPill.className = 'score-weight-pill';
-          }
-          stats[lockedKey].bestScore = bestVal;
-          stats[lockedKey].weight = w;
-          stats[lockedKey].last = Date.now();
+          if (avgScore >= 92) { w = Math.max(10, Math.round(w - 50)); stats[lockedKey].mastered = true; wPill.textContent = '🏆 权重 -50 · 已掌握'; wPill.className = 'score-weight-pill down show'; }
+          else if (avgScore >= 85) { w = Math.max(12, Math.round(w - 35)); wPill.textContent = '⚡ 权重 -35 · 已降权'; wPill.className = 'score-weight-pill down show'; }
+          else if (avgScore < 60) { w = Math.min(300, Math.round(w + 35)); stats[lockedKey].mastered = false; wPill.textContent = '💪 权重 +35 · 加强'; wPill.className = 'score-weight-pill up show'; }
+          else wPill.className = 'score-weight-pill';
+          stats[lockedKey].bestScore = bestVal; stats[lockedKey].weight = w; stats[lockedKey].last = Date.now();
           saveAllLocal(); pushSupabase(true);
         }
 
-        $('scoreSub').textContent = isMulti
-          ? winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ')
-          : `仅按划词片段评分 · 准确度 ${avgScore} 分`;
-
+        $('scoreSub').textContent = isMulti ? winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ') : `仅按划词片段评分 · 准确度 ${avgScore} 分`;
         const sttLine = $('scoreSttLine');
         const fullTranscript = nbest.Display || rawWords.map(w => w.Word).join(' ');
-        if (showSttText && fullTranscript) {
-          sttLine.textContent = `📝 完整转写：${fullTranscript}`;
-          sttLine.classList.add('show');
-        } else sttLine.classList.remove('show');
+        if (showSttText && fullTranscript) { sttLine.textContent = `📝 完整转写：${fullTranscript}`; sttLine.classList.add('show'); }
+        else sttLine.classList.remove('show');
 
         const wordsEl = $('scoreWords'), tipBox = $('scoreTipBox');
         tipBox.classList.remove('show'); wordsEl.innerHTML = '';
-
         displayWords.forEach(w => {
           const s = Math.round(w.AccuracyScore || 0), err = w.ErrorType || 'None';
           const span = document.createElement('span');
@@ -1190,17 +1180,14 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   $('tkBestBtn').onclick = async e => {
     e.stopPropagation();
-    const cur = getCurrentTkItem();
-    if (!cur) return;
+    const cur = getCurrentTkItem(); if (!cur) return;
     if (bestPlayer) { stopBestPlayer(); return; }
     const url = await getBestReplayUrl(cur.key);
     if (!url) { setRecHud('off', '本句暂无最高分录音', 1400); return; }
     tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio();
-    $('tkPauseBadge').style.display = 'none';
-    renderTiktokCard();
+    $('tkPauseBadge').style.display = 'none'; renderTiktokCard();
     haptic(20);
-    const ap = new Audio(url);
-    bestPlayer = ap;
+    const ap = new Audio(url); bestPlayer = ap;
     $('tkBestBtn').classList.add('playing');
     setRecHud('stt', `正在播放最高分录音（${bestAudioScores.get(cur.key) || stats[cur.key]?.bestScore || ''}分）`);
     ap.onended = () => { stopBestPlayer(); setRecHud('off'); };
@@ -1212,10 +1199,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const grid = $('rateSheetGrid');
     grid.innerHTML = RATE_STEPS.map((r, i) => `<button class="rate-chip ${r === speechRate ? 'active' : ''}" data-ri="${i}">${r}x</button>`).join('');
     grid.querySelectorAll('.rate-chip').forEach(btn => {
-      btn.onclick = () => {
-        pref.rateIdx = Number(btn.dataset.ri); speechRate = RATE_STEPS[pref.rateIdx];
-        savePref(); syncControlLabels(); $('rateSheetMask').classList.remove('open');
-      };
+      btn.onclick = () => { pref.rateIdx = Number(btn.dataset.ri); speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); $('rateSheetMask').classList.remove('open'); };
     });
     $('rateSheetMask').classList.add('open');
   }
@@ -1227,13 +1211,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     $('tkSleepBtn').textContent = sleepMin > 0 ? `⏰ ${sleepMin}m` : '⏰ 定时';
     $('tkSleepBtn').className = 'btn ' + (sleepMin > 0 ? 'good' : '');
     $('navSleepBtn').textContent = sleepMin > 0 ? `⏰ 定时关闭（${sleepMin}m）` : '⏰ 定时关闭（关）';
-    if (sleepMin > 0) {
-      sleepTimer = setTimeout(() => {
-        stopPlay(); tkPaused = true; $('tkPauseBadge').style.display = 'flex';
-        sleepMin = 0; $('tkSleepBtn').textContent = '⏰ 定时'; $('tkSleepBtn').className = 'btn';
-        $('navSleepBtn').textContent = '⏰ 定时关闭（关）';
-      }, sleepMin * 60 * 1000);
-    }
+    if (sleepMin > 0) sleepTimer = setTimeout(() => { stopPlay(); tkPaused = true; $('tkPauseBadge').style.display = 'flex'; sleepMin = 0; $('tkSleepBtn').textContent = '⏰ 定时'; $('tkSleepBtn').className = 'btn'; $('navSleepBtn').textContent = '⏰ 定时关闭（关）'; }, sleepMin * 60 * 1000);
   }
 
   function extractSingleSentenceTokens(tokens) {
@@ -1406,8 +1384,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
             t: it.text, o: it.originalText || it.text, c: Math.min(MAX_READ_COUNT, Number(it.count || 0)),
             a: Number(it.addedAt || it.last) || 0, l: Number(it.last) || 0,
             d: it.mastered ? 1 : 0, ar: it.archived ? 1 : 0, w: Math.round(getWeight(it)),
-            bs: Math.round(Number(it.bestScore || 0)),
-            g: it.groupId || '', pd: it.prefixDup ? 1 : 0,
+            bs: Math.round(Number(it.bestScore || 0)), g: it.groupId || '', pd: it.prefixDup ? 1 : 0,
             x: Array.isArray(it.contexts) && it.contexts.length ? [it.contexts[0]] : []
           };
         }
@@ -1581,7 +1558,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const ov = $('tkOverlay'), wrap = $('listModeWrap');
     if (mode === 'tiktok') {
       stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_MOBILE);
-      renderTiktokCard(); if (autoPlay) tkStartPlayCurrent();
+      renderTiktokCard(); schedulePeriodicTip(); if (autoPlay) tkStartPlayCurrent();
     } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); }
   }
 
@@ -1649,9 +1626,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     if (!wObj) {
       $('tkCtxEn').textContent = '暂无在读句子'; $('tkCtxZh').textContent = ''; $('tkWords').innerHTML = '';
       $('tkPrevPeekTxt').textContent = '暂无'; $('tkNextPeekTxt').textContent = '暂无';
-      $('tkGroupBar').classList.remove('show');
-      updateBestBtnState();
-      return;
+      $('tkGroupBar').classList.remove('show'); updateBestBtnState(); return;
     }
     const prevIt = active.length > 1 ? active[(tkPos - 1 + active.length) % active.length] : null;
     const nextIt = active.length > 1 ? active[(tkPos + 1) % active.length] : null;
@@ -1668,19 +1643,14 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           const chip = document.createElement('span');
           chip.className = 'tk-group-chip' + (m.key === wObj.key ? ' cur' : '');
           chip.textContent = getSpokenSingle(m);
-          chip.onclick = e => {
-            e.stopPropagation();
-            const targetIdx = active.findIndex(x => x.key === m.key);
-            if (targetIdx >= 0) { tkPos = targetIdx; tkCurRound = 0; clearScorePanel(); renderTiktokCard(); tkStartPlayCurrent(); }
-          };
+          chip.onclick = e => { e.stopPropagation(); const targetIdx = active.findIndex(x => x.key === m.key); if (targetIdx >= 0) { tkPos = targetIdx; tkCurRound = 0; clearScorePanel(); renderTiktokCard(); tkStartPlayCurrent(); } };
           gBar.appendChild(chip);
         });
       } else gBar.classList.remove('show');
     } else gBar.classList.remove('show');
 
     const cnt = Number(wObj.count || 0), heat = getHeat(cnt);
-    $('tkHeatDot').style.left = `${heat.pct}%`;
-    $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
+    $('tkHeatDot').style.left = `${heat.pct}%`; $('tkHeatDot').title = `当前 ${cnt} / 500 遍`;
     $('tkPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚';
     $('tkWebPoolBadge').textContent = wObj.mastered ? '🎯 抽查' : '🔥 攻坚';
     $('tkCountPill').textContent = `🔊 ${cnt} / 500`;
@@ -1695,9 +1665,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     $('railMasterBtn').classList.toggle('active', Boolean(wObj.mastered));
     $('railMasterLabel').textContent = wObj.mastered ? '已掌握' : '掌握(←)';
 
-    const toks = getDisplayTokens(wObj);
-    const cols = analyzeWordColumns(toks);
-    const frag = document.createDocumentFragment();
+    const toks = getDisplayTokens(wObj), cols = analyzeWordColumns(toks), frag = document.createDocumentFragment();
     if (!IS_MOBILE) frag.appendChild(createGapEl(wObj.key, 0, true));
     cols.forEach((c, i) => {
       const el = document.createElement('div'); el.className = 'word-col';
@@ -1723,8 +1691,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       el.addEventListener('mousedown', e => {
         if (IS_MOBILE) return;
         e.preventDefault(); e.stopPropagation();
-        mode = el.dataset.rh; sx = e.clientX; sy = e.clientY;
-        ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240;
+        mode = el.dataset.rh; sx = e.clientX; sy = e.clientY; ss = pref.cardScale || 1; sw = pref.cardW || 780; sh = pref.cardH || 240;
       });
     });
     document.addEventListener('mousemove', e => {
@@ -1743,7 +1710,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     document.addEventListener('mouseup', () => { mode = null; });
   })();
 
-  // 手机端手势：在评分模块上也能滑动/长按；禁选菜单；1.5s 反向滑动撤销带微提示
+  // V17.3 手机端手势：长按 220ms 录音，松手即停；录音后非向上移动自动取消
   (() => {
     if (!IS_MOBILE) return;
     const stage = $('tkStage'), card = $('tkCard');
@@ -1762,18 +1729,21 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       clearTimeout(longT);
       longT = setTimeout(() => {
         if (!moved) { longRecActive = true; startRec(); }
-      }, 340);
+      }, 220);
     }, { passive: true });
 
     stage.addEventListener('touchmove', e => {
       if (e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
-      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) { moved = true; if (!longRecActive) clearTimeout(longT); }
+      if (Math.abs(dx) > 7 || Math.abs(dy) > 7) { moved = true; if (!longRecActive) clearTimeout(longT); }
 
+      // 录音中：只要不是向上（dy < -22 且 |dy| > |dx| * 0.8），其他方向移动均自动取消
       if (isRecording && longRecActive) {
-        if (dx < -45 && dy < -24) { if (recMode !== 'cancel') { recMode = 'cancel'; haptic(22); setRecHud('cancel'); } }
-        else if (dx > 50) { if (recMode !== 'stt') { recMode = 'stt'; haptic(22); setRecHud('stt'); } }
-        else { if (recMode !== 'score') { recMode = 'score'; setRecHud('rec'); } }
+        const isUpward = dy < -22 && Math.abs(dy) >= Math.abs(dx) * 0.75;
+        if (!isUpward && (Math.abs(dx) > 24 || dy > 18)) {
+          cancelRecording('非向上移动已自动取消');
+          longRecActive = false;
+        }
         return;
       }
 
@@ -1787,17 +1757,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         card.style.opacity = '1';
         const progress = Math.min(1, Math.abs(dx) / 100);
         ul.style.opacity = String(progress > 0.04 ? 1 : 0);
-        if (dx > 0) {
-          ul.classList.add('mode-arch'); ul.classList.remove('mode-del');
-          ai.style.opacity = String(Math.min(1, progress * 1.15));
-          ai.style.transform = `translateY(-50%) scale(${0.6 + progress * 0.65})`;
-          di.style.opacity = '0';
-        } else {
-          ul.classList.add('mode-del'); ul.classList.remove('mode-arch');
-          di.style.opacity = String(Math.min(1, progress * 1.15));
-          di.style.transform = `translateY(-50%) scale(${0.6 + progress * 0.65})`;
-          ai.style.opacity = '0';
-        }
+        if (dx > 0) { ul.classList.add('mode-arch'); ul.classList.remove('mode-del'); ai.style.opacity = String(Math.min(1, progress * 1.15)); ai.style.transform = `translateY(-50%) scale(${0.6 + progress * 0.65})`; di.style.opacity = '0'; }
+        else { ul.classList.add('mode-del'); ul.classList.remove('mode-arch'); di.style.opacity = String(Math.min(1, progress * 1.15)); di.style.transform = `translateY(-50%) scale(${0.6 + progress * 0.65})`; ai.style.opacity = '0'; }
       } else {
         resetUnderlay();
         card.style.transform = `translate3d(0, ${dy * 0.58}px, 0)`;
@@ -1811,7 +1772,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const t = e.changedTouches[0];
       const dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
 
-      if (isRecording && longRecActive) { longRecActive = false; requestStopRec(); return; }
+      if (longRecActive) {
+        longRecActive = false;
+        if (isRecording) requestStopRec();
+        return;
+      }
 
       if (!moved) {
         resetUnderlay();
@@ -1825,36 +1790,21 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const cancelledRight = maxRight > 50 && (maxRight - dx) > 35;
       const cancelledLeft = maxLeft < -50 && (dx - maxLeft) > 35;
       if (cancelledRight || cancelledLeft) {
-        resetUnderlay();
-        card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
-        card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
-        return;
+        resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+        card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1'; return;
       }
 
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 65) {
-        const swipeDir = dx > 0 ? 'right' : 'left';
-        const now = Date.now();
+        const swipeDir = dx > 0 ? 'right' : 'left', now = Date.now();
         if (lastSwipeAction && now - lastSwipeAction.ts < 1500 && lastSwipeAction.dir !== swipeDir && historyStack.length > 0) {
           const prevLabel = lastSwipeAction.dir === 'right' ? '已撤销归档' : '已撤销删除';
-          lastSwipeAction = null;
-          resetUnderlay();
-          haptic([20, 30, 20]);
-          undoLast();
-          setRecHud('stt', prevLabel, 1200);
-          animateCardSmooth('pop');
-          return;
+          lastSwipeAction = null; resetUnderlay(); haptic([20, 30, 20]); undoLast(); setRecHud('stt', prevLabel, 1200); animateCardSmooth('pop'); return;
         }
-        if (cur) {
-          lastSwipeAction = { dir: swipeDir, ts: now };
-          if (swipeDir === 'right') animateFanOutAndRun('right', () => archiveItem(cur.key, true));
-          else animateFanOutAndRun('left', () => hardDeleteItem(cur.key, true));
-        }
+        if (cur) { lastSwipeAction = { dir: swipeDir, ts: now }; if (swipeDir === 'right') animateFanOutAndRun('right', () => archiveItem(cur.key, true)); else animateFanOutAndRun('left', () => hardDeleteItem(cur.key, true)); }
       } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 48) {
-        resetUnderlay();
-        if (dy < 0) tkLoadNext(true); else tkLoadPrev();
+        resetUnderlay(); if (dy < 0) tkLoadNext(true); else tkLoadPrev();
       } else {
-        resetUnderlay();
-        card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
+        resetUnderlay(); card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease';
         card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1';
       }
     }, { passive: true });
@@ -1874,12 +1824,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: stats[key]?.addedAt || now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [pure] };
       delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure);
       if (pref.viewMode === 'list') render(true);
-      else {
-        const active = getSortedAll().filter(x => !x.archived);
-        const idx = active.findIndex(x => x.key === key);
-        if (idx >= 0) tkPos = idx;
-        renderTiktokCard();
-      }
+      else { const active = getSortedAll().filter(x => !x.archived); const idx = active.findIndex(x => x.key === key); if (idx >= 0) tkPos = idx; renderTiktokCard(); }
       cacheAllAzureAudio(); showToast(`✨ 已划词成组：${pure}`);
     }, 60);
   });
@@ -1895,12 +1840,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     stage.addEventListener('mousemove', e => {
       if (!down) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        moved = true; card.classList.add('dragging');
-        const dist = Math.hypot(dx, dy);
-        card.style.transform = `scale(var(--card-scale)) translate3d(${dx * 0.42}px, ${dy * 0.42}px, 0)`;
-        card.style.opacity = String(Math.max(0.45, 1 - dist / 280));
-      }
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) { moved = true; card.classList.add('dragging'); const dist = Math.hypot(dx, dy); card.style.transform = `scale(var(--card-scale)) translate3d(${dx * 0.42}px, ${dy * 0.42}px, 0)`; card.style.opacity = String(Math.max(0.45, 1 - dist / 280)); }
     });
     document.addEventListener('mouseup', e => {
       if (!down) return; down = false; card.classList.remove('dragging');
@@ -1914,8 +1854,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   function tkStartPlayCurrent() {
     const cur = getCurrentTkItem(); if (!cur) return;
-    stopBestPlayer();
-    playSessionId++; clearTimeout(playTimer); stopAudio();
+    stopBestPlayer(); playSessionId++; clearTimeout(playTimer); stopAudio();
     const sid = playSessionId; isPlaying = true; tkPaused = false; activeKey = cur.key; $('tkPauseBadge').style.display = 'none';
     function loopStep() {
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
@@ -1929,18 +1868,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           $('tkCountPill').textContent = `🔊 ${nc} / 500`; $('tkHeatDot').style.left = `${getHeat(nc).pct}%`;
           saveAllLocal(); pushSupabase(false);
         }
-        playTimer = setTimeout(() => {
-          if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
-          if (!pref.tkAutoNext || tkCurRound < pref.repeatCount) loopStep(); else tkLoadNext(true);
-        }, 380);
+        playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (!pref.tkAutoNext || tkCurRound < pref.repeatCount) loopStep(); else tkLoadNext(true); }, 380);
       });
     }
     loopStep();
   }
-  function tkTogglePause() {
-    if (!tkPaused) { stopBestPlayer(); tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); }
-    else tkStartPlayCurrent();
-  }
+  function tkTogglePause() { if (!tkPaused) { stopBestPlayer(); tkPaused = true; playSessionId++; clearTimeout(playTimer); stopAudio(); $('tkPauseBadge').style.display = 'flex'; renderTiktokCard(); } else tkStartPlayCurrent(); }
   function tkMarkMaster(withPop) {
     const cur = getCurrentTkItem(); if (!cur || !stats[cur.key]) return;
     haptic([35, 45]); pushHistory('标记已掌握');
@@ -1949,19 +1882,16 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     if (withPop && it.mastered) { const pop = $('tkHeartPop'); pop.classList.add('show'); setTimeout(() => pop.classList.remove('show'), 460); }
     renderTiktokCard();
   }
-
   function archiveItem(key, skipAnim) {
     if (isRecording && recKey === key) cancelRecording('跨句已自动取消');
-    stopBestPlayer();
-    if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档');
+    stopBestPlayer(); if (!stats[key]) return; haptic(35); stopPlay(true); pushHistory('归档');
     stats[key].archived = !stats[key].archived; if (stats[key].archived) stats[key].mastered = true; stats[key].last = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
     if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); }
   }
   function hardDeleteItem(key, skipAnim) {
     if (isRecording && recKey === key) cancelRecording('跨句已自动取消');
-    stopBestPlayer();
-    if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除');
+    stopBestPlayer(); if (!stats[key]) return; haptic([40, 30, 40]); stopPlay(true); pushHistory('彻底删除');
     delete stats[key]; deletedMap[key] = Date.now();
     saveAllLocal(); pushSupabase(true); render(true);
     if (pref.viewMode === 'tiktok') { clearScorePanel(); renderTiktokCard(); if (!skipAnim) animateCardSmooth('next'); tkStartPlayCurrent(); }
@@ -1977,8 +1907,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const frag = document.createDocumentFragment();
     items.forEach((w, off) => {
       const vIdx = start + off, heat = getHeat(w.count || 0), card = document.createElement('div');
-      card.dataset.key = w.key;
-      card.className = 'item-card' + (activeKey === w.key ? ' speaking' : '') + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : ''));
+      card.dataset.key = w.key; card.className = 'item-card' + (activeKey === w.key ? ' speaking' : '') + (w.archived ? ' archived-card' : (w.mastered ? ' mastered-card' : ''));
       const ctxEn = (w.contexts && w.contexts[0]) || w.originalText || getSpokenSingle(w);
       const cols = analyzeWordColumns(getDisplayTokens(w));
       card.innerHTML = `<div class="card-layout"><div class="card-main"><div class="meta-row"><span class="muted">#${vIdx + 1}</span>${w.mastered ? '<span class="badge-m">已掌握</span>' : ''}<div class="context-box"><div class="context-en">${ctxEn}</div><div class="context-zh">${zhCache[normalize(ctxEn)] || ''}</div></div></div><div class="word-row"></div></div><div class="card-right"><div class="item-count-hero" style="color:${heat.color};background:${heat.bg};border-color:${heat.border}">🔊 ${w.count || 0}</div><div class="card-side"><button class="btn side-icon good" data-act="master">✅</button><button class="btn side-icon danger" data-act="del">🗑</button></div></div></div>`;
@@ -1988,18 +1917,10 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       cols.forEach((c, i) => {
         const el = document.createElement('div'); el.className = 'word-col';
         el.innerHTML = `<div class="w-r1" style="color:${heat.color}">${c.word}</div>${(c.ph || c.tip) ? `<div class="w-tip-inline">${c.ph ? `<span class="w-r2 ${c.type}">${c.ph}</span>` : ''}${c.tip ? `<span class="w-r3 ${c.type}">${c.tip}</span>` : ''}</div>` : ''}${c.split ? `<div class="w-r4">${c.split}</div>` : ''}`;
-        if (!IS_MOBILE) {
-          el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); });
-          el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(w.key, i); } });
-        }
-        wr.appendChild(el);
-        if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, i + 1, i === cols.length - 1));
+        if (!IS_MOBILE) { el.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); el.addEventListener('auxclick', ev => { if (ev.button === 1) { ev.preventDefault(); ev.stopPropagation(); duplicatePrefixUpToWord(w.key, i); } }); }
+        wr.appendChild(el); if (!IS_MOBILE) wr.appendChild(createGapEl(w.key, i + 1, i === cols.length - 1));
       });
-      card.onclick = e => {
-        const act = e.target?.closest?.('[data-act]')?.dataset?.act;
-        if (act === 'master') { e.stopPropagation(); pushHistory('标记掌握'); stats[w.key].mastered = !stats[w.key].mastered; saveAllLocal(); pushSupabase(true); render(true); }
-        else if (act === 'del') { e.stopPropagation(); hardDeleteItem(w.key); }
-      };
+      card.onclick = e => { const act = e.target?.closest?.('[data-act]')?.dataset?.act; if (act === 'master') { e.stopPropagation(); pushHistory('标记掌握'); stats[w.key].mastered = !stats[w.key].mastered; saveAllLocal(); pushSupabase(true); render(true); } else if (act === 'del') { e.stopPropagation(); hardDeleteItem(w.key); } };
       frag.appendChild(card);
     });
     $('listWrap').replaceChildren(frag);
@@ -2009,6 +1930,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   async function openVersionModalAndAutoUpdate() {
     $('verCheckText').textContent = `当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`;
+    $('topTenFeatures').innerHTML = TOP_TEN_V173.map(t => `<li>${t}</li>`).join('');
     $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `
       <div class="ver-card">
         <div class="ver-card-head">
@@ -2025,32 +1947,17 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       const html = await res.text();
       const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/);
       const remoteVer = m ? m[1] : APP_VERSION;
-      if (remoteVer !== APP_VERSION) {
-        $('verCheckText').innerHTML = `🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`;
-        setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}`; }, 900);
-      } else {
-        $('verCheckText').innerHTML = `✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`;
-      }
+      if (remoteVer !== APP_VERSION) { $('verCheckText').innerHTML = `🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`; setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}`; }, 900); }
+      else $('verCheckText').innerHTML = `✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`;
     } catch { $('verCheckText').textContent = `当前：${APP_VERSION}（离线或网络波动，暂无法检测）`; }
   }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   $('changelogCloseBtn').onclick = () => { $('changelogModal').style.display = 'none'; };
 
-  ['changelogModal', 'azureModal', 'addModal'].forEach(id => {
-    $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).style.display = 'none'; });
-  });
+  ['changelogModal', 'azureModal', 'addModal'].forEach(id => { $(id).addEventListener('click', e => { if (e.target === $(id)) $(id).style.display = 'none'; }); });
 
-  $('tkStage').addEventListener('wheel', e => {
-    if (IS_MOBILE || pref.viewMode !== 'tiktok' || wheelLock || Math.abs(e.deltaY) < 22) return;
-    e.preventDefault(); wheelLock = true;
-    if (e.deltaY > 0) tkLoadNext(true); else tkLoadPrev();
-    setTimeout(() => { wheelLock = false; }, 300);
-  }, { passive: false });
-  $('tkStage').addEventListener('click', e => {
-    if (IS_MOBILE) return;
-    if (justDragged || (window.getSelection()?.toString() || '').trim()) return;
-    if (!e.target?.closest?.('button, .tk-ctx, input, .word-gap, .rh, .tk-peek-link, .tk-group-bar, #scoreCard')) tkTogglePause();
-  });
+  $('tkStage').addEventListener('wheel', e => { if (IS_MOBILE || pref.viewMode !== 'tiktok' || wheelLock || Math.abs(e.deltaY) < 22) return; e.preventDefault(); wheelLock = true; if (e.deltaY > 0) tkLoadNext(true); else tkLoadPrev(); setTimeout(() => { wheelLock = false; }, 300); }, { passive: false });
+  $('tkStage').addEventListener('click', e => { if (IS_MOBILE) return; if (justDragged || (window.getSelection()?.toString() || '').trim()) return; if (!e.target?.closest?.('button, .tk-ctx, input, .word-gap, .rh, .tk-peek-link, .tk-group-bar, #scoreCard')) tkTogglePause(); });
 
   document.addEventListener('keydown', e => {
     const tag = (e.target?.tagName || '').toUpperCase();
@@ -2074,17 +1981,14 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   $('navTiktokBtn').onclick = () => setViewMode('tiktok', true);
   $('navListBtn').onclick = () => setViewMode('list', false);
   $('navAddBtn').onclick = () => { $('addModal').style.display = 'flex'; $('addTextarea').focus(); };
-  $('navSleepBtn').onclick = cycleSleepTimer;
-  $('tkSleepBtn').onclick = cycleSleepTimer;
+  $('navSleepBtn').onclick = cycleSleepTimer; $('tkSleepBtn').onclick = cycleSleepTimer;
   $('tkLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); };
   $('tkPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); };
   $('navAzureBtn').onclick = () => { $('azKeyInput').value = azureCfg.key || ''; $('azRegionInput').value = azureCfg.region || 'eastasia'; $('azVoiceSel').value = azureCfg.voice || 'en-US-JennyNeural'; $('azureModal').style.display = 'flex'; };
-  $('navSyncBtn').onclick = () => pullSupabase(true);
-  $('navThemeBtn').onclick = toggleTheme;
+  $('navSyncBtn').onclick = () => pullSupabase(true); $('navThemeBtn').onclick = toggleTheme;
   $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); };
   $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; applyCardGeom(); showToast('🔍 已重置卡片大小与缩放'); };
-  $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true);
-  $('railMasterBtn').onclick = () => tkMarkMaster(true);
+  $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true); $('railMasterBtn').onclick = () => tkMarkMaster(true);
   $('railLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); };
   $('railRateBtn').onclick = () => { pref.rateIdx = (pref.rateIdx + 1) % RATE_STEPS.length; speechRate = RATE_STEPS[pref.rateIdx]; savePref(); syncControlLabels(); };
   $('railEngineBtn').onclick = () => { pref.voiceEngine = ENGINE_STEPS[(ENGINE_STEPS.indexOf(pref.voiceEngine) + 1) % ENGINE_STEPS.length]; savePref(); syncControlLabels(); };

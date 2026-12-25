@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V18.6">
+<meta name="apple-mobile-web-app-title" content="听力为王 V18.7">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V18.6</title>
+<title>听力为王 V18.7</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -579,7 +579,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 .app186 #tkCard:has(#coach186){overflow-y:auto;justify-content:safe center!important}
 .app186 #tkCard>*{flex-shrink:0}
 @media(max-height:720px){.app186 #tkCard{gap:6px}.app186 #coach186{font-size:12px;padding:6px 9px}}
-</style></head>
+</style><style>#audio187{font-size:11px;max-width:42%;white-space:normal;line-height:1.3;padding:4px 6px}#tkWebCacheBtn{font-size:11px}</style></head>
 <body>
 
 <div class="wrap" id="listModeWrap">
@@ -587,7 +587,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V18.6</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V18.7</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -649,7 +649,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V18.6</span>
+      <span class="ver-pill" id="verBtnTk">V18.7</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -670,7 +670,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V18.6</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V18.7</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -860,12 +860,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V18.6 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V18.7 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
     <div class="top-ten-box">
-      <div class="top-ten-title">🌟 V18.6 网页端核心特点</div>
+      <div class="top-ten-title">🌟 V18.7 网页端核心特点</div>
       <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -921,7 +921,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V18.6';
+  const APP_VERSION = 'V18.7';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -940,7 +940,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V18.6',date:'2026-12-25',changes:['同组连刷、连读提示、构词讲解、今日与累计时长、翻译备用线路']},
+    {ver:'V18.7',date:'2026-12-25',changes:['修复评分后串句及最佳录音播放中断，空闲预加载全库微软语音并核验进度']},
+    {ver:'V18.6',url:'./V18.6.html',date:'2026-12-25',changes:['同组连刷、连读提示、构词讲解、今日与累计时长、翻译备用线路']},
     {ver:'V18.5',url:'./V18.5.html',date:'2026-12-25',changes:['双端刷句联动、静音不计分、原句翻译重试、历史版本直达']},
     {ver:'V18.4',url:'./V18.4.html',changes:['桌面精讲与学习记录'],date:'2026-12-25'},
     {ver: 'V18.3', date: '2026-12-25', url: './V18.3.html',
@@ -1048,6 +1049,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     if (!key || !stats[key]) return;
     if (Number(stats[key].count || 0) < MAX_READ_COUNT) stats[key].count = Math.min(MAX_READ_COUNT, Number(stats[key].count || 0) + 1);
     stats[key].last = Date.now();
+    if(pref.viewMode==='tiktok'&&activeKey===key)pin187(key)
     if(!IS_MOBILE)progress184('listen',key)
     totalReads = getPersistentTotal() + 1;
     saveAllLocal(); pushSupabase(false);
@@ -1167,15 +1169,17 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
 
   function stopBestPlayer() {
-    if (bestPlayer) { try { bestPlayer.pause(); bestPlayer.currentTime = 0; } catch {} bestPlayer = null; }
+    if (bestPlayer) { try { bestPlayer.onended=bestPlayer.onerror=null;bestPlayer.pause(); bestPlayer.currentTime = 0; } catch {} bestPlayer = null; }
     $('tkBestBtn')?.classList.remove('playing');
     $('tkWebBestBtn')?.classList.remove('playing');
   }
   function stopLoopReplayPlayer() {
-    if (loopReplayPlayer) { try { loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {} loopReplayPlayer = null; }
+    if (loopReplayPlayer) { try { loopReplayPlayer.onended=loopReplayPlayer.onerror=null;loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {} loopReplayPlayer = null; }
   }
+  let scoring187=false
   function stopAllMedia() {
-    playSessionId++; clearTimeout(playTimer); clearTimeout(watchdogTimer);
+    if(scoring187){scoring187=false;setRecHud('off')}
+    pendingAutoplayUnlock=false;playSessionId++; clearTimeout(playTimer); clearTimeout(watchdogTimer);
     stopAudio(); stopBestPlayer(); stopLoopReplayPlayer();
   }
 
@@ -1217,7 +1221,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 
   let warmCtx = null, warmStream = null, recProc = null, recChunks = [];
   let isRecording = false, recArming = false, recSessionId = 0;
-  let recKey = '', recMaxTimer = null, lastReplayUrl = '';
+  let recKey = '', recMaxTimer = null, lastReplayUrl = '', lastReplayKey = '';
   let recMode = 'score', hudAutoTimer = null, tipRotateTimer = null;
   let waveLastDraw = 0;
 
@@ -1256,6 +1260,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const hud = $('recHud'), txt = $('recHudText'), stage = $('tkStage'), waveLbl = $('recWaveLabel');
     stage.classList.remove('rec-active', 'rec-cancel', 'rec-stt');
     hud.classList.remove('show', 'cancel', 'stt');
+    scoring187=state==='scoring'
     if (state === 'rec') {
       stage.classList.add('rec-active'); hud.classList.add('show');
       txt.textContent = customText || '录音中 · 左上取消 · 右上/右滑转文字';
@@ -1412,7 +1417,8 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     async function step() {
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
       const nowItem = stats[curKey]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; }
-      const replayUrl = (await getBestReplayUrl(curKey)) || lastReplayUrl;
+      const replayUrl = subStep===2 ? (await getBestReplayUrl(curKey).catch(()=>'')) || (lastReplayKey===curKey?lastReplayUrl:'') : ''
+      if(sid!==playSessionId||current185()!==curKey)return
       if (subStep < 2 || !replayUrl) {
         tkCurRound++; renderTiktokCard();
         speakOnce(getSpokenSingle({ key: curKey, ...nowItem }), sid, ok => {
@@ -1422,12 +1428,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           playTimer = setTimeout(() => { if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; if (!follower185 && pref.tkAutoNext && tkCurRound >= tkTargetRepeats) tkLoadNext(true); else step(); }, 240);
         });
       } else {
-        if(!IS_MOBILE){$('tkCountPill').textContent=heat.phase+' · '+cnt+' / 500';$('tkCardProgressFill').style.background=heat.color}
     $('tkRoundPill').textContent = '🏆 最高分回放'; stopLoopReplayPlayer();
         const rp = new Audio(replayUrl); loopReplayPlayer = rp;
         const onFinishReplay = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return; incrementReadCount(curKey); subStep = 0; playTimer = setTimeout(step, 260); };
-        rp.onended = onFinishReplay; rp.onerror = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); };
-        rp.play().catch(() => { if (loopReplayPlayer === rp) loopReplayPlayer = null; subStep = 0; playTimer = setTimeout(step, 160); });
+        rp.onended = onFinishReplay; rp.onerror = () => { if(loopReplayPlayer!==rp||sid!==playSessionId)return; loopReplayPlayer=null; subStep = 0; playTimer = setTimeout(step, 160); };
+        rp.play().catch(() => { if(loopReplayPlayer!==rp||sid!==playSessionId)return; loopReplayPlayer=null; subStep = 0; playTimer = setTimeout(step, 160); });
       }
     }
     step();
@@ -1456,14 +1461,14 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     const cur = getCurrentTkItem();
     if (!cur || cur.key !== lockedKey || !captured.length) { setRecHud('off'); return; }
 
-    const attempt=recSessionId
+    const attempt=recSessionId,scoreSession187=playSessionId
     if(!voiced(captured,sampleRate)){clearScorePanel();setRecHud('off','没听清人声，本次不计分',2300);$('tkPauseBadge').style.display='flex';return}
     setRecHud('scoring', showSttText ? '转文字并评分中…' : '极速评分中…');
     const wavBlob = encodeWav16k(captured, sampleRate);
     if (lastReplayUrl && !Array.from(bestAudioUrls.values()).includes(lastReplayUrl)) {
       try { URL.revokeObjectURL(lastReplayUrl); } catch {}
     }
-    lastReplayUrl = URL.createObjectURL(wavBlob);
+    lastReplayKey=lockedKey;lastReplayUrl = URL.createObjectURL(wavBlob);
 
 
 
@@ -1477,12 +1482,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json(); const nbest = data?.NBest?.[0]; if (!nbest) throw new Error('未识别到清晰语音');
       const rawWords = nbest.Words || [], windows = extractAllTargetWindows(rawWords, refText), isMulti = windows.length > 1;
-      if(attempt!==recSessionId||getCurrentTkItem()?.key!==lockedKey)return
+      if(attempt!==recSessionId||getCurrentTkItem()?.key!==lockedKey||scoreSession187!==playSessionId)return
       const heard=rawWords.filter(w=>!['Omission','Insertion'].includes(w.ErrorType)&&Number(w.AccuracyScore)>0)
       if((data.RecognitionStatus&&data.RecognitionStatus!=='Success')||!heard.length||nbest.Confidence<0.12||!String(nbest.Lexical||nbest.Display||'').trim()){
         clearScorePanel();setRecHud('off','未识别到有效跟读，不计分',2600);$('tkPauseBadge').style.display='flex';return
       }
-      tkStartInterleaved2Plus1(lockedKey)
+
       const calcWordAvg = arr => arr.length ? Math.round(arr.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / arr.length) : 0;
       let winScores = [], avgScore = 0, peakScore = 0, displayWords = [], isCombo = false;
       if (windows.length >= 1) { winScores = windows.map(calcWordAvg); avgScore = Math.round(winScores.reduce((a, b) => a + b, 0) / winScores.length); peakScore = Math.max(...winScores); displayWords = windows[winScores.indexOf(peakScore)]; if (isMulti && winScores[winScores.length - 1] > winScores[0]) isCombo = true; }
@@ -1493,11 +1498,12 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
         avgScore=peakScore=Math.round(avgScore*coverage)
       }
       const saveRes = await saveBestRecordingIfHigher(lockedKey, peakScore, wavBlob);
+      if(attempt!==recSessionId||current185()!==lockedKey||playSessionId!==scoreSession187)return
       const isNewBest = saveRes.isNewBest, bestVal = saveRes.bestVal;
       if(!IS_MOBILE&&rawWords.length){progress184('say');if(isNewBest)progress184('best')}
       const allPerfect = displayWords.length > 0 && displayWords.every(w => (w.ErrorType || 'None') === 'None' && (w.AccuracyScore || 0) >= 80);
       const isAccurateHit = avgScore >= 85 || allPerfect;
-      if (avgScore > 95) { const reducedLimit = Math.max(1, (pref.repeatCount || 10) - 2); tkTargetRepeats = reducedLimit; if (!follower185 && pref.tkAutoNext && tkCurRound >= reducedLimit) { tkLoadNext(true); return; } }
+      const reducedLimit=avgScore>95?Math.max(1,(pref.repeatCount||10)-2):(pref.repeatCount||10)
       if (isNewBest || avgScore >= 85) haptic([28, 35, 28]); else if (avgScore >= 60) haptic(25); else haptic(65);
       const nowCur = getCurrentTkItem();
       if (nowCur && nowCur.key === lockedKey) {
@@ -1514,7 +1520,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           else if (avgScore < 60) { w = Math.min(300, Math.round(w + 35)); stats[lockedKey].mastered = false; wPill.textContent = '💪 权重 +35 · 加强'; wPill.className = 'score-weight-pill up show'; }
           else wPill.className = 'score-weight-pill';
           stats[lockedKey].bestScore = bestVal; stats[lockedKey].weight = w; stats[lockedKey].last = Date.now();
-          saveAllLocal(); pushSupabase(true);
+          pin187(lockedKey);saveAllLocal(); pushSupabase(true);
         }
         $('scoreSub').textContent = isMulti ? winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ') : `仅按划词片段评分 · 准确度 ${avgScore} 分`;
         const sttLine = $('scoreSttLine'), fullTranscript = nbest.Display || rawWords.map(w => w.Word).join(' ');
@@ -1529,26 +1535,30 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           wordsEl.appendChild(span);
         });
         $('scoreCard').classList.add('show'); updateBestBtnState();
+        if(!follower185&&pref.tkAutoNext&&tkCurRound>=reducedLimit)tkLoadNext(true)
+        else tkStartInterleaved2Plus1(lockedKey,reducedLimit)
       }
       setRecHud('off');
-    } catch { setRecHud('off', '评分失败', 3500); }
+    } catch { if(attempt===recSessionId&&playSessionId===scoreSession187)setRecHud('off', '评分失败', 3500); }
   }
 
   $('scoreReplayBtn').onclick = async e => {
-    e.stopPropagation(); const cur = getCurrentTkItem(); const url = (cur && (await getBestReplayUrl(cur.key))) || lastReplayUrl;
+    e.stopPropagation(); const cur = getCurrentTkItem(); const session=playSessionId;if(!cur)return
+    const url=(await getBestReplayUrl(cur.key))||(lastReplayKey===cur.key?lastReplayUrl:'')
+    if(session!==playSessionId||current185()!==cur.key)return
     if (url) { stopAllMedia(); haptic(20); const ap = new Audio(url); loopReplayPlayer = ap; ap.onended = () => { if (loopReplayPlayer === ap) loopReplayPlayer = null; if (cur) incrementReadCount(cur.key); }; ap.play().catch(() => {}); }
   };
 
   async function handlePlayBestBtn(e) {
     e.stopPropagation(); const cur = getCurrentTkItem(); if (!cur) return;
     if (bestPlayer) { stopBestPlayer(); setRecHud('off'); return; }
-    const url = await getBestReplayUrl(cur.key); if (!url) { setRecHud('off', '本句暂无最高分录音', 4200); return; }
+    const session=playSessionId,url = await getBestReplayUrl(cur.key); if(session!==playSessionId||current185()!==cur.key)return; if (!url) { setRecHud('off', '本句暂无最高分录音', 4200); return; }
     stopAllMedia(); tkPaused = true; $('tkPauseBadge').style.display = 'none'; renderTiktokCard(); haptic(20);
     const ap = new Audio(url); bestPlayer = ap;
     $('tkBestBtn')?.classList.add('playing'); $('tkWebBestBtn')?.classList.add('playing');
     setRecHud('off', `正在播放最高分录音（${getFastBestScore(cur.key) || ''}分）`);
     ap.onended = () => { incrementReadCount(cur.key); stopBestPlayer(); setRecHud('off'); };
-    ap.onerror = () => { stopBestPlayer(); setRecHud('off'); }; ap.play().catch(() => { stopBestPlayer(); setRecHud('off'); });
+    ap.onerror = () => { stopBestPlayer(); setRecHud('off'); }; ap.play().catch(() => { if(bestPlayer!==ap)return;stopBestPlayer(); setRecHud('off'); });
   }
   $('tkBestBtn').onclick = handlePlayBestBtn;
   $('tkWebBestBtn').onclick = handlePlayBestBtn;
@@ -1620,77 +1630,183 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     ensureZhTranslation(t,z=>{if($('tkCtxEn').textContent===t)$('tkCtxZh').textContent=z})
   })
   let nextTranslation
-  let cacheAllRunning = false, bgCacheDelayTimer = null;
-  function updateCacheBadgeUI(cachedCount, totalCount, isLoading) {
-    const ids = ['tkCacheBtn', 'tkWebCacheBtn', 'listCacheBtn'];
-    let label = '⚡ 未配微软', cls = 'cache-pill';
-    if (azureCfg.key) {
-      if (totalCount === 0) { label = '⚡ 缓存 0/0'; }
-      else if (cachedCount >= totalCount) { label = `⚡ 缓存满 ${totalCount}`; cls = 'cache-pill ready'; }
-      else if (isLoading) { label = `⚡ 缓存中 ${cachedCount}/${totalCount}`; cls = 'cache-pill loading'; }
-      else { label = `⚡ 缓存 ${cachedCount}/${totalCount}`; }
+  // A single canonical key for playback, nearby prefetch and the idle queue.
+  const speechText187=t=>String(t||'').replace(/["“”()[\]]/g,'').trim().replace(/\s+/g,' ')
+  function audioKey187(t){
+    const region=(azureCfg.region||'').trim().toLowerCase().replace(/\s+/g,'')
+    return 'https://tingli-cache.local/'+[region,azureCfg.voice||'en-US-JennyNeural',normalize(speechText187(t))].map(encodeURIComponent).join('/')+'.mp3'
+  }
+  let cacheAllRunning=false,bgCacheDelayTimer,cacheChanged187=false,cacheSig187='',complete187='',retry187=0
+  let decode187,storageProblem187=false
+  const verified187=new Set(), jobs187=new Map(), cooldown187=new Map()
+  let noticeTimer187
+  function notifyAudio187(message){
+    let el=$('audioNotice187')
+    if(!el){
+      el=document.createElement('div')
+      el.id='audioNotice187'
+      el.setAttribute('role','status')
+      el.setAttribute('aria-live','polite')
+      el.style.cssText='position:fixed;left:50%;bottom:calc(54px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;pointer-events:none;background:#10273a;color:#ecfeff;border:1px solid #337474;border-radius:20px;padding:9px 16px;font:600 13px/1.5 system-ui;width:max-content;max-width:90vw;text-align:center'
+      document.body.append(el)
     }
-    ids.forEach(id => { const el = $(id); if (el) { el.textContent = label; el.className = cls; } });
+    clearTimeout(noticeTimer187)
+    el.hidden=false;el.textContent=message
+    noticeTimer187=setTimeout(()=>el.hidden=true,4200)
   }
-
-  function prewarmNearbyAudio(centerPos) {
-    if (!azureCfg.key) return;
-    const active = getSortedAll().filter(x => !x.archived);
-    if (!active.length) return;
-    [0, 1, 2, -1].forEach(off => {
-      const idx = (centerPos + off + active.length) % active.length;
-      const txt = getSpokenSingle(active[idx]);
-      if (txt) fetchAzureAudioUrl(txt).catch(() => {});
-    });
-  }
-
-  function scheduleBgCacheAll(delayMs = 1800) {
-    clearTimeout(bgCacheDelayTimer);
-    bgCacheDelayTimer = setTimeout(() => cacheAllAzureAudio(false), delayMs);
-  }
-
-  async function cacheAllAzureAudio(showNotice) {
-    const all = getSortedAll();
-    if (!azureCfg.key) {
-      updateCacheBadgeUI(0, all.length, false);
-      if (showNotice) showToast('请先配置微软语音密钥');
-      return;
+  function updateCacheBadgeUI(count,total,status){
+    if(status!=='ready'&&$('audioNotice187')?.textContent.includes('全部加载好'))$('audioNotice187').hidden=true
+    const ready=total>0&&count===total&&status==='ready'
+    const label=ready?'✓ 微软语音已全部加载好 '+total:status==='missing'?'未配置微软语音':!total?'暂无待加载语音':
+      status==='storage'?'存储受限 '+count+'/'+total:status==='retry'?'待重试 '+(total-count)+' 句':'微软加载 '+count+'/'+total
+    for(const id of ['tkCacheBtn','tkWebCacheBtn','listCacheBtn','audio187']){
+      const el=$(id);if(!el)continue
+      el.textContent=(id==='audio187'||id==='tkWebCacheBtn')&&ready?'✓ 微软已就绪':label
+      el.className='cache-pill'+(ready?' ready':status==='loading'?' loading':'')
+      el.setAttribute('aria-label',label+'，点击重新核验本机缓存')
+      el.title=label+' · 点击重新核验本机缓存'
     }
-    if (!('caches' in window) || !all.length) { updateCacheBadgeUI(0, all.length, false); return; }
-    if (cacheAllRunning) { if (showNotice) showToast('⚡ 正在高速缓存微软语音…'); return; }
-    cacheAllRunning = true;
-    try {
-      const cache = await caches.open(AUDIO_CACHE_NAME);
-      const urls = new Set((await cache.keys()).map(r => r.url));
-      const region = encodeURIComponent((azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, ''));
-      const voice = encodeURIComponent(azureCfg.voice || 'en-US-JennyNeural');
-      const tasks = [];
-      let cached = 0;
-      const uniqueTexts = [], seen = new Set();
-      for (const it of all) {
-        const txt = getSpokenSingle(it), nk = normalize(txt);
-        if (!txt || seen.has(nk)) continue;
-        seen.add(nk); uniqueTexts.push(txt);
-        const u = `https://tingli-cache.local/${region}/${voice}/${encodeURIComponent(nk)}.mp3`;
-        if (urls.has(u)) cached++; else tasks.push(txt);
+  }
+  async function check187(bytes){
+    if(!bytes?.length)throw Error('empty audio')
+    const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext
+    if(!Decoder){if(!bytes.some(x=>x))throw Error('invalid audio');return bytes}
+    decode187??=new Decoder(1,1,24000)
+    const b=await decode187.decodeAudioData(bytes.slice().buffer)
+    if(!b.duration)throw Error('invalid audio')
+    return bytes
+  }
+  async function cached187(k){
+    if(!window.caches)return null
+    try{
+      const cache=await caches.open(AUDIO_CACHE_NAME)
+      const hit=await cache.match(k)
+      if(!hit){
+        if(verified187.delete(k)&&complete187){complete187='';scheduleBgCacheAll()}
+        return null
       }
-      const total = uniqueTexts.length;
-      updateCacheBadgeUI(cached, total, tasks.length > 0);
-      const CONCURRENCY = 2;
-      let cursor = 0;
-      async function worker() {
-        while (cursor < tasks.length) {
-          const txt = tasks[cursor++];
-          try { await fetchAzureMp3Bytes(txt); cached++; updateCacheBadgeUI(cached, total, cursor < tasks.length); } catch {}
+      const bytes=new Uint8Array(await hit.arrayBuffer())
+      try{if(!verified187.has(k)||!bytes.length)await check187(bytes)}
+      catch{verified187.delete(k);await cache.delete(k);return null}
+      verified187.add(k);return bytes
+    }catch{storageProblem187=true;return null}
+  }
+  async function load187(k,text){
+    const key=(azureCfg.key||'').trim(), region=(azureCfg.region||'').trim().toLowerCase().replace(/\s+/g,''),voice=azureCfg.voice||'en-US-JennyNeural'
+    const hit=await cached187(k)
+    if(hit)return hit
+    if(!key||!region||navigator.onLine===false||(cooldown187.get(k)||0)>Date.now())throw Error('not ready')
+    const ssml="<speak version='1.0' xml:lang='en-US'><voice xml:lang='en-US' name='"+escapeXml(voice)+"'>"+escapeXml(text)+"</voice></speak>"
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000)
+    try{
+      const res=await fetch('https://'+region+'.tts.speech.microsoft.com/cognitiveservices/v1',{method:'POST',headers:{'Ocp-Apim-Subscription-Key':key,'Content-Type':'application/ssml+xml','X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3'},body:ssml,signal:controller.signal})
+      if(!res.ok)throw Object.assign(Error('Azure '+res.status),{status:res.status})
+      const bytes=await check187(new Uint8Array(await res.arrayBuffer()))
+      try{
+        const cache=await caches.open(AUDIO_CACHE_NAME)
+        await cache.put(k,new Response(bytes,{headers:{'Content-Type':'audio/mpeg'}}))
+        verified187.add(k)
+      }catch{storageProblem187=true}
+      cooldown187.delete(k)
+      return bytes
+    }catch(e){cooldown187.set(k,Date.now()+6000);throw e}
+    finally{clearTimeout(timeout)}
+  }
+  function fetchAzureMp3Bytes(text){
+    const k=audioKey187(text)
+    if(!jobs187.has(k))jobs187.set(k,load187(k,speechText187(text)).finally(()=>jobs187.delete(k)))
+    return jobs187.get(k)
+  }
+  function fetchAzureAudioUrl(text){
+    const k=audioKey187(text)
+    if(azureAudioCache.has(k))return Promise.resolve(azureAudioCache.get(k))
+    if(!inFlightAzure.has(k))inFlightAzure.set(k,fetchAzureMp3Bytes(text).then(bytes=>{
+      const u=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}))
+      azureAudioCache.set(k,u)
+      if(azureAudioCache.size>36){
+        const old=Array.from(azureAudioCache.keys()).find(x=>azureAudioCache.get(x)!==player.src)
+        if(old){URL.revokeObjectURL(azureAudioCache.get(old));azureAudioCache.delete(old)}
+      }
+      return u
+    }).finally(()=>inFlightAzure.delete(k)))
+    return inFlightAzure.get(k)
+  }
+  function prewarmNearbyAudio(centerPos){
+    if(!azureCfg.key)return
+    const list=getSortedAll().filter(x=>!x.archived)
+    if(!list.length)return
+    for(const off of [0,1,-1,2]){
+      const t=getSpokenSingle(list[(centerPos+off+list.length)%list.length])
+      if(t)fetchAzureAudioUrl(t).catch(()=>{})
+    }
+  }
+  function tasks187(){
+    const tasks=new Map()
+    for(const item of getSortedAll()){
+      const t=speechText187(getSpokenSingle(item))
+      if(t)tasks.set(audioKey187(t),t)
+    }
+    return tasks
+  }
+  function signature187(tasks){return JSON.stringify([...tasks.keys()].sort())}
+  function changed187(){
+    const sig=JSON.stringify([azureCfg.region,azureCfg.voice,!!azureCfg.key,Object.entries(stats).map(([k,v])=>[k,v?.text,!!deletedMap[k]])])
+    if(sig===cacheSig187)return
+    cacheSig187=sig;retry187=0;complete187=''
+    if($('audioNotice187'))$('audioNotice187').hidden=true
+    updateCacheBadgeUI(0,tasks187().size,azureCfg.key?'loading':'missing')
+    scheduleBgCacheAll(750)
+  }
+  function scheduleBgCacheAll(delayMs=1800){
+    clearTimeout(bgCacheDelayTimer)
+    bgCacheDelayTimer=setTimeout(()=>cacheAllAzureAudio(false),delayMs)
+  }
+  const idle187=()=>new Promise(resolve=>window.requestIdleCallback?requestIdleCallback(()=>resolve(),{timeout:700}):setTimeout(resolve,35))
+  async function cacheAllAzureAudio(manual){
+    if(cacheAllRunning){if(manual)notifyAudio187('正在核验本机微软语音');return}
+    const tasks=tasks187(), total=tasks.size, sig=signature187(tasks)
+    if(!azureCfg.key||!total){updateCacheBadgeUI(0,total,azureCfg.key?'empty':'missing');return}
+    if(manual){cooldown187.clear();retry187=0;verified187.clear()}
+    cacheAllRunning=true;storageProblem187=!window.caches
+    const start=cacheSig187
+    let count=0,backoff=false
+    updateCacheBadgeUI(0,total,'loading')
+    try{
+      for(const [k,text] of tasks){
+        if(cacheSig187!==start||storageProblem187)break
+        await idle187()
+        while((isRecording||recArming)&&cacheSig187===start)await new Promise(r=>setTimeout(r,450))
+        if(cacheSig187!==start)break
+        if(!await cached187(k)){
+          if(storageProblem187||backoff||navigator.onLine===false)continue
+          try{await fetchAzureMp3Bytes(text)}catch(e){if([401,403,429].includes(e.status))backoff=true;continue}
+          if(!await cached187(k))continue
         }
+        if(cacheSig187!==start)break
+        updateCacheBadgeUI(++count,total,'loading')
       }
-      if (tasks.length) await Promise.all(Array.from({ length: Math.min(CONCURRENCY, tasks.length) }, worker));
-      updateCacheBadgeUI(cached, total, false);
-      if (showNotice) showToast(`⚡ 微软快读缓存就绪 (${cached}/${total})`);
-    } catch {}
-    cacheAllRunning = false;
+      if(start!==cacheSig187||cacheChanged187||sig!==signature187(tasks187())){cacheChanged187=true;return}
+      if(count===total){
+        const cache=await caches.open(AUDIO_CACHE_NAME)
+        const keys=new Set((await cache.keys()).map(x=>x.url))
+        count=[...tasks.keys()].filter(k=>keys.has(k)&&verified187.has(k)).length
+      }
+      if(cacheSig187!==start){cacheChanged187=true;return}
+      const ready=count===total&&!storageProblem187
+      updateCacheBadgeUI(count,total,ready?'ready':storageProblem187?'storage':'retry')
+      if(ready){
+        if(complete187!==sig||manual)notifyAudio187('✓ 微软语音已全部加载好（'+total+'/'+total+'）')
+        complete187=sig;retry187=0
+      }else{
+        complete187=''
+        if(manual)notifyAudio187(storageProblem187?'本机缓存空间不足或不可用':'还有 '+(total-count)+' 句待加载')
+        if(!storageProblem187&&retry187<3)scheduleBgCacheAll([9000,30000,90000][retry187++])
+      }
+    }catch{complete187='';if(cacheSig187===start)updateCacheBadgeUI(count,total,'storage')}
+    finally{cacheAllRunning=false;if(cacheChanged187){cacheChanged187=false;scheduleBgCacheAll(900)}}
   }
-
+  window.addEventListener('online',()=>{retry187=0;cooldown187.clear();scheduleBgCacheAll(350)})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!complete187)scheduleBgCacheAll(1200)})
   function updateAllStatsUI() {
     const all = getSortedAll(), unmCnt = all.filter(x => !x.archived && !x.mastered).length, masCnt = all.filter(x => x.mastered || x.archived).length, totalCnt = all.length, delCnt = Object.keys(deletedMap || {}).length;
     const totReads = getPersistentTotal(), onStr = fmtOnline(onlineSec), pct = totalCnt > 0 ? Math.min(100, (masCnt / totalCnt) * 100) : 0;
@@ -1803,12 +1919,13 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           azureCfg = { key: r.key.trim(), region: (r.region || 'eastasia').trim().toLowerCase(), voice: r.voice || 'en-US-JennyNeural', updatedAt: Date.now() };
           saveLS('en_vocab_azure_cfg_v1', azureCfg);
           if (pref.voiceEngine !== 'local') { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); }
-          prewarmSttConnection();
+          prewarmSttConnection();changed187();
         }
       }
       if (dbRes.ok) {
         const snap = (await dbRes.json())?.[0]?.data;
         if (snap) {
+          const prior187=current185()
           if (snap.deleted && typeof snap.deleted === 'object') {
             Object.entries(snap.deleted).forEach(([dk, dts]) => {
               const ts = Number(dts || 0);
@@ -1853,13 +1970,15 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
           }
           if (Number(snap.totalReads || 0) > totalReads) totalReads = Number(snap.totalReads);
           if (Number(snap.onlineSec || 0) > onlineSec) { onlineSec = Number(snap.onlineSec); saveLS('en_vocab_online_sec_v1', onlineSec); }
+          const dropped187=prior187&&!pin187(prior187)
+          if(dropped187&&pref.viewMode==='tiktok'){stopAllMedia();clearScorePanel();if(!onlyData)isPlaying=false}
           lastSyncTs = Date.now();
           saveAllLocal(); render(true);
           if (pref.viewMode === 'tiktok') {
             renderTiktokCard();
             if (!onlyData && !isPlaying && !tkPaused && !isRecording) tkStartPlayCurrent();
           }
-          scheduleBgCacheAll(1800);
+          changed187();
         }
       }
       $('syncBadge').textContent = '☁ 已同步'; $('tkWebSyncPill').textContent = '☁ 已同步';
@@ -1868,7 +1987,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
 
   function getPersistentTotal() { const sum = Object.values(stats).reduce((a, b) => a + Number(b?.count || 0), 0); if (sum > totalReads) totalReads = sum; return totalReads; }
-  function saveAllLocal() { saveLS('en_vocab_stats_v1', stats); saveLS('en_vocab_total_reads_v1', getPersistentTotal()); saveLS('en_vocab_deleted_keys_v1', deletedMap); updateAllStatsUI(); }
+  function saveAllLocal() { changed187(); saveLS('en_vocab_stats_v1', stats); saveLS('en_vocab_total_reads_v1', getPersistentTotal()); saveLS('en_vocab_deleted_keys_v1', deletedMap); updateAllStatsUI(); }
   function pushHistory(label) { historyStack.push({ label, stats: JSON.parse(JSON.stringify(stats)), del: JSON.parse(JSON.stringify(deletedMap)) }); if (historyStack.length > 8) historyStack.shift(); updateUndoBtns(); }
   function updateUndoBtns() { const n = historyStack.length; $('undoBtn').disabled = !n; $('undoBtn').textContent = `↩ 撤销${n ? `(${n})` : ''}`; $('tkUndoBtn').disabled = !n; $('tkUndoBtn').textContent = n ? `↩(${n})` : '↩'; $('tkWebUndoBtn').disabled = !n; $('tkWebUndoBtn').textContent = `↩ 撤销${n ? `(${n})` : ''}`; }
   function undoLast() { if (!historyStack.length) return; stopPlay(true); const prev = historyStack.pop(); stats = prev.stats; deletedMap = prev.del; saveAllLocal(); pushSupabase(true); updateUndoBtns(); render(true); if (pref.viewMode === 'tiktok') renderTiktokCard(); }
@@ -1887,28 +2006,18 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     }; return gap;
   }
 
-  async function fetchAzureMp3Bytes(text) {
-    const key = (azureCfg.key || '').trim(), region = (azureCfg.region || '').trim().toLowerCase().replace(/\s+/g, ''), voice = azureCfg.voice || 'en-US-JennyNeural'; if (!key || !region) throw new Error('未配置微软密钥');
-    const cacheUrl = `https://tingli-cache.local/${encodeURIComponent(region)}/${encodeURIComponent(voice)}/${encodeURIComponent(normalize(text))}.mp3`;
-    if ('caches' in window) { try { const hit = await (await caches.open(AUDIO_CACHE_NAME)).match(cacheUrl); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {} }
-    const ssml = `<speak version='1.0' xml:lang='en-US'><voice xml:lang='en-US' name='${voice}'>${escapeXml(text)}</voice></speak>`;
-    const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3' }, body: ssml });
-    if (!res.ok) throw new Error(`Azure HTTP ${res.status}`); const bytes = new Uint8Array(await res.arrayBuffer());
-    if ('caches' in window) { try { await (await caches.open(AUDIO_CACHE_NAME)).put(cacheUrl, new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch {} } return bytes;
-  }
-  function fetchAzureAudioUrl(text) { const ck = `${(azureCfg.region || '').trim()}|${azureCfg.voice || ''}|${normalize(text)}`; if (azureAudioCache.has(ck)) return Promise.resolve(azureAudioCache.get(ck)); if (inFlightAzure.has(ck)) return inFlightAzure.get(ck); const p = fetchAzureMp3Bytes(text).then(b => { const u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); azureAudioCache.set(ck, u); inFlightAzure.delete(ck); return u; }).catch(e => { inFlightAzure.delete(ck); throw e; }); inFlightAzure.set(ck, p); return p; }
-
-  function stopAudio() { try { player.pause(); player.onended = null; player.onerror = null; } catch {} try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} }
+  let audioTurn187=0
+  function stopAudio() { ++audioTurn187; try { player.pause(); player.onended = null; player.onerror = null; } catch {} try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} }
 
   function playUrlWithUnlock(url, sid, fin, fallbackFn) {
-    player.src = url;
+    const turn=audioTurn187;player.src = url;
     player.playbackRate = Math.max(0.5, Math.min(2.0, speechRate));
     player.onended = () => fin(true);
     player.onerror = fallbackFn;
     const p = player.play();
     if (p && typeof p.catch === 'function') {
       p.catch(err => {
-        if (sid !== playSessionId) return;
+        if (sid !== playSessionId||turn!==audioTurn187) return;
         if (err && (err.name === 'NotAllowedError' || String(err).includes('NotAllowed'))) {
           pendingAutoplayUnlock = true;
           clearTimeout(watchdogTimer);
@@ -1921,20 +2030,34 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   }
 
   function speakOnce(text, sid, onDone) {
-    const clean = String(text || '').replace(/["“”()[\]]/g, '').trim(); if (!clean) { setTimeout(() => sid === playSessionId && onDone(false), 120); return; }
-    stopAudio(); clearTimeout(watchdogTimer); let done = false; const fin = ok => { if (!done) { done = true; clearTimeout(watchdogTimer); if (sid === playSessionId) onDone(ok); } };
-    watchdogTimer = setTimeout(() => { stopAudio(); fin(false); }, 8000);
-    const playLocal = () => { if (done || sid !== playSessionId) return; const u = new SpeechSynthesisUtterance(clean); u.lang = 'en-US'; u.rate = speechRate; u.onend = () => fin(true); u.onerror = () => fin(false); try { speechSynthesis.speak(u); } catch { fin(false); } };
-    if (pref.voiceEngine === 'local' || !azureCfg.key) { playLocal(); return; }
-    const ck = `${(azureCfg.region || '').trim()}|${azureCfg.voice || ''}|${normalize(clean)}`;
-    if (azureAudioCache.has(ck)) {
-      playUrlWithUnlock(azureAudioCache.get(ck), sid, fin, playLocal);
-      return;
+    if(sid!==playSessionId)return
+    const clean=speechText187(text)
+    stopAudio();clearTimeout(watchdogTimer)
+    const turn=audioTurn187, key=activeKey
+    let done=false,local=false,slow
+    const current=()=>!done&&sid===playSessionId&&turn===audioTurn187&&
+      (pref.viewMode!=='tiktok'||current185()===key)
+    const fin=ok=>{
+      if(!current())return
+      done=true;clearTimeout(slow);clearTimeout(watchdogTimer);onDone(ok)
     }
-    fetchAzureAudioUrl(clean).then(url => {
-      if (done || sid !== playSessionId) return;
-      playUrlWithUnlock(url, sid, fin, playLocal);
-    }).catch(playLocal);
+    const limit=Math.max(12000,5000+countWords(clean)*1050/Math.max(.5,speechRate))
+    watchdogTimer=setTimeout(()=>{if(!current())return;player.pause();window.speechSynthesis?.cancel();fin(false)},limit)
+    const playLocal=()=>{
+      if(!current()||local)return
+      local=true;clearTimeout(slow)
+      try{
+        const u=new SpeechSynthesisUtterance(clean);u.lang='en-US';u.rate=speechRate
+        u.onend=()=>fin(true);u.onerror=()=>fin(false);speechSynthesis.speak(u)
+      }catch{fin(false)}
+    }
+    if(!clean){fin(false);return}
+    if(pref.voiceEngine==='local'||!azureCfg.key){playLocal();return}
+    if(window.speechSynthesis&&window.SpeechSynthesisUtterance)slow=setTimeout(playLocal,2400)
+    fetchAzureAudioUrl(clean).then(url=>{
+      if(local||!current())return
+      clearTimeout(slow);playUrlWithUnlock(url,sid,fin,playLocal)
+    }).catch(playLocal)
   }
 
   /* ================= 列表模式完整连读与 Spotify 迷你播放器 ================= */
@@ -2015,6 +2138,11 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   function syncControlLabels() { const engTxt = pref.voiceEngine === 'azure' ? '微软' : '离线'; $('engineBtn').textContent = `🎙 ${engTxt}`; $('railEngineLabel').textContent = engTxt; $('rateBtn').textContent = `⚡ ${speechRate}x`; $('tkRateBtn').textContent = `⚡ ${speechRate}x`; $('railRateLabel').textContent = `${speechRate}x`; $('repeatBtn').textContent = `🔁 ${pref.repeatCount}遍`; $('railLoopLabel').textContent = pref.tkAutoNext ? '连播' : '单曲'; $('railLoopBtn').classList.toggle('active', pref.tkAutoNext); $('tkLoopBtn').textContent = pref.tkAutoNext ? '🔁 连播' : '🔁 单句'; $('tkLoopBtn').className = 'btn ' + (pref.tkAutoNext ? 'good' : ''); $('pageSizeSel').value = String(pref.pageSize || 10); }
 
   function setViewMode(mode, autoPlay) { pref.viewMode = mode; savePref(); const ov = $('tkOverlay'), wrap = $('listModeWrap'); if (mode === 'tiktok') { stopPlay(true); wrap.classList.remove('open'); ov.classList.add('open'); ov.classList.toggle('web-tiktok', !IS_MOBILE); renderTiktokCard(); prewarmNearbyAudio(tkPos); schedulePeriodicTip(); if (autoPlay) tkStartPlayCurrent(); } else { stopPlay(true); ov.classList.remove('open'); wrap.classList.add('open'); render(false); } }
+  function pin187(key){
+    const idx=getSortedAll().filter(x=>!x.archived).findIndex(x=>x.key===key)
+    if(idx>=0)tkPos=idx
+    return idx>=0
+  }
   function getCurrentTkItem() { const active = getSortedAll().filter(x => !x.archived); if (!active.length) return null; if (tkPos < 0) tkPos = 0; if (tkPos >= active.length) tkPos = active.length - 1; return active[tkPos]; }
 
   function animateCardSmooth(direction) {if(!IS_MOBILE&&matchMedia('(prefers-reduced-motion: reduce)').matches){$('tkCard').style.opacity='1';$('tkCard').style.transform='scale(var(--card-scale))';return} const card = $('tkCard'); const enterY = direction === 'next' ? 56 : (direction === 'prev' ? -56 : 0); card.style.transition = 'none'; card.style.transform = `translate3d(0, ${enterY}px, 0) scale(var(--card-scale))`; card.style.opacity = '0.25'; requestAnimationFrame(() => { requestAnimationFrame(() => { card.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .22s ease'; card.style.transform = `translate3d(0, 0, 0) scale(var(--card-scale))`; card.style.opacity = '1'; }); }); }
@@ -2359,7 +2487,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     let sx = 0, sy = 0, maxRight = 0, maxLeft = 0, moved = false, longGestureLocked = false, longT = null;
     stage.addEventListener('contextmenu', e => e.preventDefault());
     stage.addEventListener('touchstart', e => {
-      if (e.target?.closest?.('.score-replay-inline, .sw-item, #coach186, #tkGroupBar, #tkCtxZh')) return;
+      if (e.target?.closest?.('.score-replay-inline, .sw-item, #coach186, #tkGroupBar, #tkCtxZh, #audio187')) return;
       if (e.touches.length === 2) { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); return; }
       if (e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; maxRight = 0; maxLeft = 0; moved = false; longGestureLocked = false;
@@ -2386,7 +2514,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       }
     }, { passive: true });
     stage.addEventListener('touchend', e => {
-      if (e.target?.closest?.('.score-replay-inline, .sw-item, #coach186, #tkGroupBar, #tkCtxZh')) return; clearTimeout(longT); card.classList.remove('dragging');
+      if (e.target?.closest?.('.score-replay-inline, .sw-item, #coach186, #tkGroupBar, #tkCtxZh, #audio187')) return; clearTimeout(longT); card.classList.remove('dragging');
       const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, cur = getCurrentTkItem();
       if (longGestureLocked || isRecording || recArming) { longGestureLocked = false; requestStopRec(); return; }
       if (!moved) { resetUnderlay(); card.style.transform = 'translate3d(0,0,0) rotate(0deg) scale(1)'; card.style.opacity = '1'; const now = Date.now(); if (now - lastTapTs < 260) { clearTimeout(tapTimer); lastTapTs = 0; if (cur) tkMarkMaster(true); } else { lastTapTs = now; tapTimer = setTimeout(() => { lastTapTs = 0; tkTogglePause(); }, 260); } return; }
@@ -2538,14 +2666,14 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     async function loopStep() {
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
       const nowItem = stats[cur.key]; if (!nowItem || nowItem.archived) { tkLoadNext(true); return; }
-      const bestUrl = await getBestReplayUrl(cur.key);
+      const bestUrl = await getBestReplayUrl(cur.key).catch(()=>'')
+      if(current185()!==cur.key)return
       if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
 
       if (bestUrl) {
         if (bestFlowStep < 8) {
           tkCurRound = bestFlowStep + 1;
           renderTiktokCard();
-          if(!IS_MOBILE){$('tkCountPill').textContent=heat.phase+' · '+cnt+' / 500';$('tkCardProgressFill').style.background=heat.color}
     $('tkRoundPill').textContent = `微软 ${bestFlowStep + 1}/8 · 后播最高分`;
           speakOnce(getSpokenSingle({ key: cur.key, ...nowItem }), sid, ok => {
             if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
@@ -2554,7 +2682,6 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
             playTimer = setTimeout(loopStep, 220);
           });
         } else if (bestFlowStep === 8) {
-          if(!IS_MOBILE){$('tkCountPill').textContent=heat.phase+' · '+cnt+' / 500';$('tkCardProgressFill').style.background=heat.color}
     $('tkRoundPill').textContent = '🏆 最高分回放 (9/10)';
           stopLoopReplayPlayer();
           const rp = new Audio(bestUrl); loopReplayPlayer = rp;
@@ -2566,19 +2693,19 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
             playTimer = setTimeout(loopStep, 220);
           };
           rp.onended = afterBest;
-          rp.onerror = () => { if (loopReplayPlayer === rp) loopReplayPlayer = null; bestFlowStep = 9; playTimer = setTimeout(loopStep, 160); };
-          rp.play().catch(() => { if (loopReplayPlayer === rp) loopReplayPlayer = null; bestFlowStep = 9; playTimer = setTimeout(loopStep, 160); });
+          rp.onerror = () => { if(loopReplayPlayer!==rp||sid!==playSessionId)return; loopReplayPlayer=null; bestFlowStep = 9; playTimer = setTimeout(loopStep, 160); };
+          rp.play().catch(() => { if(loopReplayPlayer!==rp||sid!==playSessionId)return; loopReplayPlayer=null; bestFlowStep = 9; playTimer = setTimeout(loopStep, 160); });
         } else {
           tkCurRound = 10;
           renderTiktokCard();
-          if(!IS_MOBILE){$('tkCountPill').textContent=heat.phase+' · '+cnt+' / 500';$('tkCardProgressFill').style.background=heat.color}
     $('tkRoundPill').textContent = '微软收尾 (10/10)';
           speakOnce(getSpokenSingle({ key: cur.key, ...nowItem }), sid, ok => {
             if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
             if (ok) incrementReadCount(cur.key);
             playTimer = setTimeout(() => {
               if (pref.viewMode !== 'tiktok' || !isPlaying || tkPaused || sid !== playSessionId) return;
-              tkLoadNext(true);
+              if(!follower185&&pref.tkAutoNext)tkLoadNext(true)
+              else {bestFlowStep=0;loopStep()}
             }, 220);
           });
         }
@@ -2646,7 +2773,9 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
       return;
     }
 
-    renderTiktokCard();
+    const resume187=isPlaying&&!tkPaused
+    stopAllMedia();clearScorePanel();renderTiktokCard()
+    if(resume187)tkStartPlayCurrent()
   }
 
   $('tkMasterUndoPill').onclick = e => {
@@ -2680,7 +2809,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
     $('listWrap').replaceChildren(frag); if (preserveScroll) window.scrollTo(0, sy); updateAllStatsUI();
   }
 
-  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 4).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">当前</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 回退</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogModal').style.display = 'flex'; }
+  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 5).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">当前</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 回退</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogModal').style.display = 'flex'; }
   async function openVersionModalAndAutoUpdate() { renderVersionModalContent(`当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`); try { const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' }); const html = await res.text(); const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/); const remoteVer = m ? m[1] : APP_VERSION; if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`); } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); } }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   ['tkCacheBtn', 'tkWebCacheBtn', 'listCacheBtn'].forEach(id => { $(id).onclick = e => { e.stopPropagation(); cacheAllAzureAudio(true); }; });
@@ -2731,7 +2860,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
   $('navAzureBtn').onclick = () => { $('azKeyInput').value = azureCfg.key || ''; $('azRegionInput').value = azureCfg.region || 'eastasia'; $('azVoiceSel').value = azureCfg.voice || 'en-US-JennyNeural'; $('azureModal').style.display = 'flex'; }; $('navSyncBtn').onclick = () => pullSupabase(true); $('navThemeBtn').onclick = toggleTheme; $('navPureBtn').onclick = () => { isPureMode = !isPureMode; $('tkOverlay').classList.toggle('pure', isPureMode); }; $('navResetScaleBtn').onclick = () => { pref.cardScale = 1; pref.cardW = 780; pref.cardH = 240; applyCardGeom(); showToast('🔍 已重置卡片大小与缩放'); };
   $('railPrevBtn').onclick = tkLoadPrev; $('railNextBtn').onclick = () => tkLoadNext(true); $('railMasterBtn').onclick = () => tkMarkMaster(true); $('railLoopBtn').onclick = () => { pref.tkAutoNext = !pref.tkAutoNext; savePref(); syncControlLabels(); }; $('railRateBtn').onclick = openRateSheet; $('railEngineBtn').onclick = () => { pref.voiceEngine = ENGINE_STEPS[(ENGINE_STEPS.indexOf(pref.voiceEngine) + 1) % ENGINE_STEPS.length]; savePref(); syncControlLabels(); }; $('railArchiveBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) archiveItem(cur.key); }; $('railDelBtn').onclick = () => { const cur = getCurrentTkItem(); if (cur) hardDeleteItem(cur.key); };
   $('tkUndoBtn').onclick = undoLast; $('tkWebUndoBtn').onclick = undoLast; $('undoBtn').onclick = undoLast; $('toastUndoBtn').onclick = undoLast; $('tkRateBtn').onclick = openRateSheet; $('rateBtn').onclick = openRateSheet; $('tkThemeBtn').onclick = toggleTheme; $('themeBtnList').onclick = toggleTheme; $('engineBtn').onclick = $('railEngineBtn').onclick; $('azureCfgBtn').onclick = $('navAzureBtn').onclick;
-  $('azCancelBtn').onclick = () => { $('azureModal').style.display = 'none'; }; $('azSaveBtn').onclick = async () => { azureCfg = { key: $('azKeyInput').value.trim(), region: $('azRegionInput').value.trim().toLowerCase() || 'eastasia', voice: $('azVoiceSel').value, updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); $('azureModal').style.display = 'none'; if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); prewarmSttConnection(); } await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: AZURE_ROW_ID, data: azureCfg, updated_at: Date.now() }) }); showToast('✅ 微软语音配置已同步'); scheduleBgCacheAll(500); };
+  $('azCancelBtn').onclick = () => { $('azureModal').style.display = 'none'; }; $('azSaveBtn').onclick = async () => { azureCfg = { key: $('azKeyInput').value.trim(), region: $('azRegionInput').value.trim().toLowerCase() || 'eastasia', voice: $('azVoiceSel').value, updatedAt: Date.now() }; saveLS('en_vocab_azure_cfg_v1', azureCfg); $('azureModal').style.display = 'none'; if (azureCfg.key) { pref.voiceEngine = 'azure'; savePref(); syncControlLabels(); prewarmSttConnection(); } await fetch(`${SUPABASE_URL}/rest/v1/vocab_sync`, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' }, body: JSON.stringify({ id: AZURE_ROW_ID, data: azureCfg, updated_at: Date.now() }) }); showToast('✅ 微软语音配置已同步'); cooldown187.clear();changed187();scheduleBgCacheAll(500); };
   $('addBtn').onclick = $('navAddBtn').onclick; $('addCancelBtn').onclick = () => { $('addModal').style.display = 'none'; }; $('addConfirmBtn').onclick = () => { $('addTextarea').value.split(/\r?\n+/).map(s => s.trim()).filter(Boolean).forEach(line => { const phrase = repeat3x(line), key = normalize(phrase), now = Date.now(); stats[key] = { text: phrase, originalText: phrase, count: 0, addedAt: now, last: now, mastered: false, archived: false, weight: 150, bestScore: 0, contexts: [line] }; delete deletedMap[key]; ensureZhTranslation(line); }); $('addModal').style.display = 'none'; $('addTextarea').value = ''; saveAllLocal(); pushSupabase(true); render(false); scheduleBgCacheAll(1000); };
   $('syncBtn').onclick = () => pullSupabase(true); $('filterBtn').onclick = () => { filterIdx = (filterIdx + 1) % FILTER_STEPS.length; filterMode = FILTER_STEPS[filterIdx]; page = 0; render(false); }; $('prevPageBtn').onclick = () => { page--; render(false); }; $('nextPageBtn').onclick = () => { page++; render(false); };
 
@@ -2789,10 +2918,10 @@ function progress184(event,key){
 }
 function setup184(){
  document.body.classList.add('desk184')
- $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V18.5</button>')
+ $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V18.6</button>')
  $('tkWebUndoBtn').insertAdjacentHTML('afterend','<button class="btn" id="day184" title="学习记录与显示设置"></button>')
- document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V18.5</button></dialog>')
- $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V18.5.html')}
+ document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V18.6</button></dialog>')
+ $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V18.6.html')}
  $('day184').onclick=()=>{progress184();$('prefs184').showModal()}
  $('close184').onclick=()=>$('prefs184').close()
  $('prefs184').onkeydown=e=>e.stopPropagation()
@@ -2953,6 +3082,8 @@ if(IS_MOBILE){
  head.insertAdjacentHTML('beforeend','<div id="time186"></div><button class="btn" id="more186">更多</button><div id="tools186" hidden></div>')
  for(const id of ['tkTotalReadsPill','tkPoolBadge','tkCacheBtn','tkSleepBtn','tkPureBtn','tkThemeBtn','tkGuideBtn'])$('tools186').append($(id))
  head.prepend($('tkExitBtn'),$('verBtnTk'))
+ $('tkCountPill').after(Object.assign(document.createElement('button'),{id:'audio187',type:'button'}))
+ $('audio187').onclick=e=>{e.stopPropagation();cacheAllAzureAudio(true)}
  head.append($('tkLoopBtn'),$('tkRateBtn'),$('tkBestBtn'),$('tkUndoBtn'),$('more186'),$('tools186'))
  $('more186').onclick=()=>{$('tools186').hidden=!$('tools186').hidden}
  $('tools186').onclick=()=>{$('tools186').hidden=true}
@@ -2987,7 +3118,7 @@ function show186(item,active){
   saveLS(LAST_SEEN_VER_KEY, APP_VERSION);
   applyTheme(); syncControlLabels(); updateUndoBtns();
   setViewMode(pref.viewMode, pref.viewMode === 'tiktok');
-  prewarmSttConnection(); loadAllBestRecMeta(); pullSupabase(false).finally(start185);
+  changed187();prewarmSttConnection(); loadAllBestRecMeta(); pullSupabase(false).finally(start185);
   if (IS_MOBILE && (hasUpdatedParam || (lastSeenVer && lastSeenVer !== APP_VERSION))) setTimeout(() => { renderVersionModalContent(`🎉 已自动更新至 <b>${APP_VERSION}</b>，点击空白处可关闭`); }, 350);
 })();
 </script>

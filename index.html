@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V18.9">
+<meta name="apple-mobile-web-app-title" content="听力为王 V19.0">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V18.9</title>
+<title>听力为王 V19.0</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -708,6 +708,14 @@ html:has(dialog[open]){overflow:hidden}
  #listModeWrap .top-right{gap:5px}
  #listModeWrap .top-right .btn{min-height:32px}
 }
+#recWaveDock{top:22%;bottom:auto;width:min(78vw,360px);padding:5px 15px;transition:opacity .08s,transform .12s}
+#recWaveLabel{display:none}
+#recWaveBars{width:100%;height:46px;gap:2px}
+#recWaveBars span{flex:1;min-width:1px;transition:height 32ms linear}
+.tk-stage.rec-active #recWaveBars span{background:linear-gradient(#ff98ad,#ff365d,#ff657b)}
+.sub190{grid-column:1;color:#219c90;font-size:.81em;line-height:1.55;padding-bottom:.5em;user-select:text}
+#source190{display:flex;gap:8px;padding:8px 14px;align-items:center}
+#url190{min-width:0;flex:1;font-size:16px;border:1px solid #8797aa55;border-radius:12px;background:#8797aa10;padding:10px;color:inherit;user-select:text}
 </style></head>
 <body>
 
@@ -716,7 +724,7 @@ html:has(dialog[open]){overflow:hidden}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V18.9</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.0</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -779,7 +787,7 @@ html:has(dialog[open]){overflow:hidden}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V18.9</span>
+      <span class="ver-pill" id="verBtnTk">V19.0</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -800,7 +808,7 @@ html:has(dialog[open]){overflow:hidden}
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V18.9</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.0</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -849,13 +857,7 @@ html:has(dialog[open]){overflow:hidden}
       <div class="rec-inner-glow" aria-hidden="true"></div>
       <div class="rec-frame-overlay" aria-hidden="true"></div>
       <div id="recWaveDock" class="rec-wave-dock" aria-hidden="true">
-        <span class="rec-mic-dot"></span>
-        <div id="recWaveBars" class="rec-wave-bars">
-          <span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span>
-          <span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span>
-          <span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span>
-          <span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span>
-        </div>
+        <div id="recWaveBars" class="rec-wave-bars"><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span><span class="rec-wave-bar"></span></div>
         <span id="recWaveLabel" class="rec-wave-label">正在录音 · 松手即评</span>
       </div>
 
@@ -980,14 +982,15 @@ html:has(dialog[open]){overflow:hidden}
   <div class="readTools189"><select aria-label="跳转场景" id="scene189" class="sel"><option>选择场景</option></select>
     <span id="position189"></span><a id="origin189" target="_blank" rel="noopener noreferrer" href="https://fangj.github.io/friends/season/0102.html">原网页 ↗</a>
   </div>
-  <main id="script189" lang="en" tabindex="0"></main>
+  <form id="source190"><input id="url190" type="url" required placeholder="粘贴剧本网址 · https://" aria-label="剧本网址"><button class="btn primary">导入</button><button type="button" class="btn" id="home190">默认</button></form>
+  <main id="script189"  lang="en" tabindex="0"></main>
   <footer><span id="status189" role="status">点 ＋ 收整句，也可以长按选词收藏</span>
     <button id="collect189" class="btn primary" hidden>收选词</button></footer>
 </dialog>
 <dialog id="translation189" aria-label="全库翻译">
   <h3>全库译文</h3><p id="summary189"></p>
   <label><input id="backup189" type="checkbox"> 使用备用翻译 MyMemory</label>
-  <small>本机和 Google 未能翻译时，把待译英文发给 MyMemory。服务有用量限制，含隐私内容的句库建议保持关闭。已有译文随句库同步。</small>
+  <small>本机没有译文且 Google 等待超过 0.45 秒时，把待译英文发给 MyMemory。服务有用量限制，含隐私内容的句库建议保持关闭。已有译文随句库同步。</small>
   <button class="btn primary" id="retryZh189">重试未完成项</button><button class="btn" id="closeZh189">完成</button>
 </dialog>
 <dialog id="report188" aria-label="学习报告与训练设置"><header><b>今日学习 · 本机</b><button type="button" class="btn" id="closeReport188">完成</button></header><div id="reportBody188"></div></dialog>
@@ -1011,12 +1014,12 @@ html:has(dialog[open]){overflow:hidden}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V18.9 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V19.0 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
     <div class="top-ten-box">
-      <div class="top-ten-title">🌟 V18.9 网页端核心特点</div>
+      <div class="top-ten-title">🌟 V19.0 网页端核心特点</div>
       <ol class="top-ten-list" id="topTenFeatures"></ol>
     </div>
     <div id="changelogList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -1072,7 +1075,7 @@ html:has(dialog[open]){overflow:hidden}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V18.9';
+  const APP_VERSION = 'V19.0';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -1091,7 +1094,8 @@ html:has(dialog[open]){overflow:hidden}
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V18.9',date:'2026-12-26',changes:['手机读剧本，逐句收藏或划词入库，切换智能、全部、未掌握和已掌握','麦克风就绪提示，读整句只评划词，自动掌握分数可调','优先学自然口语，全库译文进度，修复深色列表底色']},
+    {ver:'V19.0',date:'2026-12-26',changes:['加快跟读启动，实时声波，未读全显示参考分','导入剧本网址，收藏即看句下译文']},
+    {ver:'V18.9',url:'./V18.9.html',date:'2026-12-26',changes:['手机读剧本，逐句收藏或划词入库，切换智能、全部、未掌握和已掌握','麦克风就绪提示，读整句只评划词，自动掌握分数可调','优先学自然口语，全库译文进度，修复深色列表底色']},
     {ver:'V18.8',url:'./V18.8.html',date:'2026-12-26',changes:['电脑空格短按播停、长按录音，完整跟读达 98 分自动掌握','英文下方学连读，构词只看本句','智能遍数、可选渐进语速、跟读对比、薄弱词和间隔复习','点击时长查看报告与目标，全库译文进度，← 掌握，/ 撤销']},
     {ver:'V18.7',url:'./V18.7.html',date:'2026-12-25',changes:['修复评分后串句及最佳录音播放中断，空闲预加载全库微软语音并核验进度']},
     {ver:'V18.6',url:'./V18.6.html',date:'2026-12-25',changes:['同组连刷、连读提示、构词讲解、今日与累计时长、翻译备用线路']},
@@ -1412,23 +1416,22 @@ html:has(dialog[open]){overflow:hidden}
   ];
   let rotateTipIdx = 0;
 
+  const history190=new Float32Array(23)
   function updateWaveBars(rms) {
     const now = performance.now();
-    if (now - waveLastDraw < 55) return;
+    if (now - waveLastDraw < 24) return;
     waveLastDraw = now;
     const bars = $('recWaveBars')?.children;
     if (!bars || !bars.length) return;
-    const level = Math.min(1, Math.pow(rms * 6.5, 0.72));
-    const mid = (bars.length - 1) / 2;
-    for (let i = 0; i < bars.length; i++) {
-      const dist = 1 - Math.abs(i - mid) / (mid + 0.8);
-      const jitter = 0.68 + Math.random() * 0.52;
-      const h = Math.max(5, Math.min(22, Math.round(5 + level * 17 * dist * jitter)));
-      bars[i].style.height = `${h}px`;
+    history190.copyWithin(1,0,22)
+    history190[0]=Math.min(1,Math.log1p(Math.max(0,rms-.001)*110)/3)
+    for(let i=0;i<bars.length;i++){
+      const d=Math.abs(22-i)
+      bars[i].style.height=(3+42*history190[d]*(1-d/30))+'px'
     }
   }
-
   function resetWaveBars() {
+    history190.fill(0)
     const bars = $('recWaveBars')?.children;
     if (!bars) return;
     for (let i = 0; i < bars.length; i++) bars[i].style.height = '6px';
@@ -1526,14 +1529,25 @@ html:has(dialog[open]){overflow:hidden}
     for (let i = 0; i < newLen; i++) {
       const pos = i * ratio, idx = Math.floor(pos), frac = pos - idx;
       const s0 = merged[idx] || 0, s1 = merged[Math.min(merged.length - 1, idx + 1)] || s0;
-      const raw = s0 + (s1 - s0) * frac;
+      let raw = s0 + (s1 - s0) * frac;
+      if(ratio>=2){
+        const end=Math.min(merged.length,Math.floor(pos+ratio))
+        raw=0
+        for(let j=idx;j<end;j++)raw+=merged[j]
+        raw/=end-idx
+      }
       const hp = alpha * (hpPrevOut + raw - hpPrevIn);
       hpPrevIn = raw; hpPrevOut = hp;
       const soft = Math.tanh(hp * 1.15);
       down[i] = soft;
       const a = Math.abs(soft); if (a > maxAmp) maxAmp = a;
     }
-    if (maxAmp > 0.012 && maxAmp < 0.85) { const gain = Math.min(3.2, 0.88 / maxAmp); for (let i = 0; i < newLen; i++) down[i] = Math.tanh(down[i] * gain); }
+    let envelope=0
+    for(let i=0;i<newLen;i++){
+      envelope=Math.max(Math.abs(down[i]),envelope*.999)
+      down[i]*=.38+.62*Math.min(1,envelope/.004)
+    }
+    if (maxAmp > 0.004 && maxAmp < 0.85) { const gain = Math.min(3.2, 0.88 / maxAmp); for (let i = 0; i < newLen; i++) down[i] = Math.tanh(down[i] * gain); }
     const pcm = floatTo16BitPCM(down);
     const buf = new ArrayBuffer(44 + pcm.length * 2), view = new DataView(buf);
     const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
@@ -1560,15 +1574,16 @@ html:has(dialog[open]){overflow:hidden}
     if (!azureCfg.key || !azureCfg.region) { setRecHud('off', '请先配置微软语音', 4200); return; }
     const cur = getCurrentTkItem(); if (!cur) return;
     const sid = ++recSessionId; recArming = true; stopAllMedia();
+    const opening190=ensureWarmAudio(sid)
     clearScorePanel();recMode = 'score'; recKey = cur.key; tkPaused = true;
     $('tkPauseBadge').style.display = 'none'; renderTiktokCard();
     setRecHud('off','正在准备麦克风…')
     recMaxTimer=setTimeout(()=>{if(recArming&&sid===recSessionId)cancelRecording('麦克风未就绪，请检查权限后重试')},12000)
     try {
-      await ensureWarmAudio(sid);
+      await opening190;
       if (sid !== recSessionId || !recArming) return;
       const src = micSource189=warmCtx.createMediaStreamSource(warmStream);
-      recProc = warmCtx.createScriptProcessor(512, 1, 1); recChunks = [];
+      recProc = warmCtx.createScriptProcessor(256, 1, 1); recChunks = [];
       recProc.onaudioprocess = e => {
         if (sid !== recSessionId||(!isRecording&&!recArming)||warmStream?.getAudioTracks?.()[0]?.muted) return;
         if (!$('tkWords').isConnected||$('tkCard').dataset.current!==recKey) { cancelRecording('跨句已自动取消'); return; }
@@ -1578,7 +1593,7 @@ html:has(dialog[open]){overflow:hidden}
         if(recArming){
           isRecording=true;recArming=false;clearTimeout(recMaxTimer)
           if(recMode==='score')setRecHud('rec',space188?.sid===sid?'可以说了 · 松开空格评分':'可以说了 · 松手评分')
-          haptic(22)
+          haptic(8)
           recMaxTimer=setTimeout(()=>{if(isRecording&&sid===recSessionId)requestStopRec()},MAX_REC_MS)
         }
         let sum = 0;
@@ -1608,11 +1623,11 @@ html:has(dialog[open]){overflow:hidden}
     for(const frame of frames)for(const x of frame){
       power+=x*x
       if(++n===size){
-        if(power/n>0.000016){active++;max=Math.max(max,++run)}else run=0
+        if(power/n>0.000004){active++;max=Math.max(max,++run)}else run=0
         n=power=0
       }
     }
-    return active>=7&&max>=4
+    return active>=5&&max>=3
   }
   async function stopRecAndScore(showSttText) {
     if (!isRecording) { setRecHud('off'); return; }
@@ -1644,21 +1659,22 @@ html:has(dialog[open]){overflow:hidden}
         method: 'POST', signal:AbortSignal.timeout(14000),headers: { 'Ocp-Apim-Subscription-Key': azureCfg.key.trim(), 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', 'Pronunciation-Assessment': pronHeader }, body: wavBlob
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json(); const nbest = data?.NBest?.[0]; if (!nbest){if(attempt===recSessionId&&playSessionId===scoreSession187)setRecHud('off','没听清人声，本次不计分',2600);return}
+      const data = await res.json(); const nbest = data?.NBest?.find(n=>n.Words?.length&&n.Confidence!==0)||data?.NBest?.[0]; if (!nbest){if(attempt===recSessionId&&playSessionId===scoreSession187)setRecHud('off','没听清人声，本次不计分',2600);return}
       const rawWords = nbest.Words || []
-      const {complete,windows,partial}=assess188(rawWords,refText,nbest.Lexical||nbest.Display)
+      const {complete,windows,partial}=assess188(rawWords,refText,nbest.Lexical||nbest.Display||data.DisplayText)
       const isMulti=windows.length>1
       if(attempt!==recSessionId||getCurrentTkItem()?.key!==lockedKey||scoreSession187!==playSessionId)return
       const heard=complete?windows.flat():partial
-      if((data.RecognitionStatus&&data.RecognitionStatus!=='Success')||!heard.length||nbest.Confidence<0.12||!String(nbest.Lexical||nbest.Display||'').trim()){
-        clearScorePanel();setRecHud('off','未识别到有效跟读，不计分',2600);$('tkPauseBadge').style.display='flex';return
+      if((data.RecognitionStatus&&data.RecognitionStatus!=='Success')||!heard.length||nbest.Confidence<0.12||!String(nbest.Lexical||nbest.Display||data.DisplayText||'').trim()){
+        clearScorePanel();setRecHud('off','没匹配到目标词，试试慢读一次',2600);$('tkPauseBadge').style.display='flex';return
       }
 
       const calcWordAvg = arr => arr.length ? Math.round(arr.reduce((a, w) => a + (w.AccuracyScore || 0), 0) / arr.length) : 0;
       let winScores = [], avgScore = 0, peakScore = 0, displayWords = [], isCombo = false;
       if (windows.length >= 1) { winScores = windows.map(calcWordAvg); avgScore = Math.round(winScores.reduce((a, b) => a + b, 0) / winScores.length); peakScore = Math.max(...winScores); displayWords = windows[winScores.indexOf(peakScore)]; if (isMulti && winScores[winScores.length - 1] > winScores[0]) isCombo = true; }
       else {
-        clearScorePanel();setRecHud('off','未听全划词，本次不计分 · 再读一次',3000)
+        const matched=[...new Set(partial.filter(p=>p.word.ErrorType!=='Insertion'&&units189(nbest.Lexical||nbest.Display||data.DisplayText).includes(p.unit)).map(p=>p.word))]
+        clearScorePanel();setRecHud('off',matched.length?'未听全 · 参考 '+calcWordAvg(matched)+' 分 · '+matched.map(w=>w.Word).join(' ').slice(0,40):'请再读一次目标词',3600)
         $('tkRoundPill').textContent='已暂停';return
       }
       const threshold189=mode188.masterAt??98
@@ -1792,7 +1808,7 @@ html:has(dialog[open]){overflow:hidden}
     for(const text of zhItems188.values())if(readZh188(text))count++
     if($('translation189').open)reportZh189()
     const ready=!!total&&count===total,stored=!ready||saveZh188()
-    if(!ready&&total&&zhFail188.size>=3&&!mode188.backup&&!sessionStorage.zhHint189){
+    if(!ready&&total&&zhFail188.size>=1&&!mode188.backup&&!sessionStorage.zhHint189){
       sessionStorage.zhHint189='1'
       notice188('部分翻译未完成 · 点译文进度可启用备用翻译')
     }
@@ -1815,7 +1831,7 @@ html:has(dialog[open]){overflow:hidden}
       zhCache[k]=value.trim();zhFail188.delete(k);zhDirty188=true
       clearTimeout(zhSaveTimer188);zhSaveTimer188=setTimeout(saveZh188,800)
     }
-    for(const el of document.querySelectorAll('#tkCtxZh,.context-zh,.stat-list-sub')){
+    for(const el of document.querySelectorAll('#tkCtxZh,.context-zh,.stat-list-sub,.sub190')){
       if(el.dataset.zhKey!==k)continue
       el.textContent=readZh188(text)||'点此重试或补充译文'
       el.classList.toggle('retry188',!readZh188(text))
@@ -1839,18 +1855,23 @@ html:has(dialog[open]){overflow:hidden}
       if(validZh188(value))return value
     }catch{ctrl.abort()}
     if(navigator.onLine===false)return ''
-    for(const host of ['translate.googleapis.com']){
+    const primary=async()=>{
+      const host='translate.googleapis.com'
       const abort=new AbortController()
       try{
         const result=await bounded(async()=>{
           const res=await fetch('https://'+host+'/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q='+encodeURIComponent(clean),{signal:abort.signal})
           if(!res.ok)return ''
           return (await res.json())[0].map(x=>x?.[0]||'').join('').trim()
-        },zhRound188>0?7500:mode188.backup?2300:5200)
+        },3200)
         if(validZh188(result))return result
       }catch{}finally{abort.abort()}
     }
-    return backupZh189(clean)
+    if(!mode188.backup)return (await primary())||""
+    const valid=async p=>{const z=await p;if(!validZh188(z))throw Error();return z}
+    let timer
+    try{return await Promise.any([valid(primary()),valid(new Promise(resolve=>{timer=setTimeout(()=>resolve(backupZh189(clean)),450)}))])}
+    catch{return ''}finally{clearTimeout(timer)}
   }
   async function ensureZhTranslation(text,ready){
     const clean=tidy188(text),k=zhId188(clean)
@@ -1859,7 +1880,7 @@ html:has(dialog[open]){overflow:hidden}
     if(!value&&(zhFail188.get(k)||0)<=Date.now()){
       if(!zhPending.has(k))zhPending.set(k,translate188(clean).catch(()=>'').then(z=>{
         const result=readZh188(clean)||z
-        if(!result)zhFail188.set(k,Date.now()+15000)
+        if(!result)zhFail188.set(k,Date.now()+4500)
         fillZh188(clean,result);return result
       }).finally(()=>zhPending.delete(k)))
       value=await zhPending.get(k)
@@ -1876,6 +1897,9 @@ html:has(dialog[open]){overflow:hidden}
     el.onclick=e=>{
       if(readZh188(t)||!el.classList.contains('retry188'))return
       e.stopPropagation()
+      if(mode188.backup===undefined&&confirm('开启备用翻译？Google 响应慢时会将待译英文发送到 MyMemory。取消可继续手动补充。')){
+        mode188.backup=true;saveLS('mode188',mode188);queueZh188(true);ensureZhTranslation(t);return
+      }
       if(confirm('要直接补充中文吗？选“取消”会重新翻译。')){
         const z=prompt('输入这句话的中文意思')?.trim()
         if(validZh188(z))fillZh188(t,z)
@@ -1966,10 +1990,10 @@ html:has(dialog[open]){overflow:hidden}
         await new Promise(r=>setTimeout(r,230))
       }
     }
-    try{await Promise.all([worker(),worker()])}finally{
+    try{await Promise.all([worker(),worker(),worker()])}finally{
       zhBusy188=false;saveZh188()
       if(zhAgain188){zhAgain188=false;queueZh188(true)}
-      else if(!showZh188())zhTimer188=setTimeout(runZh188,[16500,45000,120000,300000,900000][Math.min(4,zhRound188++)])
+      else if(!showZh188())zhTimer188=setTimeout(runZh188,[5500,18000,120000,300000,900000][Math.min(4,zhRound188++)])
     }
   }
   $('zh188').onclick=$('listZh188').onclick=e=>{
@@ -2006,7 +2030,7 @@ html:has(dialog[open]){overflow:hidden}
   function updateCacheBadgeUI(count,total,status){
     if(status!=='ready'&&$('audioNotice187')?.textContent.includes('全部加载好'))$('audioNotice187').hidden=true
     const ready=total>0&&count===total&&status==='ready'
-    if(!ready&&total&&zhFail188.size>=3&&!mode188.backup&&!sessionStorage.zhHint189){
+    if(!ready&&total&&zhFail188.size>=1&&!mode188.backup&&!sessionStorage.zhHint189){
       sessionStorage.zhHint189='1'
       notice188('部分翻译未完成 · 点译文进度可启用备用翻译')
     }
@@ -2910,15 +2934,15 @@ html:has(dialog[open]){overflow:hidden}
       if (e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; maxRight = 0; maxLeft = 0; moved = false; longGestureLocked = false;
       warmInput189();card.classList.add('dragging'); clearTimeout(longT);
-      longT = setTimeout(() => { if (!moved) { longGestureLocked = true; startRec(); } }, 220);
+      longT = setTimeout(() => { if (!moved) { longGestureLocked = true; startRec(); } }, 145);
     }, { passive: true });
     stage.addEventListener('touchmove', e => {
       if(e.target.closest('#lessonBar188,#tkGroupBar,#scoreCard,#audio187,#tkCtxZh,#zh188'))return
       if (e.touches.length !== 1) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
       if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { moved = true; if (!longGestureLocked) clearTimeout(longT); }
       if (longGestureLocked || isRecording || recArming) {
-        if (dx < -48 && dy < -26) { if (recMode !== 'cancel') { recMode = 'cancel'; haptic(22); setRecHud('cancel', '松开取消录音'); } }
-        else if (dx > 55) { if (recMode !== 'stt') { recMode = 'stt'; haptic(22); setRecHud('stt', '松开转文字并评分'); } }
+        if (dx < -48 && dy < -26) { if (recMode !== 'cancel') { recMode = 'cancel'; haptic(8); setRecHud('cancel', '松开取消录音'); } }
+        else if (dx > 55) { if (recMode !== 'stt') { recMode = 'stt'; haptic(8); setRecHud('stt', '松开转文字并评分'); } }
         else if (Math.abs(dx) <= 24 && dy <= 20) { if (recMode !== 'score') { recMode = 'score'; setRecHud('rec', '录音中 · 回到原位续录 · 松手评分'); } }
         return;
       }
@@ -2992,7 +3016,7 @@ html:has(dialog[open]){overflow:hidden}
             longGestureLocked = true;
             startRec();
           }
-        }, 220);
+        }, 145);
       }
     });
 
@@ -3328,7 +3352,7 @@ html:has(dialog[open]){overflow:hidden}
         press.sid=recSessionId
         setRecHud('rec','准备麦克风 · 松开结束')
       }
-    },220)
+    },145)
   }
   window.addEventListener('keyup',e=>{
     if(space188&&(e.code==='Space'||e.key===' ')){e.preventDefault();releaseSpace188()}
@@ -3438,10 +3462,10 @@ function progress184(event,key){
 }
 function setup184(){
  document.body.classList.add('desk184')
- $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V18.8</button>')
+ $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V18.9</button>')
  $('tkWebUndoBtn').insertAdjacentHTML('afterend','<button class="btn" id="day184" title="学习记录与显示设置"></button>')
- document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V18.8</button></dialog>')
- $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V18.8.html')}
+ document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V18.9</button></dialog>')
+ $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V18.9.html')}
  $('day184').onclick=()=>{progress184();$('prefs184').showModal()}
  $('close184').onclick=()=>$('prefs184').close()
  $('prefs184').onkeydown=e=>e.stopPropagation()
@@ -3849,8 +3873,8 @@ function displayReport188(){
   line('只评完整划词，多读原句不扣分。重复时取完整各遍的平均分。','small')
   const rules=line('','details')
   line('查看录音、评分和播放规则','summary',rules)
-  line('长按 0.22 秒，看到“可以说了”再开口。松开送评，最长 10 秒。左上滑取消，右滑可看转写。','p',rules)
-  line('静音、置信度过低、没读全均不计分。按微软对目标词的准确度取平均，多遍时保留最高分对应的整段录音。','p',rules)
+  line('长按 0.145 秒，看到“可以说了”再开口。松开送评，最长 10 秒。左上滑取消，右滑可看转写。','p',rules)
+  line('静音、置信度过低、没读全均不计入成绩，部分命中可看参考分。按微软对目标词的准确度取平均，多遍时保留最高分对应的整段录音。','p',rules)
   line('达到设定分数自动掌握，低分不取消掌握。仅练未掌握时，达标直接移出本轮。','p',rules)
   line('智能遍数按最近一次得分调整。低于 60 分听 15 遍，60 起听 12 遍，80 起听 8 遍，90 起听 5 遍，95 起听 3 遍，98 起听 2 遍。已掌握听 2 至 3 遍。','p',rules)
   line('对比顺序为示范 → 本次录音 → 示范。刷句至少 3 遍时，有最佳录音会在倒数第 2 遍播放。','p',rules)
@@ -4095,6 +4119,11 @@ function refreshSaved189(){
     btn.textContent=yes?'✓':'＋'
     btn.setAttribute('aria-label',yes?'已收藏':'收藏整句')
     btn.classList.toggle('saved189',yes)
+    let sub=btn.nextElementSibling
+    if(!yes){sub?.remove();continue}
+    const text=btn.previousElementSibling.textContent
+    if(!sub){sub=document.createElement('div');sub.lang='zh-CN';sub.className='sub190';btn.after(sub)}
+    bindZh188(sub,text)
   }
 }
 function collectLine189(text,context){
@@ -4115,6 +4144,8 @@ function collectLine189(text,context){
     saveAllLocal();pushSupabase(true);scheduleBgCacheAll(1000)
     readNotice189(pure===original?'✓ 已加入句库':'✓ 已收选词和原句')
   }
+  zhFail188.delete(zhId188(original))
+  ensureZhTranslation(original)
   refreshSaved189()
   window.getSelection()?.removeAllRanges()
   selected189=null;$('collect189').hidden=true
@@ -4150,7 +4181,7 @@ function position189(){
 }
 function savePosition189(){
   const ratio=position189()
-  if(ratio!=null)saveLS('episode0102',ratio)
+  if(ratio!=null)saveLS(progress190,ratio)
 }
 script189.onscroll=()=>{
   if(!reader189.open)return
@@ -4178,7 +4209,12 @@ function parse189(html){
   function line(tag,txt,parent=frag,cls=''){
     const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el
   }
-  line('h2',tidy188(doc.querySelector('h1')?.textContent)||'Friends · 01×02')
+  line('h2',tidy188(doc.querySelector('h1')?.textContent||doc.title)||'英文剧本')
+  if(!Array.from(doc.querySelectorAll('p')).some(p=>/^\[Scene\b/i.test(p.textContent.trim()))){
+    const pre=doc.querySelector('pre')
+    if(pre)for(const t of pre.textContent.split(/\n/))line('p',t,doc.body)
+    const head=doc.createElement('p');head.textContent='[Scene: 对话]';doc.body.prepend(head)
+  }
   let rows=0
   for(const p of doc.querySelectorAll('p')){
     const raw=tidy188(p.textContent)
@@ -4209,27 +4245,55 @@ function parse189(html){
       }
     }
   }
-  if(!sections.length||!rows)throw Error('format')
+  if(rows>4000||!sections.length||!rows)throw Error('format')
   sections189=sections;scene189.replaceChildren(...options);script189.replaceChildren(frag)
   loaded189=true
 }
-async function loadReader189(){
+const default190=$('origin189').href
+let progress190='episode0102'
+$('source190').onsubmit=e=>{e.preventDefault();$('url190').blur();loadReader189($('url190').value.trim())}
+$('home190').onclick=()=>loadReader189(default190)
+async function loadReader189(url=loadLS('lastScript190',default190)){
+  try{
+    const u=new URL(url)
+    if(u.protocol!=='https:'||u.username||u.password||u.port||!/[.][a-z]{2,}$/i.test(u.hostname)||/[.](local|internal|localhost)$/i.test(u.hostname))throw Error()
+    url=u.href
+  }catch{return readNotice189('请粘贴公开的 HTTPS 剧本网址')}
   if(reading189)return
   reading189=true
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
   try{
-    script189.textContent='正在读取剧本…'
-    const res=await fetch($('origin189').href,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+    readNotice189('正在读取剧本…')
+    if(!loaded189)script189.textContent='正在读取剧本…'
+    const res=await fetch(url,{redirect:'error',signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'})
     if(!res.ok)throw Error('network')
-    parse189(await res.text());refreshSaved189()
+    const body=res.body.getReader(),decoder=new TextDecoder()
+    let html='',bytes=0
+    while(true){
+      const {done,value}=await body.read()
+      if(done)break
+      if((bytes+=value.length)>850000){ctrl.abort();throw Error()}
+      html+=decoder.decode(value,{stream:true})
+    }
+    if(loaded189)savePosition189()
+    parse189(html+decoder.decode())
+    progress190=url===default190?'episode0102':'read190:'+url
+    $('origin189').href=url;saveLS('lastScript190',url)
+    $('url190').value=''
+    const ep=url.match(/friends\/season\/(\d\d)(\d\d)\.html/)
+    reader189.querySelector('header b').textContent=ep?'老友记':'剧本'
+    reader189.querySelector('header span').textContent=ep?'S'+ep[1]+' · E'+ep[2]:'阅读'
+    refreshSaved189();readNotice189('点 ＋ 收藏并查看译文，也可以长按选词')
     if(reader189.open)restore189()
   }catch{
+    readNotice189('无法导入，请检查网址、跨域权限和角色对话格式')
+    if(loaded189)return
     script189.textContent='剧本暂时加载失败，稍后可重试或打开原网页。 '
-    const btn=document.createElement('button');btn.className='btn';btn.textContent='重试';btn.onclick=loadReader189;script189.append(btn)
+    const btn=document.createElement('button');btn.className='btn';btn.textContent='重试';btn.onclick=()=>loadReader189(url);script189.append(btn)
   }finally{clearTimeout(timer);reading189=false}
 }
 function restore189(){
-  script189.scrollTop=Number(loadLS('episode0102',0))*(script189.scrollHeight-script189.clientHeight)
+  script189.scrollTop=Number(loadLS(progress190,0))*(script189.scrollHeight-script189.clientHeight)
   position189()
 }
 function openReader189(){

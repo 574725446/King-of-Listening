@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V19.3</title>
+<title>听力为王 V19.4</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -746,6 +746,27 @@ html:has(dialog[open]){overflow:hidden}
 #sources193{display:flex;gap:7px;align-items:center;padding:0 14px 8px}
 #sources193 select{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:6px;font-size:12px}
 #sources193 button{font-size:12px;min-height:30px}
+.app186 #tkOverlay{flex-direction:column}
+.app186 #tkOverlay>.tk-body{order:1}
+.app186 #tkOverlay>.tk-top{order:2;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border);border-bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.tk-overlay.web-tiktok .tk-web-topbar{top:auto;bottom:14px}
+.tk-overlay.web-tiktok .tk-stage{padding-bottom:76px}
+#scoreBadge{display:none!important}
+.tk-best-btn{display:inline-flex;gap:0;align-items:center;padding:0!important;overflow:hidden;opacity:1}
+.tk-best-btn span{display:inline-block;padding:6px 8px;white-space:nowrap}.app186 .tk-best-btn span{padding:5px 3px;font-size:10px}
+.tk-best-btn .latest-score194{border-right:1px solid var(--border)}
+.rec-wave-dock #waveScore193{font-size:clamp(23px,6vw,34px);transition:opacity 16s linear,transform .15s}
+.rec-wave-dock #waveScore193.show{opacity:1;transition:opacity .15s,transform .15s}
+.rec-wave-dock #waveScore193.fading{opacity:.18}
+#lessonBar188:not([hidden]){display:flex;align-items:center}
+#lessonBar188 #coach186{flex:1}
+#playTips188{flex:none;max-width:none}
+@media(max-width:980px),(hover:none) and (pointer:coarse){#lessonBar188:not([hidden]){display:flex;flex-direction:row}#playTips188{max-width:none}}
+body[data-wave-style="脉冲"] #recWaveBars span{transform:scaleY(calc(.55 + var(--voice-level193,.12)*1.5));background:#f472b6}
+body[data-wave-style="光柱"] #recWaveBars span{border-radius:3px;background:linear-gradient(180deg,#67e8f9,#8b5cf6,#fb7185);filter:drop-shadow(0 0 5px #8b5cf6)}
+body[data-wave-style="声环"] #recWaveBars{justify-content:center;gap:0}
+body[data-wave-style="声环"] #recWaveBars span{display:none}
+body[data-wave-style="声环"] #recWaveBars:after{content:'';width:65px;height:65px;border:5px solid #fb7185;border-radius:50%;box-shadow:0 0 calc(10px + var(--voice-level193,.12)*25px) #fb7185;transform:scale(calc(.72 + var(--voice-level193,.12)*.55))}
 .desk184 .tk-web-topbar-right #waveStyle193{display:inline-flex}
 body[data-wave-style="细波"] #recWaveBars span{max-width:2px;margin:auto;background:#fb7185}
 body[data-wave-style="圆点"] #recWaveBars span{height:6px!important;border-radius:50%;transform:scale(calc(.6 + var(--voice-level193,.12)*1.7));background:#fb7185}
@@ -767,7 +788,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.3</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.4</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -830,7 +851,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V19.3</span>
+      <span class="ver-pill" id="verBtnTk">V19.4</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -851,7 +872,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.3</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.4</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -1057,7 +1078,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V19.3 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V19.4 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -1118,7 +1139,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V19.3';
+  const APP_VERSION = 'V19.4';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -1137,6 +1158,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
+    {ver:'V19.4',date:'2026-12-26',changes:['工具栏移至波形下方','仅显示 Azure Neural 就绪状态','分数和连读入口优化、增加三种录音样式']},
     {ver:'V19.3',date:'2026-12-26',changes:['波形处显示均分、紧凑评分与连读、点击轮换学习范围和语速、翻译多线路、剧本网址列表']},
     {ver:'V19.2',url:'./V19.2.html',date:'2026-12-26',changes:['当前句翻译优先返回、录音点按回放、提示移至底部、缩小原句字号']},
     {ver:'V19.1',url:'./V19.1.html',date:'2026-12-26',changes:['跟读左上松手取消，系统中断送评，放大无框声波']},
@@ -1382,6 +1404,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   function stopLoopReplayPlayer() {
     if (loopReplayPlayer) { try { loopReplayPlayer.onended=loopReplayPlayer.onerror=null;loopReplayPlayer.pause(); loopReplayPlayer.currentTime = 0; } catch {} loopReplayPlayer = null; }
   }
+  let latestScore194=null
   let scoring187=false
   function stopAllMedia() {
     sample188=null
@@ -1395,17 +1418,17 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     const cur = getCurrentTkItem();
     const btns = [$('tkBestBtn'), $('tkWebBestBtn')].filter(Boolean);
     btns.forEach(btn => {
-      if (!cur) { btn.classList.remove('has-best'); btn.textContent = '🏆 听最高'; return; }
+      if (!cur) { btn.classList.remove('has-best'); btn.textContent = '最新 —  ·  最高 —'; return; }
       const hasRec = bestAudioUrls.has(cur.key) || bestAudioMeta.has(cur.key);
       const sc = getFastBestScore(cur.key);
       btn.classList.toggle('has-best', Boolean(hasRec));
-      btn.textContent = hasRec ? `🏆 ${sc || '最高'}` : '🏆 听最高';
+      btn.innerHTML = `<span class="latest-score194" title="播放最新录音">最新 ${lastReplayKey===cur.key&&latestScore194!=null?latestScore194:'—'}</span><span class="best-score194" title="播放最高分录音">最高 ${hasRec?sc:'—'}</span>`;
     });
   }
 
   function clearScorePanel() {
     $('scoreCard').classList.remove('show');
-    $('waveScore193').classList.remove('show');
+    $('waveScore193').classList.remove('show','fading');
     $('scoreSttLine').classList.remove('show');
     $('scoreTipBox').classList.remove('show');
     $('scorePerfectPill').classList.remove('show');
@@ -1454,10 +1477,10 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   let recKey = '', recMaxTimer = null, lastReplayUrl = '', lastReplayKey = '';
   let recMode = 'score', hudAutoTimer = null, tipRotateTimer = null;
   let waveLastDraw = 0;
-  const WAVE_STYLES193=['波形','细波','圆点','边框']
+  const WAVE_STYLES193=['波形','细波','圆点','边框','脉冲','光柱','声环']
   let waveStyle193=loadLS('waveStyle193','波形')
   if(!WAVE_STYLES193.includes(waveStyle193))waveStyle193='波形'
-  function applyWaveStyle193(){document.body.dataset.waveStyle=waveStyle193;$('waveStyle193').textContent=waveStyle193;$('tkWebWaveStyle193').textContent=waveStyle193}
+  function applyWaveStyle193(){document.body.dataset.waveStyle=waveStyle193;$('waveStyle193').textContent='声效 · '+waveStyle193;$('tkWebWaveStyle193').textContent='声效 · '+waveStyle193}
   $('waveStyle193').onclick=e=>{e.stopPropagation();waveStyle193=WAVE_STYLES193[(WAVE_STYLES193.indexOf(waveStyle193)+1)%WAVE_STYLES193.length];saveLS('waveStyle193',waveStyle193);applyWaveStyle193()}
   $('tkWebWaveStyle193').onclick=$('waveStyle193').onclick
   applyWaveStyle193()
@@ -1750,7 +1773,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
         $('scoreSttLine').classList.remove('show')
         $('scoreWords').replaceChildren(...matched.map(w=>{const el=document.createElement('span');el.className='sw-item';el.textContent=w.Word;el.onclick=ev=>{ev.stopPropagation();$('scoreTipBox').textContent='「'+w.Word+'」'+Math.round(w.AccuracyScore)+' 分';$('scoreTipBox').classList.add('show')};return el}))
         $('scoreTipBox').classList.remove('show')
-        $('scoreCard').classList.add('show');setRecHud('off');showWaveScore193(score,true)
+        latestScore194=score; $('scoreCard').classList.add('show');setRecHud('off');showWaveScore193(score,true);updateBestBtnState()
         if(pref.viewMode==='tiktok')$('tkRoundPill').textContent='已暂停';return
       }
       const threshold189=mode188.masterAt??98
@@ -1807,7 +1830,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
           span.onclick = ev => { ev.stopPropagation(); tipBox.textContent = `「${w.Word}」：${s} 分 · ${reason}`; tipBox.classList.add('show');trySound188(w.Word,.72,span); };
           wordsEl.appendChild(span);
         });
-        $('scoreCard').classList.add('show');showWaveScore193(avgScore); updateBestBtnState();
+        latestScore194=avgScore;$('scoreCard').classList.add('show');showWaveScore193(avgScore); updateBestBtnState();
         const reducedLimit=repeats188(getCurrentTkItem())
         if(pref.viewMode==='tiktok')renderTiktokCard();else render(true)
         if(pref.viewMode==='list'){setRecHud('off');return}
@@ -1822,8 +1845,8 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   let waveScoreTimer193
   function showWaveScore193(score,reference=false){
     const el=$('waveScore193');clearTimeout(waveScoreTimer193)
-    el.textContent=(reference?'参考均分 ':'均分 ')+score;el.classList.add('show')
-    waveScoreTimer193=setTimeout(()=>el.classList.remove('show'),3600)
+    el.textContent=String(score);el.style.color=score>=85?'#31d6a5':score>=60?'#fbbf24':'#fb7185';el.classList.remove('fading');el.classList.add('show')
+    waveScoreTimer193=setTimeout(()=>el.classList.add('fading'),1200)
   }
   function playLatest192(e){
     if(e.target.closest('.sw-item,#scoreBest'))return
@@ -1849,8 +1872,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     ap.onended = () => { incrementReadCount(cur.key); stopBestPlayer(); setRecHud('off'); };
     ap.onerror = () => { stopBestPlayer(); setRecHud('off'); }; ap.play().catch(() => { if(bestPlayer!==ap)return;stopBestPlayer(); setRecHud('off'); });
   }
-  $('tkBestBtn').onclick = handlePlayBestBtn;
-  $('tkWebBestBtn').onclick = handlePlayBestBtn;
+  for(const id of ['tkBestBtn','tkWebBestBtn'])$(id).onclick=e=>{if(e.target.closest('.latest-score194'))playLatest192(e);else handlePlayBestBtn(e)};
 
   function openRateSheet() {
     mode188.ramp=false;saveLS('mode188',mode188)
@@ -2131,7 +2153,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
       sessionStorage.zhHint189='1'
       notice188('部分翻译未完成 · 点译文进度可启用备用翻译')
     }
-    const label=ready?'✓ 微软语音已全部加载好 '+total:status==='missing'?'未配置微软语音':!total?'暂无待加载语音':
+    const label=ready?'✓ Azure Neural':status==='missing'?'未配置微软语音':!total?'暂无待加载语音':
       status==='storage'?'存储受限 '+count+'/'+total:status==='retry'?'待重试 '+(total-count)+' 句':'微软加载 '+count+'/'+total
     for(const id of ['tkCacheBtn','tkWebCacheBtn','listCacheBtn','audio187']){
       const el=$(id);if(!el)continue
@@ -2269,7 +2291,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
       const ready=count===total&&!storageProblem187
       updateCacheBadgeUI(count,total,ready?'ready':storageProblem187?'storage':'retry')
       if(ready){
-        if(complete187!==sig||manual)notifyAudio187('✓ 微软语音已全部加载好（'+total+'/'+total+'）')
+        if($('audioNotice187'))$('audioNotice187').hidden=true
         complete187=sig;retry187=0
       }else{
         complete187=''
@@ -3721,7 +3743,7 @@ function tick186(add=true){
  $('time186').textContent='今日 '+clock186(seconds186[d]||0)+'　累计 '+clock186(onlineSec)
 }
 for(const ev of ['pointerdown','keydown','wheel'])document.addEventListener(ev,()=>activity186=Date.now(),true)
-$('tkWords').insertAdjacentHTML('afterend','<section id="lessonBar188" hidden><button type="button" id="coach186"></button><div id="playTips188"><button id="slow188">▷ 慢听</button><button id="normal188">▷ 原速</button><button id="expand188">分步练习 ›</button></div></section>')
+$('tkWords').insertAdjacentHTML('afterend','<section id="lessonBar188" hidden><button type="button" id="coach186"></button><div id="playTips188"><button id="expand188">分步练习 ›</button></div></section>')
 document.body.insertAdjacentHTML('beforeend','<dialog id="lesson186"><header><strong>连读与构词</strong><button class="btn" id="close186">完成</button></header><div id="detail186"></div></dialog>')
 if(IS_MOBILE){
  document.body.classList.add('app186')
@@ -3731,7 +3753,7 @@ if(IS_MOBILE){
  head.prepend($('tkExitBtn'),$('verBtnTk'))
  $('tkCountPill').after(Object.assign(document.createElement('button'),{id:'audio187',type:'button'}))
  $('audio187').onclick=e=>{e.stopPropagation();cacheAllAzureAudio(true)}
- head.append($('tkLoopBtn'),$('tkRateBtn'),$('tkBestBtn'),$('tkUndoBtn'),$('more186'),$('tools186'))
+ head.append($('tkLoopBtn'),$('tkRateBtn'),$('waveStyle193'),$('tkBestBtn'),$('tkUndoBtn'),$('more186'),$('tools186'))
  $('more186').onclick=()=>{$('tools186').hidden=!$('tools186').hidden}
  $('tools186').onclick=()=>{$('tools186').hidden=true}
  document.querySelector('.tk-card-meta').before($('tkGroupBar'))
@@ -4173,11 +4195,8 @@ function renderCoach188(item){
   }
   if(roots.length)line('本句构词 · '+roots[0]+'　'+roots188.get(roots[0]),'root188')
   const demo=best?best.phrase.join(' '):roots[0]
-  $('normal188').textContent=best?.more?'▷ 快读':'▷ 原速'
-  for(const [id,rate] of [['slow188',.75],['normal188',1]]){
-    const button=$(id)
-    button.onclick=e=>{e.stopPropagation();trySound188(rate===1&&best?.more&&/^(wanna|gonna|gotta|gimme|lemme|kinda|sorta|outta)$/.test(best.more)?best.more:demo,rate,button)}
-  }
+  coach.title='点击听连读示例，再点分步练习查看讲解'
+  coach.onclick=e=>{e.stopPropagation();trySound188(best?.more&&/^(wanna|gonna|gotta|gimme|lemme|kinda|sorta|outta)$/.test(best.more)?best.more:demo,.85,coach)}
 }
 function lessonOpen188(e){
   e.stopPropagation()
@@ -4209,7 +4228,7 @@ function lessonOpen188(e){
   for(const w of roots){add(w+'　'+roots188.get(w));listen(w,w,.8)}
   $('lesson186').showModal();$('lesson186').scrollTop=0
 }
-$('coach186').onclick=$('expand188').onclick=lessonOpen188
+$('expand188').onclick=lessonOpen188
 $('close186').onclick=()=>$('lesson186').close()
 $('lesson186').onkeydown=e=>e.stopPropagation()
 $('lesson186').onclose=()=>{

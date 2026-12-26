@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V19.5</title>
+<title>听力为王 V19.6</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -793,6 +793,10 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 #wavePositionRange195{width:100%}
 .report-chart195{width:100%;height:65px;display:block;background:var(--surface-2);border-radius:8px}
 #reportBody188 label input[type=number]{width:75px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);padding:5px}
+#scoreAdvice196{display:grid;gap:4px;padding-top:5px;border-top:1px solid var(--border);font-size:12px;color:var(--text)}
+#scoreAdvice196[hidden]{display:none}
+#scoreAdvice196 button{border:0;border-radius:8px;background:var(--tint188);color:var(--text);padding:6px 8px;text-align:left;cursor:pointer;font-size:12px}
+#scoreAdvice196 strong{color:var(--ink188)}
 #scoreCard .score-words{font-size:15px;font-weight:750;line-height:1.55}
 #scoreCard .sw-bad{color:#fb7185;background:#fb718522;border-radius:4px;padding:2px 3px}
 #scoreCard .sw-mid{color:#fbbf24;background:#fbbf2422;border-radius:4px;padding:2px 3px}
@@ -812,7 +816,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.5</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.6</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -875,7 +879,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V19.5</span>
+      <span class="ver-pill" id="verBtnTk">V19.6</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -896,7 +900,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.5</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.6</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -1023,7 +1027,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
             <span style="color:var(--warn)">🟡 欠佳(55~79)</span>
             <span style="color:var(--danger)">🔴 漏读/重偏(&lt;55)</span>
           </div>
-          <div id="scoreWords" class="score-words"></div>
+          <div id="scoreWords" class="score-words"></div><div id="scoreAdvice196" hidden></div>
           <div id="scoreTipBox" class="score-tip-box"></div>
         </div>
 
@@ -1104,7 +1108,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V19.5 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V19.6 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -1165,7 +1169,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V19.5';
+  const APP_VERSION = 'V19.6';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -1184,7 +1188,8 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V19.5',date:'2026-12-26',changes:['波形位置与样式可调、分数趋势、每日时长和高分目标','剧本自动标题、反馈与界面精简']},
+    {ver:'V19.6',date:'2026-12-26',changes:['逐词失分诊断与针对性跟读提示','真实进步即时反馈']},
+    {ver:'V19.5',url:'./V19.5.html',date:'2026-12-26',changes:['波形位置与样式可调、分数趋势、每日时长和高分目标','剧本自动标题、反馈与界面精简']},
     {ver:'V19.4',url:'./V19.4.html',date:'2026-12-26',changes:['工具栏移至波形下方','仅显示 Azure Neural 就绪状态','分数和连读入口优化、增加三种录音样式']},
     {ver:'V19.3',date:'2026-12-26',changes:['波形处显示均分、紧凑评分与连读、点击轮换学习范围和语速、翻译多线路、剧本网址列表']},
     {ver:'V19.2',url:'./V19.2.html',date:'2026-12-26',changes:['当前句翻译优先返回、录音点按回放、提示移至底部、缩小原句字号']},
@@ -1461,7 +1466,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     $('scoreCard').classList.remove('show');
     $('waveScore193').classList.remove('show','fading');
     $('scoreSttLine').classList.remove('show');
-    $('scoreTipBox').classList.remove('show');
+    $('scoreTipBox').classList.remove('show');$('scoreAdvice196').hidden=true;
     $('scorePerfectPill').classList.remove('show');
     $('scoreWeightPill').className = 'score-weight-pill';
     $('scoreCombo').classList.remove('show');
@@ -1856,7 +1861,14 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
           saveAllLocal(); pushSupabase(true);
         }
         $('scoreSub').textContent = isMulti ? winScores.map((s, idx) => `第${idx + 1}遍 ${s}`).join(' · ') : `仅按划词片段评分 · 准确度 ${avgScore} 分`;
-        $('scoreSub').textContent='只评划词 · '+(isMulti?$('scoreSub').textContent+' · ':'')+feedback188
+        $('scoreSub').textContent=feedback188+' · '+(isMulti?'多遍均分 · ':'')+'只评划词'
+        const gaps196=displayWords.map(w=>({word:w.Word,score:Math.max(0,Math.min(100,Number(w.AccuracyScore)||0)),error:w.ErrorType||'None',phonemes:w.Phonemes||[]})).sort((a,b)=>a.score-b.score).slice(0,3)
+        const advice196=gaps196.filter(x=>x.score<85).map(x=>{const p=x.phonemes.filter(p=>Number(p.AccuracyScore)<70).slice(0,2).map(p=>p.Phoneme).filter(Boolean);const action=x.error==='Omission'?'慢读并确认这个词完整发出':p.length?'先练 /'+p.join('、')+'/，再读整个词':x.score<55?'先听示范，放慢速度重读整个词':'放慢速度，听示范后重读整个词';return {word:x.word,score:x.score,action}})
+        const adviceBox196=$('scoreAdvice196');adviceBox196.replaceChildren()
+        if(advice196.length){const title=document.createElement('strong');title.textContent='本次距满分 '+(100-avgScore)+' 分 · 先练这 '+advice196.length+' 处';adviceBox196.append(title);for(const row of advice196){const button=document.createElement('button');button.type='button';button.textContent=row.word+' '+row.score+'分 · '+row.action+' ▷';button.onclick=e=>{e.stopPropagation();trySound188(row.word,.78,button)};adviceBox196.append(button)}}else adviceBox196.textContent='目标词表现稳定，下一遍保持节奏与连读。'
+        adviceBox196.hidden=false
+        if(avgScore<80&&advice196.length)notice188('先攻克 '+advice196[0].word+' · '+advice196[0].action)
+        else if(isNewBest&&avgScore>=90)notice188('新高分 '+avgScore+' · 已超过 90 分')
         const sttLine = $('scoreSttLine'), fullTranscript = nbest.Display || rawWords.map(w => w.Word).join(' ');
         if (showSttText && fullTranscript) { sttLine.textContent = `📝 完整转写：${fullTranscript}`; sttLine.classList.add('show'); } else sttLine.classList.remove('show');
         const wordsEl = $('scoreWords'), tipBox = $('scoreTipBox'); tipBox.classList.remove('show'); wordsEl.innerHTML = '';

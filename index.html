@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="听力为王 V19.1">
+<meta name="apple-mobile-web-app-title" content="听力为王 V19.2">
 <link rel="dns-prefetch" href="https://eastasia.stt.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V19.1</title>
+<title>听力为王 V19.2</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -596,6 +596,13 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 #playTips188 button:hover,#detail186 button:hover,#report188 .bank188 button:hover,.hearing188{background:var(--line188)!important}
 #time186{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
 #note188{position:fixed;bottom:calc(105px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:#123044;color:#effffe;border:1px solid #337474;border-radius:20px;padding:9px 16px;font:600 13px/1.5 system-ui;width:max-content;max-width:94vw;text-align:center}
+#tkStage .rec-hud{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:50%;max-width:90%;white-space:normal;text-align:center}
+.tk-overlay.web-tiktok .rec-hud{top:auto;bottom:12px}
+#tkCtxBox{font-size:12px;line-height:1.42;padding:7px 10px}
+#tkCtxZh{font-size:11px;line-height:1.38;margin-top:3px;padding-top:3px}
+.app186 #tkCtxBox{padding:7px 10px}
+#scoreCard.show{cursor:pointer}
+#scoreCard .sw-item,#scoreBest{cursor:pointer}
 body:has(.rec-hud.show) #note188,body:has(.rec-hud.show) #audioNotice187{visibility:hidden}
 #tkCtxBox{overflow-wrap:anywhere}
 #tkCtxZh{padding-right:79px;min-height:26px}
@@ -727,7 +734,7 @@ html:has(dialog[open]){overflow:hidden}
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.1</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.2</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -790,7 +797,7 @@ html:has(dialog[open]){overflow:hidden}
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V19.1</span>
+      <span class="ver-pill" id="verBtnTk">V19.2</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -811,7 +818,7 @@ html:has(dialog[open]){overflow:hidden}
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.1</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.2</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -928,7 +935,7 @@ html:has(dialog[open]){overflow:hidden}
               <span id="scoreWeightPill" class="score-weight-pill down">⚡ 权重 -35</span>
               <span id="scoreCombo" class="score-combo">📈 渐入佳境 Combo</span>
             </div>
-            <button id="scoreReplayBtn" class="score-replay-inline" type="button">听对比</button>
+
           </div>
           <div id="scoreSub" class="score-sub">准确 92 · 流利 88 · 完整 100</div>
           <div id="scoreSttLine" class="score-stt-line"></div>
@@ -1017,7 +1024,7 @@ html:has(dialog[open]){overflow:hidden}
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V19.1 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V19.2 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -1078,7 +1085,7 @@ html:has(dialog[open]){overflow:hidden}
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V19.1';
+  const APP_VERSION = 'V19.2';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -1090,14 +1097,15 @@ html:has(dialog[open]){overflow:hidden}
     '构词只从划词和对应原句选取',
     '按最近得分调整听读遍数，也可指定固定遍数',
     '可选渐进语速，最后回到原速',
-    '评分后对比示范和本次录音，最高分录音仍可单独播放',
+    '点评分卡播放本次录音，点最高分播放最佳录音',
     '薄弱词可回到原句练习，已掌握的句子穿插巩固',
     '点学习时长查看今天的报告，调整目标与训练设置',
     '分别查看原句译文和微软语音的加载进度'
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V19.1',date:'2026-12-26',changes:['跟读左上松手取消，系统中断送评，放大无框声波']},
+    {ver:'V19.2',date:'2026-12-26',changes:['当前句翻译优先返回、录音点按回放、提示移至底部、缩小原句字号']},
+    {ver:'V19.1',url:'./V19.1.html',date:'2026-12-26',changes:['跟读左上松手取消，系统中断送评，放大无框声波']},
     {ver:'V19.0',url:'./V19.0.html',date:'2026-12-26',changes:['加快跟读启动，实时声波，未读全显示参考分','导入剧本网址，收藏即看句下译文']},
     {ver:'V18.9',url:'./V18.9.html',date:'2026-12-26',changes:['手机读剧本，逐句收藏或划词入库，切换智能、全部、未掌握和已掌握','麦克风就绪提示，读整句只评划词，自动掌握分数可调','优先学自然口语，全库译文进度，修复深色列表底色']},
     {ver:'V18.8',url:'./V18.8.html',date:'2026-12-26',changes:['电脑空格短按播停、长按录音，完整跟读达 98 分自动掌握','英文下方学连读，构词只看本句','智能遍数、可选渐进语速、跟读对比、薄弱词和间隔复习','点击时长查看报告与目标，全库译文进度，← 掌握，/ 撤销']},
@@ -1431,14 +1439,17 @@ html:has(dialog[open]){overflow:hidden}
     history190[0]=Math.min(1,Math.log1p(Math.max(0,rms-.001)*180)/2.8)
     for(let i=0;i<bars.length;i++){
       const d=Math.abs(22-i)
-      bars[i].style.height=(3+97*history190[d]*(1-d/31))+'%'
+      bars[i].style.height=(2+98*history190[d]*Math.pow(1-d/23,1.8))+'%'
     }
   }
   function resetWaveBars() {
     history190.fill(0)
     const bars = $('recWaveBars')?.children;
     if (!bars) return;
-    for (let i = 0; i < bars.length; i++) bars[i].style.height = '6px';
+    for (let i = 0; i < bars.length; i++) {
+      const d=Math.abs((bars.length-1)/2-i)
+      bars[i].style.height=(2+4*Math.pow(1-d/((bars.length+1)/2),1.8))+'px'
+    }
   }
 
   function setRecHud(state, customText, autoHideMs) {
@@ -1685,7 +1696,17 @@ html:has(dialog[open]){overflow:hidden}
       if (windows.length >= 1) { winScores = windows.map(calcWordAvg); avgScore = Math.round(winScores.reduce((a, b) => a + b, 0) / winScores.length); peakScore = Math.max(...winScores); displayWords = windows[winScores.indexOf(peakScore)]; if (isMulti && winScores[winScores.length - 1] > winScores[0]) isCombo = true; }
       else {
         const matched=[...new Set(partial.filter(p=>p.word.ErrorType!=='Insertion'&&units189(nbest.Lexical||nbest.Display||data.DisplayText).includes(p.unit)).map(p=>p.word))]
-        clearScorePanel();setRecHud('off',matched.length?'未听全 · 参考 '+calcWordAvg(matched)+' 分 · '+matched.map(w=>w.Word).join(' ').slice(0,40):'请再读一次目标词',3600)
+        if(!matched.length)matched.push(...rawWords.filter(w=>Number.isFinite(Number(w.AccuracyScore??w.PronunciationAssessment?.AccuracyScore))).map(w=>({...w,AccuracyScore:Number(w.AccuracyScore??w.PronunciationAssessment?.AccuracyScore)})))
+        if(!matched.length){clearScorePanel();setRecHud('off','识别服务未返回评分，请重试',2400);return}
+        const score=calcWordAvg(matched)
+        $('scoreBadge').textContent=score+' 分 · 参考'
+        $('scoreBadge').className='score-badge '+(score>=80?'good':score>=60?'warn':'bad')
+        $('scoreBest').textContent='🏆 最高 '+getFastBestScore(lockedKey)
+        $('scoreSub').textContent='已识别 '+matched.length+' 个词 · 参考分不自动掌握'
+        $('scoreSttLine').classList.remove('show')
+        $('scoreWords').replaceChildren(...matched.map(w=>{const el=document.createElement('span');el.className='sw-item';el.textContent=w.Word;el.onclick=ev=>{ev.stopPropagation();$('scoreTipBox').textContent='「'+w.Word+'」'+Math.round(w.AccuracyScore)+' 分';$('scoreTipBox').classList.add('show')};return el}))
+        $('scoreTipBox').classList.remove('show')
+        $('scoreCard').classList.add('show');setRecHud('off')
         $('tkRoundPill').textContent='已暂停';return
       }
       const threshold189=mode188.masterAt??98
@@ -1745,7 +1766,7 @@ html:has(dialog[open]){overflow:hidden}
         $('scoreCard').classList.add('show'); updateBestBtnState();
         const reducedLimit=repeats188(getCurrentTkItem())
         renderTiktokCard()
-        if(mode188.compare)comparison188(lockedKey,reducedLimit)
+        if(false)comparison188(lockedKey,reducedLimit)
         else if(!follower185&&pref.tkAutoNext&&tkCurRound>=reducedLimit)tkLoadNext(true)
         else tkStartPlayCurrent(tkCurRound)
       }
@@ -1753,7 +1774,18 @@ html:has(dialog[open]){overflow:hidden}
     } catch { if(attempt===recSessionId&&playSessionId===scoreSession187)setRecHud('off', '评分失败', 3500); }
   }
 
-  $('scoreReplayBtn').onclick=e=>{e.stopPropagation();comparison188(current185(),tkTargetRepeats,false)}
+  function playLatest192(e){
+    if(e.target.closest('.sw-item,#scoreBest'))return
+    e.stopPropagation()
+    const key=current185()
+    if(key!==lastReplayKey||!lastReplayUrl)return
+    stopAllMedia();tkPaused=true
+    const ap=new Audio(lastReplayUrl);loopReplayPlayer=ap
+    ap.onended=ap.onerror=()=>{if(loopReplayPlayer===ap){stopLoopReplayPlayer();setRecHud('off')}}
+    ap.play().catch(()=>{if(loopReplayPlayer===ap){stopLoopReplayPlayer();setRecHud('off','录音播放失败',1800)}})
+  }
+  $('scoreCard').addEventListener('click',playLatest192)
+  $('scoreBest').addEventListener('click',handlePlayBestBtn)
 
   async function handlePlayBestBtn(e) {
     e.stopPropagation(); const cur = getCurrentTkItem(); if (!cur) return;
@@ -1878,10 +1910,10 @@ html:has(dialog[open]){overflow:hidden}
         if(validZh188(result))return result
       }catch{}finally{abort.abort()}
     }
-    if(!mode188.backup)return (await primary())||""
+    if(!mode188.backup)return (await primary())||''
     const valid=async p=>{const z=await p;if(!validZh188(z))throw Error();return z}
     let timer
-    try{return await Promise.any([valid(primary()),valid(new Promise(resolve=>{timer=setTimeout(()=>resolve(backupZh189(clean)),450)}))])}
+    try{return await Promise.any([valid(primary()),valid(new Promise(resolve=>{timer=setTimeout(()=>resolve(backupZh189(clean)),80)}))])}
     catch{return ''}finally{clearTimeout(timer)}
   }
   async function ensureZhTranslation(text,ready){
@@ -1908,9 +1940,6 @@ html:has(dialog[open]){overflow:hidden}
     el.onclick=e=>{
       if(readZh188(t)||!el.classList.contains('retry188'))return
       e.stopPropagation()
-      if(mode188.backup===undefined&&confirm('开启备用翻译？Google 响应慢时会将待译英文发送到 MyMemory。取消可继续手动补充。')){
-        mode188.backup=true;saveLS('mode188',mode188);queueZh188(true);ensureZhTranslation(t);return
-      }
       if(confirm('要直接补充中文吗？选“取消”会重新翻译。')){
         const z=prompt('输入这句话的中文意思')?.trim()
         if(validZh188(z))fillZh188(t,z)
@@ -1918,7 +1947,7 @@ html:has(dialog[open]){overflow:hidden}
       }
       zhFail188.delete(key);bindZh188(el,t);ensureZhTranslation(t)
     }
-    if(!value&&!blocked&&(el.id==='tkCtxZh'&&pref.viewMode==='tiktok'||pref.viewMode==='list'&&el.id!=='tkCtxZh'&&zhPending.size<3))ensureZhTranslation(t)
+    if(!value&&!blocked&&(el.id==='tkCtxZh'||pref.viewMode==='list'&&zhPending.size<3||el.classList.contains('sub190')))ensureZhTranslation(t)
   }
   function inputs189(it){
     const inputs=[context188(it),getSpokenSingle(it),...(Array.isArray(it.contexts)?it.contexts:[])]
@@ -1960,7 +1989,7 @@ html:has(dialog[open]){overflow:hidden}
     return ''
   }
   $('backup189').onchange=e=>{
-    mode188.backup=e.target.checked;saveLS('mode188',mode188)
+    mode188.backup=e.target.checked;saveLS('backupOptOut192',!e.target.checked);saveLS('mode188',mode188)
     if(mode188.backup)queueZh188(true)
   }
   $('closeZh189').onclick=()=>$('translation189').close()
@@ -2951,7 +2980,7 @@ html:has(dialog[open]){overflow:hidden}
       if(e.cancelable&&!e.target.closest('button,a,input,select,.overflow188'))e.preventDefault()
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; maxRight = 0; maxLeft = 0; moved = false; longGestureLocked = false;
       warmInput189();card.classList.add('dragging'); clearTimeout(longT);
-      longT = setTimeout(() => { if (!moved) { longGestureLocked = true; startRec(); } }, 145);
+      longT = setTimeout(() => { if (!moved) { longGestureLocked = true; startRec(); } }, 100);
     }, { passive: false });
     stage.addEventListener('touchmove', e => {
       if(e.target.closest('#lessonBar188,#tkGroupBar,#scoreCard,#audio187,#tkCtxZh,#zh188'))return
@@ -3376,7 +3405,7 @@ html:has(dialog[open]){overflow:hidden}
         press.sid=recSessionId
         setRecHud('rec','准备麦克风 · 松开结束')
       }
-    },145)
+    },100)
   }
   window.addEventListener('keyup',e=>{
     if(space188&&(e.code==='Space'||e.key===' ')){e.preventDefault();releaseSpace188()}
@@ -3487,10 +3516,10 @@ function progress184(event,key){
 }
 function setup184(){
  document.body.classList.add('desk184')
- $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V19.0</button>')
+ $('tkWebNav').insertAdjacentHTML('beforeend','<button class="nav-item" id="back184">↶ 本机回退 V19.1</button>')
  $('tkWebUndoBtn').insertAdjacentHTML('afterend','<button class="btn" id="day184" title="学习记录与显示设置"></button>')
- document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V19.0</button></dialog>')
- $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V19.0.html')}
+ document.body.insertAdjacentHTML('beforeend','<div id="help184" hidden></div><dialog id="prefs184"><button id="close184" style="float:right">关闭 ×</button><h3>今日练习</h3><div id="summary184"></div><div id="week184"></div><label><input id="colors184" type="checkbox"> 整句随次数变色</label><label><input id="quiet184" type="checkbox"> 关闭成就动效与提醒</label><label><input id="tips184" type="checkbox"> 关闭悬停精讲</label><button id="restore184">↶ 本机回退 V19.1</button></dialog>')
+ $('back184').onclick=$('restore184').onclick=()=>{location.assign('./V19.1.html')}
  $('day184').onclick=()=>{progress184();$('prefs184').showModal()}
  $('close184').onclick=()=>$('prefs184').close()
  $('prefs184').onkeydown=e=>e.stopPropagation()
@@ -3670,7 +3699,8 @@ function notice188(text){
   display()
 }
 const plan188=loadLS('practice188',{items:{},days:{},words:{}})
-const mode188=Object.assign({smart:true,ramp:false,compare:true,review:true,weak:true,awards:true,coach:true,goal:15},loadLS('mode188',{}))
+const mode188=Object.assign({smart:true,ramp:false,compare:false,backup:true,review:true,weak:true,awards:true,coach:true,goal:15},loadLS('mode188',{}))
+if(!loadLS('backupOptOut192',false))mode188.backup=true
 const savePlan188=()=>saveLS('practice188',plan188)
 const DAY188=86400000
 function daily188(){
@@ -3898,7 +3928,7 @@ function displayReport188(){
   line('只评完整划词，多读原句不扣分。重复时取完整各遍的平均分。','small')
   const rules=line('','details')
   line('查看录音、评分和播放规则','summary',rules)
-  line('长按 0.145 秒，看到“可以说了”再开口。松开送评，手机最长 60 秒，电脑 10 秒。左上滑松手取消，右滑可看转写。','p',rules)
+  line('长按 0.1 秒，看到“可以说了”再开口。松开送评，手机最长 60 秒，电脑 10 秒。左上滑松手取消，右滑可看转写。','p',rules)
   line('静音、置信度过低、没读全均不计入成绩，部分命中可看参考分。按微软对目标词的准确度取平均，多遍时保留最高分对应的整段录音。','p',rules)
   line('达到设定分数自动掌握，低分不取消掌握。仅练未掌握时，达标直接移出本轮。','p',rules)
   line('智能遍数按最近一次得分调整。低于 60 分听 15 遍，60 起听 12 遍，80 起听 8 遍，90 起听 5 遍，95 起听 3 遍，98 起听 2 遍。已掌握听 2 至 3 遍。','p',rules)

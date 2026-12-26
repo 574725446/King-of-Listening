@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V19.7</title>
+<title>听力为王 V19.8</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -836,7 +836,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.7</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V19.8</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -899,7 +899,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V19.7</span>
+      <span class="ver-pill" id="verBtnTk">V19.8</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -920,7 +920,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.7</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V19.8</span>
       </div>
       <div class="nav-stats-grid">
         <div class="nav-stat-box unm" data-stat-type="unmastered" title="点击查看未掌握列表"><span class="lbl">未掌握</span><span class="val" id="navStatUnm">0</span></div>
@@ -965,7 +965,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     </aside>
 
     <div id="tkStage" class="tk-stage">
-      <div id="scoreTrend195" aria-label="当前句子的历次语音分数"><span id="scoreTrendLabel197">本句暂无评分</span><svg viewBox="0 0 320 82" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div id="scoreTrend195" aria-label="当前句子的本次与此前最高语音分数"><span id="scoreTrendLabel197">本句暂无评分</span><svg viewBox="0 0 320 82" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       <div id="tkAmbientGlow" class="tk-ambient-glow" aria-hidden="true"></div>
       <div class="rec-inner-glow" aria-hidden="true"></div>
       <div class="rec-frame-overlay" aria-hidden="true"></div>
@@ -1131,7 +1131,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V19.7 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V19.8 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -1192,7 +1192,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V19.7';
+  const APP_VERSION = 'V19.8';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 10000;
@@ -1211,7 +1211,8 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V19.7',date:'2026-12-26',changes:['手机反馈入口、控件说明、单句分数曲线','分数五秒消失、每日目标入口']},
+    {ver:'V19.8',date:'2026-12-26',changes:['同次录音各遍同屏显示与平均分、历史仅以最高分比较']},
+    {ver:'V19.7',url:'./V19.7.html',date:'2026-12-26',changes:['手机反馈入口、控件说明、单句分数曲线','分数五秒消失、每日目标入口']},
     {ver:'V19.6',url:'./V19.6.html',date:'2026-12-26',changes:['逐词失分诊断与针对性跟读提示','真实进步即时反馈']},
     {ver:'V19.5',url:'./V19.5.html',date:'2026-12-26',changes:['波形位置与样式可调、分数趋势、每日时长和高分目标','剧本自动标题、反馈与界面精简']},
     {ver:'V19.4',url:'./V19.4.html',date:'2026-12-26',changes:['工具栏移至波形下方','仅显示 Azure Neural 就绪状态','分数和连读入口优化、增加三种录音样式']},
@@ -1465,9 +1466,10 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   function renderScoreTrend195(){
     const el=$('scoreTrend195');if(!el)return
     el.hidden=loadLS('hideScoreTrend195',false)
-    const key=getCurrentTkItem()?.key,rows=scoreHistory195.filter(row=>row.key===key).slice(-12)
+    const key=getCurrentTkItem()?.key,history=scoreHistory195.filter(row=>row.key===key)
+    const rows=history.length>1?[{score:Math.max(...history.slice(0,-1).map(row=>Number(row.score)))},history.at(-1)]:history
     const svg=el.querySelector('svg'),label=$('scoreTrendLabel197')
-    if(label)label.textContent=rows.length?`本句 ${rows.length} 次 · ${rows.at(-1).score} 分`:'本句暂无评分'
+    if(label)label.textContent=history.length>1?`此前最高 ${rows[0].score} 分 · 本次 ${rows[1].score} 分`:rows.length?`本次 ${rows[0].score} 分`:'本句暂无评分'
     if(!svg)return
     svg.replaceChildren()
     if(rows.length<2)return

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://eastasia.stt.speech.microsoft.com" crossorigin>
 <link rel="dns-prefetch" href="https://eastasia.tts.speech.microsoft.com">
 <link rel="preconnect" href="https://eastasia.tts.speech.microsoft.com" crossorigin>
-<title>听力为王 V20.7</title>
+<title>听力为王 V20.8</title>
 <style>
 :root{
   --bg:#f4f6fa;--surface:#ffffff;--surface-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
@@ -534,7 +534,7 @@ body:not(.dark) .tk-pause-badge{color:rgba(15,23,42,.38);filter:drop-shadow(0 4p
 .ver-card-list li{margin:2px 0}
 .opt-id{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:6px;background:var(--accent);color:#fff;font-family:ui-monospace,monospace;font-size:11px;font-weight:800;flex-shrink:0}
 
-/* V20.7 手机反馈、目标入口和评分曲线 */
+/* V20.8 手机反馈、目标入口和评分曲线 */
 #readerFeedback200{position:absolute;right:12px;bottom:62px;z-index:5;width:38px;height:38px;border:0;border-radius:50%;background:#20bfa9;color:white;font-size:20px;box-shadow:0 4px 12px #0005}#feedbackFab199{display:block;position:fixed;right:13px;bottom:calc(83px + env(safe-area-inset-bottom,0px));z-index:10020;width:42px;height:42px;border:0;border-radius:50%;background:#20bfa9;color:#fff;box-shadow:0 6px 20px #0005;font-size:21px}
 #feedbackFab199{display:block}#reader189[open]~#feedbackFab199{z-index:10020}
 #feedback199{margin:auto;width:min(90vw,430px);max-height:70dvh;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);padding:17px}
@@ -845,6 +845,26 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 #scoreTrend195 .plot button:after{width:var(--dot);height:var(--dot);background:var(--color)}
 #scoreTrend195 .plot button[aria-pressed=true]:after{outline:3px solid #f59e0b}
 #size205{margin:auto;background:#17263a;color:white;border:0;border-radius:18px;padding:20px}
+</style><style>
+@media(min-width:800px){
+ #tkWebNav{gap:8px;padding:14px 12px;scrollbar-width:thin}
+ #tkWebNav .nav-stats-grid{gap:4px;padding:6px;border-radius:14px;background:color-mix(in srgb,var(--muted) 8%,transparent)}
+ #tkWebNav .nav-stat-box{display:flex;align-items:center;flex-direction:row;justify-content:space-between;gap:4px;background:transparent;border:none;padding:7px 5px;min-height:0}
+ #tkWebNav .nav-stat-box:hover,#tkWebNav .nav-item:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+ #tkWebNav .nav-stat-box .lbl:after{content:none}
+ #tkWebNav .nav-stat-box .val{font-variant-numeric:tabular-nums}
+ #tkWebNav .nav-item{font-size:13px;padding:8px 12px;border-radius:10px}
+ #tkWebNav .nav-act-btn{min-height:34px;padding:7px 3px;border-radius:10px}
+ #tkWebNav #wordSwitch{border-radius:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+ #tkWebNav #navMore{font-size:12px;background:transparent;color:var(--muted)}
+ #tkWebNav:has(#navMore[aria-expanded=false]) :is(#navTiktokBtn,#navListBtn,#navAddBtn,.nav-help-row){display:none}
+ #tkWebNav:not(.wordsOpen):has(#navMore[aria-expanded=false]) #navSearchBtn{order:0}
+ body #recWaveDock.rec-wave-dock{width:var(--wave208,54vw)!important;max-width:94vw!important}
+ body #recWaveDock #recWaveBars{width:100%!important;max-width:none!important;justify-content:space-between}
+ body #recWaveDock #recWaveBars span{min-width:0}
+}
+#waveWidth208{display:block;width:100%;margin:12px 0 20px}
+@media(max-width:799px){#waveLabel208{display:none}}
 </style></head>
 <body>
 
@@ -853,7 +873,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <div class="top-bar">
       <div class="top-left">
         <h1>🎧 听力为王</h1>
-        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V20.7</span>
+        <span class="ver-pill" id="verBtnList" title="点击自动检查并更新到最新版">V20.8</span>
         <span id="totalItemsBadge" class="stat-pill">未掌握 0 / 已掌握 0 / 总 0 / 已删 0</span>
         <span id="listOnlineBadge" class="stat-pill">⏱ 0m</span>
         <span id="listTotalReadsBadge" class="stat-pill">🔊 总 0</span>
@@ -917,7 +937,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <div class="tk-top">
     <div class="tk-top-left">
       <button id="tkExitBtn" class="btn">📋 列表</button>
-      <span class="ver-pill" id="verBtnTk">V20.7</span>
+      <span class="ver-pill" id="verBtnTk">V20.8</span>
       <span id="tkTotalReadsPill" class="stat-pill">🔊 总 0</span>
       <span id="tkPoolBadge" class="tk-pool-badge">🔥 攻坚</span>
       <button id="tkCacheBtn" class="cache-pill" title="微软语音快读缓存，点击立即预热">⚡ 缓存 0/0</button>
@@ -938,7 +958,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
     <aside class="tk-web-nav" id="tkWebNav">
       <div class="tk-web-brand">
         <h2>🎧 听力为王</h2>
-        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V20.7</span>
+        <span class="ver-pill" id="verBtnWeb" title="点击自动检查并更新到最新版">V20.8</span>
       </div>
       <button type="button" class="btn" id="wordSwitch" aria-expanded="false" aria-controls="wordRows">单词列表</button>
       <div id="wordRows" hidden></div>
@@ -1127,7 +1147,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <small>本机没有译文且 Google 等待超过 0.45 秒时，把待译英文发给 MyMemory。服务有用量限制，含隐私内容的句库建议保持关闭。已有译文随句库同步。</small>
   <button class="btn primary" id="retryZh189">重试未完成项</button><button class="btn" id="closeZh189">完成</button>
 </dialog>
-<dialog id="wavePosition195" aria-label="调整波形位置"><p>波形位置</p><input id="wavePositionRange195" type="range" min="8" max="75" value="22"><button id="closeWavePosition195" class="btn">完成</button></dialog>
+<dialog id="wavePosition195" aria-label="调整波形位置"><p>波形位置</p><input id="wavePositionRange195" type="range" min="8" max="75" value="22"><label id="waveLabel208">录音波形宽度 <output id="waveValue208"></output><input type="range" id="waveWidth208" min="20" max="94" step="1"></label><button id="closeWavePosition195" class="btn">完成</button></dialog>
 <dialog id="feedback199" aria-label="手机反馈"><header><b>下次改进建议</b><button type="button" class="btn" id="closeFeedback199">完成</button></header><textarea id="feedbackText199" placeholder="写下希望改进的地方，离线时自动排队" rows="7"></textarea><small id="draftState" role="status"></small><details id="pair205"><summary>配对 Mac（首次使用）</summary><input type="password" id="code205" autocomplete="off" placeholder="粘贴 Mac 配对码"><button class="btn" id="pairBtn205">保存</button></details><p id="feedbackStatus199">首次使用请配对 Mac。离线反馈会在恢复联网后发送。</p><button type="button" class="btn primary" id="send202">发送到 Codex 对话</button> <button class="btn" id="copyFeedback199">复制反馈</button></dialog>
 <button type="button" id="feedbackFab199" title="写下改进建议">✎</button><button type="button" id="goalBar199" title="点此设置达标分数和目标条数"><span id="dailyScoreLabel199">今日 90 分以上 0/50 条 · 点此设置</span><span class="daily-score-track199" hidden><span id="dailyScoreBar199"></span></span></button>
 <dialog id="report188" aria-label="学习报告与训练设置"><header><b>今日学习 · 本机</b><button type="button" class="btn" id="closeReport188">完成</button></header><div id="reportBody188"></div></dialog>
@@ -1151,7 +1171,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 
 <div id="changelogModal" class="modal-mask">
   <div class="modal-box">
-    <h3 class="modal-title">📜 听力为王 V20.7 · 版本管理（点空白处关闭）</h3>
+    <h3 class="modal-title">📜 听力为王 V20.8 · 版本管理（点空白处关闭）</h3>
     <div class="ver-check-box">
       <span id="verCheckText">正在自动检测线上最新版本...</span>
     </div>
@@ -1212,7 +1232,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V20.7';
+  const APP_VERSION = 'V20.8';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 60000;
@@ -1231,7 +1251,8 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V20.7',date:'2026-12-28',changes:['跨设备反馈同步与清空保护','已配对反馈转入 Codex 对话']},
+    {ver:'V20.8',date:'2026-12-28',changes:['网页左栏精简、录音波形宽度可调']},
+    {ver:'V20.7',url:'./V20.7.html',date:'2026-12-28',changes:['跨设备反馈同步与清空保护','已配对反馈转入 Codex 对话']},
     {ver:'V20.6',url:'./V20.6.html',date:'2026-12-28',changes:['每次录音独立展示逐遍成绩和平均分','重练只更新选中节点']},
     {ver:'V20.5',url:'./V20.5.html',date:'2026-12-28',changes:['折线图重练与外观设置','点击分数调字号、反馈离线排队']},
     {ver:'V20.4',url:'./V20.4.html',date:'2026-12-28',changes:['一次录音连续朗读逐遍评分，最长60秒']},
@@ -1741,6 +1762,13 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   applyWaveStyle193()
   function setWavePosition195(v){const n=Math.max(8,Math.min(75,Number(v)||22));document.documentElement.style.setProperty('--wave-top195',n+'%');saveLS('waveTop195',n)}
   setWavePosition195(loadLS('waveTop195',22))
+  function waveWidth208(n){
+    $('waveWidth208').value=n
+    $('waveValue208').textContent=n+'%'
+    document.documentElement.style.setProperty('--wave208',n+'vw')
+  }
+  waveWidth208(loadLS('waveWidth208',54))
+  $('waveWidth208').oninput=e=>{waveWidth208(e.target.value);saveLS('waveWidth208',Number(e.target.value))}
   function openWavePosition195(e){e.stopPropagation();const d=$('wavePosition195');$('wavePositionRange195').value=loadLS('waveTop195',22);d.showModal()}
   $('wavePositionBtn195').onclick=$('tkWebWavePosition195').onclick=openWavePosition195
   $('scoreTrendMobile195').onclick=$('scoreTrendToggle195').onclick=e=>{e.stopPropagation();saveLS('hideScoreTrend195',!loadLS('hideScoreTrend195',true));renderScoreTrend195()}
@@ -3765,7 +3793,7 @@ let pushTimer=null
     if(pref.viewMode==='list'&&isPlaying)requestAnimationFrame(()=>{const card=$('listWrap').querySelector('.item-card.speaking');card?.scrollIntoView({block:'center',behavior:'smooth'})});
   }
 
-  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V20.7 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
+  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V20.8 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
   async function openVersionModalAndAutoUpdate() { renderVersionModalContent(`当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`); try { const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' }); const html = await res.text(); const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/); const remoteVer = m ? m[1] : APP_VERSION; if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`); } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); } }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   ['tkCacheBtn', 'tkWebCacheBtn', 'listCacheBtn'].forEach(id => { $(id).onclick = e => { e.stopPropagation(); cacheAllAzureAudio(true); }; });

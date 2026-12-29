@@ -1155,7 +1155,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   <div class="readTools189"><select aria-label="跳转场景" id="scene189" class="sel"><option>选择场景</option></select>
     <span id="position189"></span><a id="origin189" target="_blank" rel="noopener noreferrer" href="https://fangj.github.io/friends/season/0102.html">原网页 ↗</a>
   </div>
-  <form id="source190"><input id="url190" type="url" required placeholder="粘贴剧本网址 · https://" aria-label="剧本网址"><button class="btn primary">导入</button></form><div id="sources193"><select id="savedScripts193" aria-label="已保存剧本"></select><button type="button" class="btn" id="deleteScript193">删除当前网址</button></div>
+  <form id="topic216" style="padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="topicName216">主题口语</label> <select id="topicName216" class="sel"><option value="trade">外贸常用口语 · 20 条</option></select> <button class="btn primary">打开主题剧本</button><small style="display:block">当前提供内置外贸主题。其他主题实时生成尚未接入文本生成服务。</small></form><form id="source190"><input id="url190" type="url" required placeholder="粘贴剧本网址 · https://" aria-label="剧本网址"><button class="btn primary">导入</button></form><div id="sources193"><select id="savedScripts193" aria-label="已保存剧本"></select><button type="button" class="btn" id="deleteScript193">删除当前网址</button></div>
   <main id="script189"  lang="en" tabindex="0"></main><button type="button" id="readerFeedback200" title="写下改进建议">✎</button>
   <footer><span id="status189" role="status">点 ＋ 收整句，也可以长按选词收藏</span>
     <button id="collect189" class="btn primary" hidden>收选词</button></footer>
@@ -1257,7 +1257,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V21.5';
+  const APP_VERSION = 'V21.6';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 60000;
@@ -1276,8 +1276,9 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
-    {ver:'V21.5',date:'2026-12-29',changes:['网页和手机每个版本首次自动弹出更新导航','SSS 入口和本机歌曲同步限制明确显示']},
-    {ver:'V21.4',date:'2026-12-29',changes:['背景音乐仅在自动示范朗读时播放，录音、评分和录音回放时静音']},
+    {ver:'V21.6',date:'2026-12-29',changes:['划词与重新组词保留完整原句','连续朗读评分保留零分词并修正遍数上限','剧本新增外贸主题 20 条口语，可划词收藏']},
+    {ver:'V21.5',url:'./V21.5.html',date:'2026-12-29',changes:['网页和手机每个版本首次自动弹出更新导航','SSS 入口和本机歌曲同步限制明确显示']},
+    {ver:'V21.4',url:'./V21.4.html',date:'2026-12-29',changes:['背景音乐仅在自动示范朗读时播放，录音、评分和录音回放时静音']},
     {ver:'V21.3',url:'./V21.3.html',date:'2026-12-29',changes:['严重失分词显示完整美式音标','SSS 背景播放和音量控制','桌面与手机都能打开 SSS']},
     {ver:'V21.2',url:'./V21.2.html',date:'2026-12-28',changes:['选词组合、SSS 本地播放、剧本自动保存']},
     {ver:'V21.1',url:'./V21.1.html',date:'2026-12-28',changes:['选词组合 · 从短到长','反馈手动汇总']},
@@ -1758,7 +1759,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
       const err=w.ErrorType||w.PronunciationAssessment?.ErrorType||'None'
       const score=Number(w.AccuracyScore??w.PronunciationAssessment?.AccuracyScore)
       if(err==='Omission'){parts.push({unit:'',word:null});continue}
-      if(!Number.isFinite(score)||score<=0||score>100){parts.push({unit:'',word:null});continue}
+      if(!Number.isFinite(score)||score<0||score>100){parts.push({unit:'',word:null});continue}
       const row={...w,ErrorType:err,AccuracyScore:score}
       for(const unit of units189(w.Word))parts.push({unit,word:row})
     }
@@ -1769,7 +1770,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
       }
       return n
     }
-    const max=countFull(speech)
+    const max=Math.max(countFull(speech),countFull(parts.map(p=>p.unit)))
     for(let i=0;i<=parts.length-len&&windows.length<max;i++){
       if(!target.every((w,j)=>parts[i+j].unit===w))continue
       if(parts[i-1]?.word===parts[i].word||parts[i+len]?.word===parts[i+len-1].word)continue
@@ -2152,7 +2153,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
           if(nextBefore188&&nextBefore188!==lockedKey&&!tkForwardStack.length)tkForwardStack.push(nextBefore188)
           saveAllLocal(); pushSupabase(true,true);
         }
-        $('scoreSub').textContent=feedback188+' · '+(isMulti?'多遍均分 · ':'')+'只评划词'
+        $('scoreSub').textContent=feedback188+' · 已确认 '+windows.length+' 遍 · '+(expected204>windows.length?'部分朗读未取得完整逐词分数 · ':'')+'只评划词'
         const gaps196=displayWords.map(w=>({word:w.Word,score:Math.max(0,Math.min(100,Number(w.AccuracyScore)||0)),error:w.ErrorType||'None',phonemes:w.Phonemes||[]})).sort((a,b)=>a.score-b.score).slice(0,3)
         const advice196=gaps196.filter(x=>x.score<85).map(x=>{const p=x.phonemes.filter(p=>Number(p.AccuracyScore)<70).slice(0,2).map(p=>p.Phoneme).filter(Boolean);const fullIpa=ipaWord188(x.word);const action=x.error==='Omission'?'慢读并确认这个词完整发出':p.length?'先练 /'+p.join('、')+'/，再读整个词':x.score<55?'先听示范，放慢速度重读整个词':'放慢速度，听示范后重读整个词';return {word:x.word,score:x.score,action,fullIpa}})
         const adviceBox196=$('scoreAdvice196');adviceBox196.replaceChildren()
@@ -3509,7 +3510,7 @@ let pushTimer=null
   document.addEventListener('mouseup', e => {
     if (IS_MOBILE || document.querySelector('dialog[open]') || e.target?.closest?.('input, textarea, button, .modal-box, .rh, .tk-group-bar, .tk-peek-link, #scoreCard')) return;
     const anchorKey = pref.viewMode === 'tiktok' ? (getCurrentTkItem()?.key || '') : (e.target?.closest?.('.item-card')?.dataset?.key || '');
-    setTimeout(() => { const pure = (window.getSelection()?.toString() || '').trim().replace(/[;；\s]+$/g, '').trim(); if (!pure || !/[A-Za-z]/.test(pure) || pure.length < 2 || pure.length > 80) return; const phrase = repeat3x(pure), key = normalize(phrase), now = Date.now(); if (anchorKey === key) return; pushHistory(`划词「${pure}」`); let gid = ''; if (anchorKey && stats[anchorKey]) { gid = stats[anchorKey].groupId || `grp_${anchorKey.slice(0, 12)}_${now}`; stats[anchorKey].groupId = gid; } stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [pure] }; delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure); if (pref.viewMode === 'list') render(true); else { const active = practice188(); const idx = active.findIndex(x => x.key === key); if (idx >= 0) tkPos = idx; renderTiktokCard(); } scheduleBgCacheAll(1200); showToast(`✨ 已划词成组：${pure}`); }, 60);
+    setTimeout(() => { const pure = (window.getSelection()?.toString() || '').trim().replace(/[;；\s]+$/g, '').trim(); if (!pure || !/[A-Za-z]/.test(pure) || pure.length < 2 || pure.length > 80) return; const phrase = repeat3x(pure), key = normalize(phrase), now = Date.now(); if (anchorKey === key) return; pushHistory(`划词「${pure}」`); let gid = ''; if (anchorKey && stats[anchorKey]) { gid = stats[anchorKey].groupId || `grp_${anchorKey.slice(0, 12)}_${now}`; stats[anchorKey].groupId = gid; } stats[key] = { text: phrase, originalText: phrase, count: stats[key]?.count || 0, addedAt: now, last: now, mastered: false, archived: false, weight: 150, groupId: gid, contexts: [anchorKey&&stats[anchorKey]?context188(stats[anchorKey]):pure] }; delete deletedMap[key]; saveAllLocal(); pushSupabase(true); ensureZhTranslation(pure); if (pref.viewMode === 'list') render(true); else { const active = practice188(); const idx = active.findIndex(x => x.key === key); if (idx >= 0) tkPos = idx; renderTiktokCard(); } scheduleBgCacheAll(1200); showToast(`✨ 已划词成组：${pure}`); }, 60);
   });
 
   /* ================= 网页端专属：空白区完整鼠标手势（彻底杜绝双击误框选）+ 卡片内单击播停 ================= */
@@ -3830,7 +3831,7 @@ let pushTimer=null
     if(pref.viewMode==='list'&&isPlaying)requestAnimationFrame(()=>{const card=$('listWrap').querySelector('.item-card.speaking');card?.scrollIntoView({block:'center',behavior:'smooth'})});
   }
 
-  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V21.5 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
+  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V21.6 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
   async function openVersionModalAndAutoUpdate() { renderVersionModalContent(`当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`); try { const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' }); const html = await res.text(); const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/); const remoteVer = m ? m[1] : APP_VERSION; if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`); } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); } }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   ['tkCacheBtn', 'tkWebCacheBtn', 'listCacheBtn'].forEach(id => { $(id).onclick = e => { e.stopPropagation(); cacheAllAzureAudio(true); }; });
@@ -4926,6 +4927,7 @@ $('pair211').onclick=e=>{
       const now=Date.now()
       stats[key]={text:phrase,originalText:phrase,count:0,addedAt:now,last:now,mastered:false,archived:false,weight:150,contexts:[context]}
     }
+    if(!(stats[key].contexts||[]).includes(context)){stats[key].contexts=[context,...(stats[key].contexts||[])];stats[key].last=Date.now()}
     const group=stats[item.key].groupId||stats[key].groupId||Date.now()
     stats[item.key].groupId=group
     const previousGroup=stats[key].groupId
@@ -5061,6 +5063,22 @@ function parse189(html){
   sections189=sections;scene189.replaceChildren(...options);script189.replaceChildren(frag)
   loaded189=true
 }
+const trade216=[
+"Could you send me your latest catalog?", "Which products are you interested in?", "Could you give us a quote for five hundred units?", "Does that price include shipping?", "What's your minimum order quantity?", "Can we start with a trial order?", "Could you send us a sample first?", "Is the sample fee refundable?", "Can you customize the packaging?", "Could you print our logo on the product?", "How long is your production lead time?", "When can you have the order ready?", "What payment terms do you offer?", "Would you accept a thirty percent deposit?", "Could you offer a better price for a larger order?", "Let's confirm the specifications before we proceed.", "Please send us the pro forma invoice.", "Could you share the tracking number?", "Some items arrived damaged. How can we resolve this?", "We look forward to doing more business with you."
+]
+$('topic216').onsubmit=e=>{
+  e.preventDefault();savePosition189();progress190='topic216:trade'
+  script189.replaceChildren();sections189=[];scene189.replaceChildren(new Option('外贸常用口语','0'))
+  trade216.forEach((text,i)=>{
+    const row=document.createElement('article');row.className='line189'
+    const span=document.createElement('span');span.className='utter189';span.textContent=text
+    const button=document.createElement('button');button.className='add189';button.textContent='＋'
+    button.onclick=()=>{const key=savedLines189.get(lineKey189(text));if(key){hardDeleteItem(key,true);refreshSaved189()}else collectLine189(text,text)}
+    row.append(span,button);script189.append(row)
+  })
+  sections189=[script189.firstElementChild];loaded189=false
+  $('origin189').hidden=true;script189.scrollTop=0;refreshSaved189();readNotice189('外贸主题 · 20 条 · 可划词或点 ＋ 收藏')
+}
 const default190=$('origin189').href
 let progress190='episode0102'
 $('source190').onsubmit=e=>{e.preventDefault();$('url190').blur();loadReader189($('url190').value.trim())}
@@ -5114,6 +5132,7 @@ function renderSavedScripts193(){const sel=$('savedScripts193');sel.replaceChild
 $('savedScripts193').onchange=e=>loadReader189(e.target.value)
 $('deleteScript193').onclick=()=>{const url=$('savedScripts193').value;if(url===default190)return;if(!confirm('删除这个已保存的剧本及本机副本？'))return;localStorage.removeItem('script212:'+url);if(loadLS('lastScript190','')===url)saveLS('lastScript190',default190);saveLS(savedScriptsKey193,savedScripts193().filter(x=>x!==url));if($('origin189').href===url)loadReader189(default190);else renderSavedScripts193()}
 async function loadReader189(url=loadLS('lastScript190',default190)){
+  $('origin189').hidden=false
   try{
     const u=new URL(url)
     if(u.protocol!=='https:'||u.username||u.password||u.port||!/[.][a-z]{2,}$/i.test(u.hostname)||/[.](local|internal|localhost)$/i.test(u.hostname))throw Error()

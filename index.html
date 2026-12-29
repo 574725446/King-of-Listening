@@ -3693,6 +3693,7 @@ let pushTimer=null
     const cur=getCurrentTkItem()
     if(!cur)return
     stopAllMedia();const sid=playSessionId
+    if($('background212')?.checked && tracks212.length && media212.paused) media212.play().catch(()=>{})
     isPlaying=true;tkPaused=false;activeKey=cur.key
     tkTargetRepeats=repeats188(cur)
     $('tkPauseBadge').style.display='none'

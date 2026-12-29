@@ -1218,7 +1218,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
         <li><b>微软语音秒播不等待</b>：自动锁定微软真人语音，当前句优先秒播 + 后台延迟并发缓存。</li>
         <li><b>长按 220ms 录音</b>：全屏中空极光流光边框 + 底部实时声波跳动，句子 100% 清晰可见；松开即停。电脑也可长按空格录音，短按播停。点学习时长可设置自动掌握分数。</li>
         <li><b>最高分录音对比</b>：未重新录音时，按设置的遍数播放，至少 3 遍时会在倒数第二遍播放最高分录音。</li>
-        <li><b>切句与掌握</b>：上滑下句、下滑上句；双击或右滑标记已掌握；左滑删除；1.5s 内反向滑动可撤销。</li>
+        <li><b>切句与掌握</b>：上滑下句、下滑上句；双击或右滑标记已掌握；左滑删除；1.5s 内反向滑动可撤销。</li><li><b>SSS 背景英语</b>：点击顶部“♫ SSS”打开。选择本机歌曲后，仅自动朗读阶段播放背景音乐，录音和评分阶段自动静音。歌曲文件不会自动上传，手机和网页需要分别选择。</li>
       </ol>
     </div>
     <div class="modal-footer"><button id="guideCloseBtn" class="btn primary">知道了</button></div>
@@ -1257,7 +1257,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
 (() => {
   'use strict';
 
-  const APP_VERSION = 'V21.4';
+  const APP_VERSION = 'V21.5';
   const MAX_HEAT_COUNT = 500;
   const MAX_READ_COUNT = 888;
   const MAX_REC_MS = 60000;
@@ -1276,6 +1276,7 @@ body>#scoreCard.show{position:fixed;z-index:10000;left:50%;bottom:calc(68px + en
   ];
 
   const RECENT_VERSIONS = [
+    {ver:'V21.5',date:'2026-12-29',changes:['网页和手机每个版本首次自动弹出更新导航','SSS 入口和本机歌曲同步限制明确显示']},
     {ver:'V21.4',date:'2026-12-29',changes:['背景音乐仅在自动示范朗读时播放，录音、评分和录音回放时静音']},
     {ver:'V21.3',url:'./V21.3.html',date:'2026-12-29',changes:['严重失分词显示完整美式音标','SSS 背景播放和音量控制','桌面与手机都能打开 SSS']},
     {ver:'V21.2',url:'./V21.2.html',date:'2026-12-28',changes:['选词组合、SSS 本地播放、剧本自动保存']},
@@ -3829,7 +3830,7 @@ let pushTimer=null
     if(pref.viewMode==='list'&&isPlaying)requestAnimationFrame(()=>{const card=$('listWrap').querySelector('.item-card.speaking');card?.scrollIntoView({block:'center',behavior:'smooth'})});
   }
 
-  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V21.4 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
+  function renderVersionModalContent(statusHtml) { $('verCheckText').innerHTML = statusHtml; $('topTenFeatures').innerHTML = TOP_TEN_V183.map(t => `<li>${t}</li>`).join(''); $('changelogList').innerHTML = RECENT_VERSIONS.slice(0, 6).map((v, idx) => `<div class="ver-card"><div class="ver-card-head"><div><span class="opt-id">${v.ver}</span> <span style="font-size:11px;color:var(--muted);margin-left:6px;">${v.date}</span></div>${idx === 0 ? `<span class="stat-pill">最新版</span>` : `<button class="btn warn" data-rollback="${v.url}">↩ 查看</button>`}</div><ul class="ver-card-list">${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join(''); $('changelogList').querySelectorAll('[data-rollback]').forEach(btn => { btn.onclick = () => { location.assign(btn.dataset.rollback); }; }); $('changelogList').insertAdjacentHTML('afterbegin','<button class="btn primary" id="latestVersion201">前进到最新版 V21.5 ↗</button>');$('latestVersion201').onclick=()=>location.assign('./?v='+Date.now());$('changelogModal').style.display = 'flex'; }
   async function openVersionModalAndAutoUpdate() { renderVersionModalContent(`当前版本：${APP_VERSION} · 正在自动检查线上最新版本...`); try { const res = await fetch(`${location.origin}${location.pathname}?_t=${Date.now()}`, { cache: 'no-store' }); const html = await res.text(); const m = html.match(/APP_VERSION\s*=\s*'(V[0-9.]+)'/); const remoteVer = m ? m[1] : APP_VERSION; if (remoteVer !== APP_VERSION) { renderVersionModalContent(`🚀 发现新版 <b>${remoteVer}</b>，正在自动更新...`); setTimeout(() => { location.href = `${location.origin}${location.pathname}?v=${Date.now()}&updated=1`; }, 900); } else renderVersionModalContent(`✅ 当前 <b>${APP_VERSION}</b> 已是线上最新版本`); } catch { renderVersionModalContent(`当前：${APP_VERSION}（离线或网络波动，暂无法检测）`); } }
   ['verBtnList', 'verBtnTk', 'verBtnWeb'].forEach(id => { $(id).onclick = openVersionModalAndAutoUpdate; });
   ['tkCacheBtn', 'tkWebCacheBtn', 'listCacheBtn'].forEach(id => { $(id).onclick = e => { e.stopPropagation(); cacheAllAzureAudio(true); }; });
@@ -5206,7 +5207,7 @@ reader189.onclose=()=>{
   applyTheme(); syncControlLabels(); updateUndoBtns();updateAllStatsUI();
   setViewMode(pref.viewMode, pref.viewMode === 'tiktok');
   changed187();queueZh188();prewarmSttConnection(); loadAllBestRecMeta(); pullSupabase(false).finally(start185);
-  if (IS_MOBILE && (hasUpdatedParam || (lastSeenVer && lastSeenVer !== APP_VERSION))) setTimeout(() => { renderVersionModalContent(`🎉 已自动更新至 <b>${APP_VERSION}</b>，点击空白处可关闭`); }, 350);
+  if (hasUpdatedParam || (lastSeenVer && lastSeenVer !== APP_VERSION)) setTimeout(() => { $('guideModal').style.display = 'flex'; }, 350);
 })();
 </script>
 </body>
